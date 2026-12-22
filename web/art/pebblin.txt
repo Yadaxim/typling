@@ -1,0 +1,266 @@
+// Pebblin: a ledge pebble-creature. A cut-stone head with flat facets and a crack or two, crystal shards for ears.
+// Bodies, legs, faces and markings come from the critter.
+
+@head.5 mirror 15,19 ear=5,3 face=15,12 crest=15,0 eyes=7,0
+.......oooooooo
+......ohllllllh
+.....ohlllllllh
+....obhllllllll
+...obblhlllllll
+..obbbbllllllll
+.obbbbbbbllllll
+obbbbbbbbbbblll
+obbbbbbbbbbbbbb
+obbsbbbbbbbbbbb
+obbbsbbbbbbbbbb
+obbbsbbbbbbbbbb
+osbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+.osbbbbbbbbbbbb
+..osbbbbbbbbbbb
+...ossbbbbbbbbb
+....ooossssssss
+.......oooooooo
+
+@head.4 mirror 13,16 ear=4,3 face=13,10 crest=13,0 eyes=6,0
+......ooooooo
+.....ohllllll
+....ohlllllll
+...obhlllllll
+..obblhllllll
+.obbbbbbbllll
+obbbbbbbbbbbb
+obsbbbbbbbbbb
+obbsbbbbbbbbb
+obbsbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+.osbbbbbbbbbb
+..osbbbbbbbbb
+...ossbbbbbbb
+....ooossssss
+.......oooooo
+
+@head.3 mirror 13,16 ear=4,3 face=13,10 crest=13,0 eyes=6,0
+......ooooooo
+.....ohllllll
+....ohlllllll
+...obhlllllll
+..obblhllllll
+.obbbbbbbllll
+obbbbbbbbbbbb
+obsbbbbbbbbbb
+obbsbbbbbbbbb
+obbsbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+.osbbbbbbbbbb
+..osbbbbbbbbb
+...ossbbbbbbb
+....ooossssss
+.......oooooo
+
+@head.2 mirror 12,14 ear=4,2 face=12,9 crest=12,0 eyes=6,0
+.....ooooooo
+....ohllllll
+...ohlllllll
+..obhlllllll
+.obbbbllllll
+obbbbbbbbbll
+obsbbbbbbbbb
+obbsbbbbbbbb
+osbbbbbbbbbb
+osbbbbbbbbbb
+.osbbbbbbbbb
+..osbbbbbbbb
+...ossbbbbbb
+....ooosssss
+.......ooooo
+
+@head.1 mirror 10,11 ear=3,2 face=10,7 crest=10,0 eyes=5,0
+....oooooo
+...ohlllll
+..ohllllll
+.obbllllll
+obbbbbbbll
+obsbbbbbbb
+obbbbbbbbb
+osbbbbbbbb
+.osbbbbbbb
+..osbbbbbb
+...ooossss
+......oooo
+
+// ---------- tail: two pebbles ----------
+@tail.pebbles.L.0 10,7
+.oooo.......
+obllbo......
+obbbbso.....
+osbbsooooo..
+.ossoblllbo.
+...obbbbbbo.
+...osbbbbsb.
+....ossssoo.
+@tail.pebbles.M.0 7,5
+.ooo.....
+obllo....
+osbbsoooo
+.ooobllbo
+...obbbbo
+...ossso.
+@tail.pebbles.S.0 5,4
+.oo....
+oblo...
+osbooo.
+.oobbo.
+..ossoo
+@tail.pebbles.T.0 3,2
+oo..
+obo.
+.oso
+
+// ---------- crystal shards where the ears would be: one drawing, three colourings ----------
+@ear.rose.L 5,11
+o......
+oWo....
+opWo...
+opppo..
+oqppWo.
+oqqppo.
+.oqqppo
+.oqqqpo
+..oqqpo
+..oqqqo
+...oqqo
+...oooo
+@ear.rose.M 4,8
+o.....
+oWo...
+opWo..
+oqppo.
+oqqpo.
+.oqpo.
+.oqqpo
+..oqqo
+..oooo
+@ear.rose.S 3,6
+o....
+oWo..
+oppo.
+oqpo.
+.oqpo
+.oqqo
+..ooo
+@ear.rose.T 2,3
+o..
+oWo
+oqo
+.oo
+@ear.mint.L 5,11
+o......
+oWo....
+oGWo...
+oGGGo..
+ogGGWo.
+oggGGo.
+.oggGGo
+.ogggGo
+..oggGo
+..ogggo
+...oggo
+...oooo
+@ear.mint.M 4,8
+o.....
+oWo...
+oGWo..
+ogGGo.
+oggGo.
+.ogGo.
+.oggGo
+..oggo
+..oooo
+@ear.mint.S 3,6
+o....
+oWo..
+oGGo.
+ogGo.
+.ogGo
+.oggo
+..ooo
+@ear.mint.T 2,3
+o..
+oWo
+ogo
+.oo
+@ear.amber.L 5,11
+o......
+oWo....
+oXWo...
+oXXXo..
+oxXXWo.
+oxxXXo.
+.oxxXXo
+.oxxxXo
+..oxxXo
+..oxxxo
+...oxxo
+...oooo
+@ear.amber.M 4,8
+o.....
+oWo...
+oXWo..
+oxXXo.
+oxxXo.
+.oxXo.
+.oxxXo
+..oxxo
+..oooo
+@ear.amber.S 3,6
+o....
+oWo..
+oXXo.
+oxXo.
+.oxXo
+.oxxo
+..ooo
+@ear.amber.T 2,3
+o..
+oWo
+oxo
+.oo
+
+// ---------- crest: a little geode ----------
+@crest.geode.5 4,7
+....o....
+...oWo...
+.o.opo.o.
+oWoopooWo
+opoqpqopo
+oqopqpoqo
+.oqqqqqo.
+..ooooo..
+@crest.geode.4 3,5
+...o...
+.o.oWo.
+oWoopo.
+oqopqpo
+.oqqqo.
+..ooo..
+@crest.geode.3 3,5
+...o...
+.o.oWo.
+oWoopo.
+oqopqpo
+.oqqqo.
+..ooo..
+@crest.geode.2 2,4
+..o..
+.oWo.
+oopqo
+.oqo.
+..o..
+@crest.geode.1 1,2
+.o.
+oWo
+.o.

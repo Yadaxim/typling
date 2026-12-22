@@ -293,6 +293,72 @@ kPYPk
 ..G..
 ..G..
 // a small berry for the pile on the plate
+// Bloomlet's food: a dewdrop
+@dewdrop 3,8
+...k...
+..kTk..
+.kTWTk.
+.kTWTk.
+kTWTTtk
+kTTTTtk
+ktTTTtk
+.kttTk.
+..kkk..
+@dewdrop.s 2,5
+..k..
+.kTk.
+kTWTk
+ktTtk
+.kkk.
+// Shellby's food: a lettuce leaf
+@lettuce 4,7
+..kkkk..
+.kGGGGk.
+kGGgGGGk
+kGgGgGGk
+kGGgGgGk
+.kGGgGk.
+..kkgkk.
+....k...
+@lettuce.s 2,4
+.kkk.
+kGgGk
+kGgGk
+.kgk.
+..k..
+// Puffkin's food: a four-leaf clover
+@clover 3,8
+.kk.kk.
+kGGkGGk
+kGgGgGk
+.kGgGk.
+kGGgGGk
+kGgkgGk
+.kk.kk.
+...k...
+...k...
+@clover.s 2,4
+kk.kk
+kGkGk
+.kGk.
+kGkGk
+..k..
+// Pebblin's food: a gem candy
+@gemcandy 3,7
+...k...
+..kPk..
+.kPWPk.
+kPPWPpk
+kpPPPpk
+.kpPpk.
+..kpk..
+...k...
+@gemcandy.s 2,4
+..k..
+.kPk.
+kPWpk
+.kpk.
+..k..
 @berry.s 2,5
 .kGk.
 krRrk

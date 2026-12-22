@@ -6,7 +6,7 @@
 // pal (the time of day's palette), r() (seeded random 0..1), and the room's size. A painter can leave k.spots for
 // live(), which draws the moving bits every frame (glints, glowing flowers, smoke, embers).
 
-export const HOME_OF = { critter: 'forest', axolotl: 'pond', moth: 'meadow', dragon: 'ledge' };
+export const HOME_OF = { critter: 'forest', axolotl: 'pond', moth: 'meadow', dragon: 'ledge', bloomlet: 'forest', shellby: 'pond', puffkin: 'meadow', pebblin: 'ledge' };
 
 // a small seeded random number generator (mulberry32), from any string
 export function seeded(text) {

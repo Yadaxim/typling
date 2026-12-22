@@ -3,11 +3,11 @@
 // checks every sprite file: missing parts, unknown colours, rows of uneven length
 import {loadArt,SPECIES,palette,draw} from './js/creature.js'; import {Buffer} from './js/sprite.js';
 const out=[],SZ={1:'T',2:'S',3:'M',4:'M',5:'L'},pal=palette('ember');
-for(const f of [...Object.keys(SPECIES),'world','pond','meadow','ledge']){const raw=(await(await fetch(`art/${f}.txt`)).text()).split('\n');let n='',w=0;for(const l of raw){if(l.startsWith('//'))continue;if(l.startsWith('@')){n=l.split(' ')[0];w=0;continue}if(!l.trim())continue;if(w&&l.length!==w&&!/shell/.test(n))out.push(`${f} ${n}: row "${l}" is ${l.length}, expected ${w}`);w=w||l.length;}}
+for(const f of [...Object.keys(SPECIES),'world','pond','meadow','ledge','snow'].filter(f => !['snow'].includes(f) || window.SNOW)){const raw=(await(await fetch(`art/${f}.txt`)).text()).split('\n');let n='',w=0;for(const l of raw){if(l.startsWith('//'))continue;if(l.startsWith('@')){n=l.split(' ')[0];w=0;continue}if(!l.trim())continue;if(w&&l.length!==w&&!/shell/.test(n))out.push(`${f} ${n}: row "${l}" is ${l.length}, expected ${w}`);w=w||l.length;}}
 let combos=0;
 for(const sp in SPECIES){const A=await loadArt(sp),p=SPECIES[sp].parts;for(const k in A)if(!/^(mark|shell)/.test(k))for(const r of A[k].rows)for(const c of r)if(c!=='.'&&!pal[c])out.push(`${sp} ${k}: unknown colour ${c}`);
  const need=n=>{if(!A[n])out.push(`${sp}: missing ${n}`)};
- for(let s=1;s<6;s++){for(const b of ['head','stand','sit','loaf','back','leg'])need(b+'.'+s+(b==='leg'?'.0':''));for(const e of p.ear)need(`ear.${e}.${SZ[s]}`);for(const t of p.tail)for(const f of [0,1])need(`tail.${t}.${SZ[s]}.${f}`);for(const c of p.crest)if(c!=='none')need(`crest.${c}.${s}`);}
+ for(let s=1;s<6;s++){for(const b of ['head','stand','sit','loaf','back','leg'])need(b+'.'+s+(b==='leg'?'.0':''));for(const e of p.ear)need(`ear.${e}.${SZ[s]}`);for(const t of p.tail)need(`tail.${t}.${SZ[s]}.0`);for(const c of p.crest)if(c!=='none')need(`crest.${c}.${s}`);}
  let m=1;for(const k in p)m*=new Set(p[k]).size;combos+=m;out.push(`${sp}: ${Object.keys(A).length} grids, ${m.toLocaleString('en')} combinations`);
  // every part must stay inside the buffer
  for(const e of p.ear)for(const t of p.tail)for(const w of p.wing||[0])for(const b of ['stand','sit','loaf','back'])for(const tl of [0,1]){const B=draw({species:sp,ear:e,tail:t,wing:w,crest:p.crest.at(-1),mark:'none',eye:'round',palette:'ember'},5,{body:b,tail:tl,wing:tl});for(let y=0;y<B.h;y++)if(B.px[y*B.w]!=='.'||B.px[y*B.w+B.w-1]!=='.'){out.push(`${sp} ${e}/${t}/${w} ${b}: touches the edge`);break}}

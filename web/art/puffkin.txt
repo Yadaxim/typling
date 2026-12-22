@@ -1,0 +1,188 @@
+// Puffkin: a meadow fluff-bunny. A scalloped, cloud-soft head, long ears hanging at its sides, a dandelion clock on top.
+// Bodies, legs, faces and markings come from the critter.
+
+@head.5 mirror 15,20 ear=0,4 face=15,12 crest=15,0 eyes=7,0
+.........ooo.oo
+......ooolllolh
+....oolllllllhh
+..oollllllllhhh
+.olllllllllllhh
+..obllllllllllh
+.obbbllllllllll
+obbbbblllllllll
+.obbbbbbbllllll
+obbbbbbbbbbblll
+obbbbbbbbbbbbbb
+.obbbbbbbbbbbbb
+obbbbbbbbbbbbbb
+obbbbbbbbbbbbbb
+.osbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+.osbbbbbbbbbbbb
+..osbbbbbbbbbbb
+.ossbbbbbbbbbbb
+..oosssobssssss
+....ooo.ooooooo
+
+@head.4 mirror 13,17 ear=0,4 face=13,11 crest=13,0 eyes=6,0
+........ooo.o
+.....oolllolh
+...oollllllhh
+..olllllllllh
+.obllllllllll
+..obbllllllll
+.obbbbbllllll
+obbbbbbbbblll
+.obbbbbbbbbbb
+obbbbbbbbbbbb
+obbbbbbbbbbbb
+.osbbbbbbbbbb
+osbbbbbbbbbbb
+.osbbbbbbbbbb
+..osbbbbbbbbb
+.ossbbbbbbbbb
+..ooosobsssss
+.....o.oooooo
+
+@head.3 mirror 13,17 ear=0,4 face=13,11 crest=13,0 eyes=6,0
+........ooo.o
+.....oolllolh
+...oollllllhh
+..olllllllllh
+.obllllllllll
+..obbllllllll
+.obbbbbllllll
+obbbbbbbbblll
+.obbbbbbbbbbb
+obbbbbbbbbbbb
+obbbbbbbbbbbb
+.osbbbbbbbbbb
+osbbbbbbbbbbb
+.osbbbbbbbbbb
+..osbbbbbbbbb
+.ossbbbbbbbbb
+..ooosobsssss
+.....o.oooooo
+
+@head.2 mirror 12,15 ear=0,4 face=12,9 crest=12,0 eyes=6,0
+.......ooo.o
+....oolllolh
+..oolllllllh
+.obllllllllh
+..obblllllll
+.obbbbblllll
+obbbbbbbbbll
+.obbbbbbbbbb
+obbbbbbbbbbb
+osbbbbbbbbbb
+.osbbbbbbbbb
+osbbbbbbbbbb
+.osbbbbbbbbb
+..ossbbbbbbb
+...oosobssss
+.....o.ooooo
+
+@head.1 mirror 10,12 ear=0,3 face=10,7 crest=10,0 eyes=5,0
+......oo.o
+....oollol
+..oolllllh
+.obllllllh
+..obbbllll
+.obbbbbbll
+obbbbbbbbb
+.obbbbbbbb
+osbbbbbbbb
+.osbbbbbbb
+..ossbbbbb
+...oosobss
+.....o.ooo
+
+// ---------- long ears hanging at the sides ----------
+@ear.lop.L 5,1
+.oooo.
+obbbbo
+obbbbo
+obppbo
+obppbo
+obppbo
+obppbo
+osppbo
+osppbo
+osqpbo
+osqpbo
+.osqbo
+.osqbo
+.osbbo
+..oso.
+...o..
+@ear.lop.M 4,1
+.ooo.
+obbbo
+obpbo
+obpbo
+obpbo
+ospbo
+ospbo
+osqbo
+.osbo
+.osbo
+..oo.
+@ear.lop.S 3,1
+.oo.
+obbo
+obpo
+obpo
+ospo
+osqo
+.obo
+.obo
+..o.
+@ear.lop.T 2,0
+ooo
+obo
+opo
+oso
+.o.
+
+// ---------- crest: a dandelion clock ----------
+@crest.dandelion.5 4,9
+..o.o.o..
+.oWoWoWo.
+oWWWWWWWo
+.oWWcWWo.
+oWWcccWWo
+.oWWcWWo.
+oWoWWWoWo
+..o.g.o..
+....g....
+....f....
+@crest.dandelion.4 3,7
+.o.o.o.
+oWWWWWo
+.oWcWo.
+oWcccWo
+.oWWWo.
+..o.o..
+...g...
+...f...
+@crest.dandelion.3 3,7
+.o.o.o.
+oWWWWWo
+.oWcWo.
+oWcccWo
+.oWWWo.
+..o.o..
+...g...
+...f...
+@crest.dandelion.2 2,5
+.o.o.
+oWWWo
+oWcWo
+.oWo.
+..g..
+..f..
+@crest.dandelion.1 1,3
+oWo
+.o.
+.g.
+.f.
