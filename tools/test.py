@@ -23,7 +23,7 @@ FLOWS = [
       const sp = typling.me.dna.species; button('just starting').click(); await zz(600);
       await until(() => typling.round); await auto(20);
       await until(() => button('its name'), 30000); document.querySelector('input').value = 'Bob'; button('its name').click(); await zz(800);
-      const H = await import('./js/habitats.js');
+      const H = await import('/js/habitats.js');
       if (typling.me.stage !== 1) return 'stage ' + typling.me.stage;
       if (typling.actor.dna.species !== sp) return 'actor is ' + typling.actor.dna.species + ', egg was ' + sp;
       if (typling.room.home !== H.HOME_OF[sp]) return 'home ' + typling.room.home + ' for ' + sp;
@@ -62,6 +62,26 @@ FLOWS = [
       if (!m) return 'result: ' + t;
       const pct = Math.round(100 * m[1] / (+m[1] + 3)); if (+m[2] !== pct) return `${m[1]} returned shows ${m[2]}%, expected ${pct}%`;
       return Math.abs(typling.me.needs.fun - (40 + 8 * m[1] / (+m[1] + 3))) < .6 ? 'ok' : `fun ${typling.me.needs.fun}`;"""),
+    ('tug of war: it ends, gives a success share, and fun in proportion', "{stage:4,needs:{fun:30}}", r"""
+      const r = await playGame('Tug of war', 40, 0), pct = +(r.match(/(\d+)%/) || [])[1];
+      if (!(pct >= 0 && pct <= 100)) return 'results: ' + r;
+      if (!(/won/.test(r))) return 'unexpected: ' + r;
+      return Math.abs(typling.me.needs.fun - (30 + 8 * pct / 100)) < .7 ? 'ok' : `fun ${typling.me.needs.fun} for ${r}`;"""),
+    ('bubbles: it ends, gives a success share, and fun in proportion', "{stage:4,needs:{fun:30}}", r"""
+      const r = await playGame('Bubbles', 120, 0), pct = +(r.match(/(\d+)%/) || [])[1];
+      if (!(pct >= 0 && pct <= 100)) return 'results: ' + r;
+      if (!(pct >= 80)) return 'unexpected: ' + r;
+      return Math.abs(typling.me.needs.fun - (30 + 8 * pct / 100)) < .7 ? 'ok' : `fun ${typling.me.needs.fun} for ${r}`;"""),
+    ('stepping stones: it ends, gives a success share, and fun in proportion', "{stage:4,needs:{fun:30}}", r"""
+      const r = await playGame('Stepping stones', 40, 0), pct = +(r.match(/(\d+)%/) || [])[1];
+      if (!(pct >= 0 && pct <= 100)) return 'results: ' + r;
+      if (!(/across/.test(r))) return 'unexpected: ' + r;
+      return Math.abs(typling.me.needs.fun - (30 + 8 * pct / 100)) < .7 ? 'ok' : `fun ${typling.me.needs.fun} for ${r}`;"""),
+    ('tower: it ends, gives a success share, and fun in proportion', "{stage:4,needs:{fun:30}}", r"""
+      const r = await playGame('Tower', 40, 0.04), pct = +(r.match(/(\d+)%/) || [])[1];
+      if (!(pct >= 0 && pct <= 100)) return 'results: ' + r;
+      if (!(pct < 100 && pct > 50)) return 'unexpected: ' + r;
+      return Math.abs(typling.me.needs.fun - (30 + 8 * pct / 100)) < .7 ? 'ok' : `fun ${typling.me.needs.fun} for ${r}`;"""),
     ('the player screen and the egg screen show no scene', "{stage:3}", r"""
       document.querySelector('header button:last-child').click(); await zz(300);
       if (getComputedStyle(document.querySelector('#window')).display !== 'none') return 'scene on the player screen';
@@ -92,7 +112,7 @@ FLOWS = [
       if (!document.querySelector('svg.phantom path')) return 'no hands';
       return /finger|thumb/.test(document.querySelector('#finger').textContent) ? 'ok' : 'hint: ' + document.querySelector('#finger').textContent;"""),
     ('every home shows in the game for its species, at every time of day', "{stage:4}", r"""
-      const H = await import('./js/habitats.js'), C = await import('./js/creature.js'), out = [];
+      const H = await import('/js/habitats.js'), C = await import('/js/creature.js'), out = [];
       for (const sp in C.SPECIES) for (const t of ['day', 'dawn', 'dusk', 'night']) { typling.force(t); typling.room.setHome(H.HOME_OF[sp], 'x' + sp, C.SPECIES[sp].food); await zz(80); if (typling.room.home !== H.HOME_OF[sp]) out.push(sp); }
       return out.length ? 'missing ' + out : 'ok';"""),
 ]

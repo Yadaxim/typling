@@ -12,7 +12,14 @@ Plain JavaScript modules and a canvas: no build step, no dependencies. Nothing l
 ## Rules of the game
 
 - **Growth = skill**, on one fixed scale (`MARKS` in `web/js/lessons.js`): hatchling 5 wpm / 80 %, cub 14 / 88, youngster 25 / 91, teen 40 / 93, adult 60 / 95. Average of the last five rounds. From youngster on, only rounds with the whole alphabet count. Creatures never shrink.
-- **Care = coming back**, the same for everyone: food comes in berries (each species has its own: berry, shrimp, blossom, chili): a lesson with 80% clean keys earns one. The food bar is the tummy (10 berries, empty in 24 h); a berry is eaten at once if it fits, otherwise it goes on the plate (up to 5, 12 more hours), and the creature eats from the plate by itself as the tummy empties. Fun lasts 36 h, affection 48 h; a calm round adds 4–8 to love (by accuracy), a game 0–8 to fun in proportion to its success (fireflies caught out of caught + escaped, balls returned out of returned + dropped). After 72 h without practice it sulks, and three rounds win it back. It never dies or leaves.
+- **Care = coming back**, the same for everyone: food comes in berries (each species has its own: berry, shrimp, blossom, chili): a lesson with 80% clean keys earns one. The food bar is the tummy (10 berries, empty in 24 h); a berry is eaten at once if it fits, otherwise it goes on the plate (up to 5, 12 more hours), and the creature eats from the plate by itself as the tummy empties. Fun lasts 36 h, affection 48 h; a calm round adds 4–8 to love (by accuracy), a game 0–8 to fun in proportion to its success (see the games below). After 72 h without practice it sulks, and three rounds win it back. It never dies or leaves.
+- **Six games**, each giving a success share that decides the fun:
+  - *Fireflies*: type a word to catch its light; caught out of caught + escaped.
+  - *Ball toss*: type the word before the ball lands; three drops end it; returned out of returned + dropped.
+  - *Tug of war*: every right key pulls the rope, a finished word pulls hard, a friend of the same kind pulls back a little harder every second. At your usual speed you win in about half a minute. A win is 100%; otherwise how close the flag came to your line.
+  - *Bubbles*: single letters float up; pop them before they reach the top; popped out of popped + lost. Only keys, no words, so it suits the youngest.
+  - *Stepping stones*: type the word on the next stone to hop across a river of 20; a stone sinks a few seconds after you land; three splashes end it.
+  - *Tower*: each word typed without a slip adds a block, a slip knocks the top one off; clean words out of all words.
 - **Lessons** start at four letters (or where the placement text puts you), unlock groups as speed and accuracy allow, and pick words that contain your slowest and most-missed letters and pairs.
 - Errors are marked with an underline and honey colour, never with red against green.
 
@@ -33,7 +40,7 @@ Plain JavaScript modules and a canvas: no build step, no dependencies. Nothing l
 | `web/js/lessons.js`, `words.js` | lesson engine, English word list |
 | `web/js/store.js` | players, needs, saving |
 | `web/js/hands.js` | see-through hands on the helper keyboard (SVG, not pixel art): one drawn left hand (palm, thumb pad, wrist, fingers with coloured nails), mirrored for the right. The finger for the next key turns on its knuckle and stretches or shortens to reach it, filled with its key colour |
-| `web/js/games.js`, `sound.js`, `main.js` | two games, sounds, screens |
+| `web/js/games.js`, `sound.js`, `main.js` | six games, sounds, screens |
 | `web/check.html` | checks the art files for missing parts, unknown colours, uneven rows |
 | `tools/shot.py` | headless Chromium screenshots and scripted runs (needs Python `websockets`) |
 | `tools/test.py`, `tools/browser.py` | the tests (see below) |
@@ -51,7 +58,7 @@ For testing, `index.html?speed=5` runs the animations faster, and `typling.force
   seed always paints the same home, two seeds differ, no holes).
 - **art**: `check.html` over every art file: missing parts, unknown colours, parts running off the buffer.
 - **flows**: the real game, played by a script in a fresh page each: a new player hatching an egg into its species and
-  home, lessons that earn or miss a berry or fill the plate, a calm round, both games, the player and egg screens without
+  home, lessons that earn or miss a berry or fill the plate, a calm round, all six games, the player and egg screens without
   a scene, delete and start over, no word jumping lines, the helper keyboard and hands.
 
 A flow also fails on any page or console error. New features add their tests here.

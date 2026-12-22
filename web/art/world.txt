@@ -485,6 +485,48 @@ kkkk
 @fx.spark 0,0
 Y
 // thought bubble, and what it wants
+// game pieces (games.js): a bubble with a letter in it, a stepping stone, a tower block, the tug flag
+@fx.bubble 7,7
+....CCCCCC.....
+..CC......CC...
+.C..WW......C..
+.C.WW........C.
+C..W..........C
+C.W...........C
+C.............C
+C.............C
+C.............C
+C.............C
+.C...........C.
+.C..........WC.
+..CC......CC...
+....CCCCCC.....
+@fx.flag 1,8
+kk...
+kRRk.
+kRrRk
+kRRk.
+kk...
+k....
+k....
+k....
+@stone 11,4
+.....kkkkkkkkkkkk.....
+..kkkSSSSSSSSSSSSkkk..
+.kSSSSWSSSSSSSSSSsssk.
+kSSSSSSSSSSSSSssssssk.
+ksSSSSSSSSsssssssssssk
+.kssssssssssssssssskk.
+..kkkkssssssssskkkk...
+......kkkkkkkkk.......
+@block 8,6
+kkkkkkkkkkkkkkkk
+kYYYYYYYYYYYYYBk
+kYBBBBBBBBBBBBbk
+kYBBBBBBBBBBBBbk
+kYBBBBBBBBBBBBbk
+kBbbbbbbbbbbbbbk
+kkkkkkkkkkkkkkkk
 @bubble 9,20
 ....kkkkkkkkkk....
 ..kkWWWWWWWWWWkk..

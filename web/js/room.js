@@ -86,12 +86,16 @@ export class Room {
     const p = this.pebble; if (p.on) { p.x += p.vx * dt; p.vz -= 160 * dt; p.z += p.vz * dt; if (p.z <= 0) { p.z = 0; p.vz = Math.abs(p.vz) > 16 ? -p.vz * .4 : 0; p.vx *= .55; if (Math.abs(p.vx) < 3) { p.vx = 0; p.rest = (p.rest || 0) + dt; if (p.rest > 3) { p.on = false; p.rest = 0; } } } }
     if (this.butterfly) { const f = this.butterfly; f.t += dt; f.x = f.cx + Math.sin(f.t * .9) * 46; f.y = f.cy + Math.sin(f.t * 2.3) * 9; if (f.t > f.life) { f.cy -= 24 * dt; if (f.y < -8) this.butterfly = null; } }
   }
+  // a prop sprite in another set of colours (the tower's blocks); light Y, mid B, dark b
+  tintedProp(name, set) { const C = { wood: ['#d8b56a', '#a9824a', '#7a5a34'], red: ['#f7a08a', '#e0605a', '#a43a4a'], blue: ['#a9d4f0', '#5f9ad0', '#3c5f9a'], green: ['#c4e08a', '#7fb04a', '#4a7a3a'] }[set] || [];
+    return tile(name, 'tint-' + set, { ...propPal, Y: hex(C[0]), B: hex(C[1]), b: hex(C[2]) }); }
   img(i, x, y, flip) { if (!i) return; x = Math.round(x); y = Math.round(y); if (!flip) return this.ctx.drawImage(i, x - i.ox, y - i.oy); this.ctx.save(); this.ctx.translate(x, y); this.ctx.scale(-1, 1); this.ctx.drawImage(i, -i.ox, -i.oy); this.ctx.restore(); }
   render() {
     const c = this.ctx, a = this.actor; c.globalAlpha = 1; c.drawImage(this.backdrop(), 0, 0); HOMES[this.home].live?.(c, this.t, this.pal, this.spots, this.time);
     if (this.time === 'night' || this.time === 'dusk') for (const f of this.nightFlies) { const on = Math.sin(this.t * 1.4 + f.s) > .1; if (on) { c.fillStyle = Math.sin(this.t * 1.4 + f.s) > .7 ? '#ffe98a' : '#b8c25a'; c.fillRect(Math.round(f.x + Math.sin(this.t * .5 + f.s) * 10), Math.round(f.y + Math.sin(this.t * .8 + f.s * 2) * 6), 1, 1); } }
+    this.drawUnder?.(c);                         // games: things on the ground, under everyone
     const L = [];
-    const bed = this.bed; L.push([92, () => this.img(bed.img, bed.x, bed.y)]);
+    const bed = this.bed; if (!this.hideBed) L.push([92, () => this.img(bed.img, bed.x, bed.y)]);
     if (!this.hideBowl) L.push([99.5, () => {   // the plate with its berries piled up: three at the back, two in front
       this.img(propTile('bowl.0'), 62, 100); const n = Math.ceil(this.plate - 1e-6);
       [[-1, 95], [-6, 96], [4, 96], [-4, 92], [2, 92]].slice(0, n).forEach(([dx, y]) => this.img(propTile(this.food.small), 62 + dx, y));   // a row in the bowl, then two on top

@@ -18,5 +18,17 @@ window.until = async (f, ms = 20000) => { const t = performance.now(); while (!f
 window.auto = async (gap = 12, err = 0) => { const R = typling.round; while (typling.round === R && R.i < R.text.length) { if (Math.random() < err) key('#'); key(R.text[R.i]); await zz(gap); } };
 window.button = t => [...document.querySelectorAll('button')].find(b => b.offsetParent && b.textContent.includes(t));
 // a valid dna for any species: its first choice of every part
-window.dnaOf = async (species, palette) => { const C = await import('./js/creature.js'); const d = { species }; for (const k in C.SPECIES[species].parts) d[k] = C.SPECIES[species].parts[k][0]; d.palette = palette || Object.keys(C.PALETTES)[0]; return d; };
+window.dnaOf = async (species, palette) => { const C = await import('/js/creature.js'); const d = { species }; for (const k in C.SPECIES[species].parts) d[k] = C.SPECIES[species].parts[k][0]; d.palette = palette || Object.keys(C.PALETTES)[0]; return d; };
 'helpers ok';
+
+// plays the named game from the clearing by reading the words (or bubbles) on screen; gap = ms between keys.
+// Resolves with the results text, once the results are up.
+window.playGame = async (name, gap = 60, slip = 0, limit = 90000) => {
+  key('3'); await zz(300); button(name).click(); await zz(800); const t0 = performance.now();
+  while (!document.querySelector('.nums') && performance.now() - t0 < limit) {
+    const on = document.querySelector('#labels span.on:not([hidden])'), bub = [...document.querySelectorAll('#labels span.bubble')];
+    if (bub.length) { key(bub[0].textContent); await zz(gap); continue; }
+    if (on) { const w = on.textContent, done = on.querySelector('b')?.textContent.length || 0; if (done < w.length) { if (slip && Math.random() < slip) key('#'); key(w[done]); } await zz(gap); } else await zz(60);
+  }
+  await until(() => !typling.busy, 20000); return document.querySelector('.nums')?.innerText.replace(/\s+/g, ' ') || 'no results';
+};

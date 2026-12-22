@@ -139,6 +139,12 @@ const ACT = {
     if (u < 1.4) { const f = Math.floor(u * 8); return { body: 'sit', eye: 'happy', mouth: 'open', blush: 1, headDx: per([-2, 0, 2, 0], f), face: per([-1, 0, 1, 0], f), headDy: f % 2 ? -1 : 0, earDy: f % 2, tail: f % 2, fx: f % 3 === 0 && step(u) % 4 === 0 ? 'note' : null }; }
     return null;
   },
+  // tug of war: braced and leaning back on the rope; a.pulse > 0 = a hard pull just now (a word landed)
+  pull(t, a, o) {
+    if (t > (o.for ?? 99)) return null;
+    const f = step(t), hard = a.pulse > 0; if (hard) a.pulse -= .34;
+    return { body: 'stand', crouch: hard ? 3 : 1, legs: per([[3, 0, 0, 3], [2, 1, 1, 2]], Math.floor(f / 4)), headDy: hard ? 2 : 1, face: 2, mouth: hard ? 'open' : o.strain ? 'sad' : 'calm', eye: hard ? 'closed' : 'open', tail: f % 4 < 2 ? 0 : 1, noBlink: hard };
+  },
   // sits close and follows your typing. o.prog() = 0..1 through the line, a.pulse = a key was just hit
   watch(t, a, o) {
     const f = step(t), g = o.prog ? o.prog() : .5, tap = a.pulse > 0; if (tap) a.pulse -= 1;

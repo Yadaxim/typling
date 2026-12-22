@@ -32,22 +32,31 @@ class Browser:
         return self
 
     async def __aexit__(self, *a):
+        if getattr(self, 'reader', None): self.reader.cancel()
         try: await self.ws.close()
         except Exception: pass
         self.ch.terminate(); self.srv.terminate(); self.ch.wait()
 
     async def cmd(self, method, timeout=60, **params):
-        self.n += 1; me = self.n
+        """Send one DevTools command and wait for its answer. Several may be waiting at once."""
+        if not getattr(self, 'reader', None):
+            self.waiting = {}; self.reader = asyncio.create_task(self.read())
+        self.n += 1; me = self.n; fut = asyncio.get_running_loop().create_future(); self.waiting[me] = fut
         await self.ws.send(json.dumps({'id': me, 'method': method, 'params': params}))
-        while True:
-            r = json.loads(await asyncio.wait_for(self.ws.recv(), timeout))
-            m = r.get('method')
+        try: return await asyncio.wait_for(fut, timeout)
+        finally: self.waiting.pop(me, None)
+
+    async def read(self):
+        """One reader for the socket: answers go to whoever asked; page errors are collected."""
+        async for raw in self.ws:
+            r = json.loads(raw); m = r.get('method')
             if m == 'Runtime.exceptionThrown':
                 d = r['params']['exceptionDetails']
                 self.errors.append(f"{d.get('exception', {}).get('description', d.get('text'))} ({d.get('url', '')}:{d.get('lineNumber')})")
             elif m == 'Runtime.consoleAPICalled' and r['params']['type'] in ('error', 'warning'):
                 self.errors.append('console ' + ' '.join(str(x.get('value', x.get('description'))) for x in r['params']['args']))
-            if r.get('id') == me: return r.get('result', r)
+            f = self.waiting.get(r.get('id'))
+            if f and not f.done(): f.set_result(r.get('result', r))
 
     async def open(self, path, wait=.8):
         self.errors = []
