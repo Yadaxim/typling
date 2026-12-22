@@ -1,0 +1,185 @@
+// Yetling: a small snowy-hill yeti. A tall head under a shaggy fringe, two cowlicks on top, little horns.
+// Bodies, legs, faces and markings come from the critter.
+
+@head.5 mirror 14,21 ear=3,6 face=14,13 crest=14,0 eyes=6,0
+...........o.o
+..........olol
+.......ooolllh
+.....oollllllh
+....olllllhlll
+...ollhllhllhl
+..olhllhllhllh
+..olhlhllhlhll
+.olhlhllhlhllh
+.oslhlslhlslhl
+osbsbbsbbsbbsb
+obbbbbbbbbbbbb
+obbbbbbbbbbbbb
+obbbbbbbbbbbbb
+obbbbbbbbbbbbb
+osbbbbbbbbbbbb
+osbbbbbbbbbbbb
+.osbbbbbbbbbbb
+.osbbbbbbbbbbb
+..ossbbbbbbbbb
+...ooossssssss
+......oooooooo
+
+@head.4 mirror 12,18 ear=3,5 face=12,11 crest=12,0 eyes=6,0
+.........o.o
+........olol
+.....oolllll
+....ollllhll
+...ollhllhll
+..olhllhllhl
+..olhlhllhlh
+.olhlhllhlhl
+.oslhslhslhs
+osbsbbsbbsbb
+obbbbbbbbbbb
+obbbbbbbbbbb
+obbbbbbbbbbb
+osbbbbbbbbbb
+osbbbbbbbbbb
+.osbbbbbbbbb
+..ossbbbbbbb
+...ooossssss
+......oooooo
+
+@head.3 mirror 12,18 ear=3,5 face=12,11 crest=12,0 eyes=6,0
+.........o.o
+........olol
+.....oolllll
+....ollllhll
+...ollhllhll
+..olhllhllhl
+..olhlhllhlh
+.olhlhllhlhl
+.oslhslhslhs
+osbsbbsbbsbb
+obbbbbbbbbbb
+obbbbbbbbbbb
+obbbbbbbbbbb
+osbbbbbbbbbb
+osbbbbbbbbbb
+.osbbbbbbbbb
+..ossbbbbbbb
+...ooossssss
+......oooooo
+
+@head.2 mirror 11,15 ear=2,4 face=11,9 crest=11,0 eyes=5,0
+........o.o
+.......olol
+.....oollll
+...oollhlll
+..olhllhllh
+.olhlhllhlh
+.oslhslhslh
+osbsbbsbbsb
+obbbbbbbbbb
+obbbbbbbbbb
+osbbbbbbbbb
+osbbbbbbbbb
+.osbbbbbbbb
+..ossbbbbbb
+...ooosssss
+......ooooo
+
+@head.1 mirror 9,12 ear=2,3 face=9,7 crest=9,0 eyes=4,0
+......o.o
+.....olol
+...oollll
+..olhllhl
+.olhlhlhl
+.oslhslhs
+osbsbbsbb
+obbbbbbbb
+obbbbbbbb
+osbbbbbbb
+.osbbbbbb
+..ooossss
+.....oooo
+
+// ---------- little horns: curving up, or round nubs ----------
+@ear.horn.L 5,7
+o.....
+oTo...
+otTo..
+.otTo.
+.otTTo
+..otTo
+..otTT
+...ott
+@ear.horn.M 4,5
+o....
+oTo..
+otTo.
+.otTo
+.otTT
+..ott
+@ear.horn.S 3,4
+o...
+oTo.
+otTo
+.otT
+..ot
+@ear.horn.T 2,2
+o..
+oTo
+.ot
+@ear.nub.L 4,4
+.oo..
+oTTo.
+oTtTo
+.otTT
+..ott
+@ear.nub.M 3,3
+.oo.
+oTTo
+otTT
+.ott
+@ear.nub.S 2,2
+oo.
+oTo
+.ot
+@ear.nub.T 1,1
+o.
+oT
+
+// ---------- crest: a pine sprig ----------
+@crest.pine.5 3,8
+...G...
+..GgG..
+.GgfgG.
+...g...
+.GGgGG.
+GgggggG
+...f...
+...f...
+...f...
+@crest.pine.4 2,6
+..G..
+.GgG.
+GgfgG
+..g..
+GGgGG
+..f..
+..f..
+@crest.pine.3 2,6
+..G..
+.GgG.
+GgfgG
+..g..
+GGgGG
+..f..
+..f..
+@crest.pine.2 2,4
+..G..
+.GgG.
+GgggG
+..f..
+..f..
+@crest.pine.1 1,2
+.G.
+GgG
+.f.

@@ -5,6 +5,18 @@ A typing tutor with a needy pixel creature. It grows with your speed and accurac
     ./typling            # serves web/ at http://127.0.0.1:4646 and opens it
     ./typling --no-open --port 4650
 
+Ten kinds of creature, two to each home. The egg decides which:
+
+| Home | Creatures (and what they eat) |
+|---|---|
+| forest clearing | Bramblet, a fox-eared critter (berries); Bloomlet, a bud-headed flower-sprite with petal fans (dewdrops) |
+| pond | Gillow, an axolotl (shrimp); Shellby, a snail with eye stalks and a spiral shell (lettuce leaves) |
+| flower meadow | Duskwing, a moth (blossoms); Puffkin, a fluff-bunny with lop ears and a dandelion clock (clover) |
+| rocky ledge | Cindling, a little dragon (chilies); Pebblin, a cut-stone creature with crystal shards (gem candy) |
+| snowy hill | Snowpup, a fox pup with a cream ruff (snowberries); Yetling, a shaggy little yeti with horns (pinecones) |
+
+The new six (2026-12-22) have their own heads, ears, tails and crests and borrow the critter's bodies and faces.
+
 `viewer.html` (same address) shows all six stages of a random creature and plays every animation. `sheets/` holds the same as images.
 
 Plain JavaScript modules and a canvas: no build step, no dependencies. Nothing leaves the computer. Progress is kept in the browser's localStorage (`typling.v1`) for that address, so another port or browser starts empty, and clearing site data erases it.
@@ -33,10 +45,12 @@ Plain JavaScript modules and a canvas: no build step, no dependencies. Nothing l
 | `web/js/actor.js` | every animation, as poses over time |
 | `web/js/brain.js` | what it does when left alone, per mood |
 | `web/js/room.js` | the scene: time of day, props, effects; paints the creature's home |
-| `web/js/habitats.js` | one home per species (Bramblet's forest clearing, Gillow's pond, Duskwing's flower meadow, Cindling's rocky ledge), painted from hand-drawn pieces placed by the creature's own seed, so every home differs a little but stays the same for that creature |
+| `web/js/habitats.js` | five homes, two species each (forest clearing, pond, flower meadow, rocky ledge, snowy hill), painted from hand-drawn pieces placed by the creature's own seed, so every home differs a little but stays the same for that creature |
 | `web/art/pond.txt` | the pond's pieces: reeds, cattails, lily pads and flowers, stones, clouds, the lily-pad bed |
 | `web/art/meadow.txt` | the meadow's pieces: foxgloves, daisies, bluebells, buttercups, moonflowers (they glow after dark), the open-flower bed |
 | `web/art/ledge.txt` | the ledge's pieces: boulders, rock slabs, dry tufts, the bed of warm stones; mountains, the smoking volcano and glowing cracks are drawn by habitats.js |
+| `web/art/snow.txt` | the snowy hill's pieces: big and small pines, drifts, frosted rocks (one with icicles), the frozen pond, the bed in a drift lined with pine needles; peaks, falling snow and the night aurora are drawn by habitats.js |
+| `web/art/bloomlet.txt` … `yetling.txt` | the six newer species: heads, ears, tails, crests |
 | `web/js/lessons.js`, `words.js` | lesson engine, English word list |
 | `web/js/store.js` | players, needs, saving |
 | `web/js/hands.js` | see-through hands on the helper keyboard (SVG, not pixel art): one drawn left hand (palm, thumb pad, wrist, fingers with coloured nails), mirrored for the right. The finger for the next key turns on its knuckle and stretches or shortens to reach it, filled with its key colour |

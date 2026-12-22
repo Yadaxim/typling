@@ -359,6 +359,38 @@ kpPPPpk
 kPWpk
 .kpk.
 ..k..
+// Snowpup's food: a snowberry
+@snowberry 3,6
+..kGk..
+.kWWWk.
+kWWWWSk
+kWWWSSk
+kSWSSsk
+.kSssk.
+..kkk..
+@snowberry.s 2,4
+.kGk.
+kWWSk
+kWSsk
+.kkk.
+// Yetling's food: a pinecone
+@pinecone 3,8
+...k...
+..kBk..
+.kBYBk.
+kbBYBbk
+kBYBYBk
+kbBYBbk
+.kBYBk.
+..kbk..
+...k...
+@pinecone.s 2,5
+..k..
+.kBk.
+kBYBk
+kbBbk
+.kbk.
+..k..
 @berry.s 2,5
 .kGk.
 krRrk

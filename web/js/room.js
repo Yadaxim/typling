@@ -22,7 +22,7 @@ const obj = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, hex(v)
 export const timeOfDay = (h = new Date().getHours()) => h >= 21 || h < 6 ? 'night' : h < 8 ? 'dawn' : h >= 18 ? 'dusk' : 'day';
 
 let art;
-export async function loadWorld(base = 'art/') { const t = await Promise.all(['world', 'pond', 'meadow', 'ledge'].map(async n => (await fetch(base + n + '.txt')).text())); art = Object.assign({}, ...t.map(parseArt)); return art; }
+export async function loadWorld(base = 'art/') { const t = await Promise.all(['world', 'pond', 'meadow', 'ledge', 'snow'].map(async n => (await fetch(base + n + '.txt')).text())); art = Object.assign({}, ...t.map(parseArt)); return art; }
 const sheet = new Map();
 // a grid turned into a small canvas, once per palette
 export function tile(name, palName, pal) {

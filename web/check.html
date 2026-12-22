@@ -3,7 +3,7 @@
 // checks every sprite file: missing parts, unknown colours, rows of uneven length
 import {loadArt,SPECIES,palette,draw} from './js/creature.js'; import {Buffer} from './js/sprite.js';
 const out=[],SZ={1:'T',2:'S',3:'M',4:'M',5:'L'},pal=palette('ember');
-for(const f of [...Object.keys(SPECIES),'world','pond','meadow','ledge','snow'].filter(f => !['snow'].includes(f) || window.SNOW)){const raw=(await(await fetch(`art/${f}.txt`)).text()).split('\n');let n='',w=0;for(const l of raw){if(l.startsWith('//'))continue;if(l.startsWith('@')){n=l.split(' ')[0];w=0;continue}if(!l.trim())continue;if(w&&l.length!==w&&!/shell/.test(n))out.push(`${f} ${n}: row "${l}" is ${l.length}, expected ${w}`);w=w||l.length;}}
+for(const f of [...Object.keys(SPECIES),'world','pond','meadow','ledge','snow']){const raw=(await(await fetch(`art/${f}.txt`)).text()).split('\n');let n='',w=0;for(const l of raw){if(l.startsWith('//'))continue;if(l.startsWith('@')){n=l.split(' ')[0];w=0;continue}if(!l.trim())continue;if(w&&l.length!==w&&!/shell/.test(n))out.push(`${f} ${n}: row "${l}" is ${l.length}, expected ${w}`);w=w||l.length;}}
 let combos=0;
 for(const sp in SPECIES){const A=await loadArt(sp),p=SPECIES[sp].parts;for(const k in A)if(!/^(mark|shell)/.test(k))for(const r of A[k].rows)for(const c of r)if(c!=='.'&&!pal[c])out.push(`${sp} ${k}: unknown colour ${c}`);
  const need=n=>{if(!A[n])out.push(`${sp}: missing ${n}`)};

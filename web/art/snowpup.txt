@@ -1,0 +1,195 @@
+// Snowpup: a snowy-hill fox pup. A cream ruff fluffs out round its cheeks and chin; pointed ears with white tufts.
+// Bodies, legs, faces and markings come from the critter.
+
+@head.5 mirror 18,21 ear=8,4 face=18,12 crest=18,0 eyes=7,0
+.............ooooo
+..........ooolllll
+........oolllllhhh
+.......ollllllhhhh
+......obllllllhhhh
+.....obbllllllllhh
+.....obbblllllllll
+....obbbbbllllllll
+....obbbbbbbllllll
+....obbbbbbbbbllll
+...obbbbbbbbbbbbbb
+...obbbbbbbbbbbbbb
+..owobbbbbbbbbbbbb
+.owwcobbbbbbbbbbbb
+owwwcwbbbbbbbbbbbb
+.owwwwcbbbbbbbbbbb
+owwwwcwwbbbbbbbbbb
+.owwwwwwcbbbbbbbbb
+..owwcwwwwcbbbbbbb
+.owwwwwwwwwwcccccc
+..owwowwwowwwowwww
+...oo.ooo.ooo.oooo
+
+@head.4 mirror 15,17 ear=6,3 face=15,10 crest=15,0 eyes=6,0
+...........oooo
+........ooollll
+......oolllllhh
+.....ollllllhhh
+....obllllllhhh
+...obbblllllllh
+...obbbbbllllll
+...obbbbbbbblll
+..obbbbbbbbbbbb
+..obbbbbbbbbbbb
+.owobbbbbbbbbbb
+owwcobbbbbbbbbb
+.owwwcbbbbbbbbb
+owwwwwcbbbbbbbb
+.owwwwwwwwccccc
+..owwowwwowwwww
+...oo.ooo.ooooo
+
+@head.3 mirror 15,17 ear=6,3 face=15,10 crest=15,0 eyes=6,0
+...........oooo
+........ooollll
+......oolllllhh
+.....ollllllhhh
+....obllllllhhh
+...obbblllllllh
+...obbbbbllllll
+...obbbbbbbblll
+..obbbbbbbbbbbb
+..obbbbbbbbbbbb
+.owobbbbbbbbbbb
+owwcobbbbbbbbbb
+.owwwcbbbbbbbbb
+owwwwwcbbbbbbbb
+.owwwwwwwwccccc
+..owwowwwowwwww
+...oo.ooo.ooooo
+
+@head.2 mirror 13,14 ear=5,2 face=13,8 crest=13,0 eyes=6,0
+.........oooo
+.......oollll
+.....olllllhh
+....obllllhhh
+...obbblllllh
+...obbbbbblll
+..obbbbbbbbbb
+..obbbbbbbbbb
+.owobbbbbbbbb
+owwcobbbbbbbb
+.owwwcbbbbbbb
+owwwwwcbbbbbb
+.owwwwwwwcccc
+..owwowwowwww
+...oo.oo.oooo
+
+@head.1 mirror 11,11 ear=4,2 face=11,6 crest=11,0 eyes=5,0
+........ooo
+......oolll
+....ollllhh
+...obblllll
+..obbbbbbll
+..obbbbbbbb
+.owobbbbbbb
+owwcobbbbbb
+.owwwcbbbbb
+owwwwwwcccc
+.owwowwowww
+..oo.oo.ooo
+
+// ---------- ears: pointed with a white tuft inside, or round and furry ----------
+@ear.peak.L 6,11
+o........
+oo.......
+obo......
+obbo.....
+obwbo....
+obwwbo...
+obwwwbo..
+obwwwbbo.
+obwwwwbbo
+osbwwwbbb
+.osbwwbbb
+..osbbbbb
+@ear.peak.M 5,8
+o......
+oo.....
+obo....
+obwo...
+obwbo..
+obwwbo.
+obwwwbo
+osbwwbb
+.osbbbb
+@ear.peak.S 4,6
+o....
+oo...
+obo..
+owbo.
+owwbo
+osbbb
+.osbb
+@ear.peak.T 2,3
+o..
+oo.
+owo
+osb
+@ear.muff.L 7,8
+..o.o.o...
+.owowowo..
+owwwwwwwo.
+obwwwwwbbo
+obbwwwbbbo
+obbbbbbbbb
+osbbbbbbbb
+.osbbbbbbb
+..osbbbbbb
+@ear.muff.M 6,6
+.o.o.o..
+owowowo.
+owwwwwbo
+obwwwbbo
+obbbbbbb
+osbbbbbb
+.osbbbbb
+@ear.muff.S 4,4
+.o.o..
+owowo.
+owwwbo
+obbbbb
+.osbbb
+@ear.muff.T 3,2
+.oo.
+owwo
+obbb
+
+// ---------- crest: a snowflake ----------
+@crest.frost.5 3,7
+...i...
+.i.i.i.
+..iWi..
+iiWWWii
+..iWi..
+.i.i.i.
+...i...
+...o...
+@crest.frost.4 2,5
+..i..
+i.i.i
+.iWi.
+i.i.i
+..i..
+..o..
+@crest.frost.3 2,5
+..i..
+i.i.i
+.iWi.
+i.i.i
+..i..
+..o..
+@crest.frost.2 1,3
+.i.
+iWi
+.i.
+.o.
+@crest.frost.1 1,2
+.i.
+iWi
+.i.

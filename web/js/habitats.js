@@ -1,12 +1,12 @@
 // Each species has its own home (2026-12-22): the critter's forest clearing, the axolotl's pond, the moth's flower
 // meadow and the dragon's rocky ledge.
-// A home is painted from hand-drawn pieces (world.txt, pond.txt, meadow.txt, ledge.txt); where they go, how many, and small
+// A home is painted from hand-drawn pieces (world.txt, pond.txt, meadow.txt, ledge.txt, snow.txt); where they go, how many, and small
 // variations come from the creature's own seed, so every creature's home is a little different but always its own.
 // Painters get a kit: g (backdrop context), f (front band context), T(name) (a piece in this time of day's colours),
 // pal (the time of day's palette), r() (seeded random 0..1), and the room's size. A painter can leave k.spots for
 // live(), which draws the moving bits every frame (glints, glowing flowers, smoke, embers).
 
-export const HOME_OF = { critter: 'forest', axolotl: 'pond', moth: 'meadow', dragon: 'ledge', bloomlet: 'forest', shellby: 'pond', puffkin: 'meadow', pebblin: 'ledge' };
+export const HOME_OF = { critter: 'forest', axolotl: 'pond', moth: 'meadow', dragon: 'ledge', bloomlet: 'forest', shellby: 'pond', puffkin: 'meadow', pebblin: 'ledge', snowpup: 'snow', yetling: 'snow' };
 
 // a small seeded random number generator (mulberry32), from any string
 export function seeded(text) {
@@ -157,6 +157,54 @@ export const HOMES = {
       for (let i = 0; i < 7; i++) { const u = (t * .08 + i / 7) % 1; c.globalAlpha = .55 * (1 - u); c.fillStyle = rgb(mix(pal.S, pal.D, .3)); const x = Math.round(sx + Math.sin(u * 4 + i) * 3 + u * 18), y = Math.round(sy - u * 34), s = 3 + Math.round(u * 7); c.fillRect(x - (s >> 1), y - (s >> 1), s, s); c.fillRect(x - (s >> 1) - 1, y - (s >> 1) + 1, s + 2, s - 2); }
       for (const p of spots.cracks) { const v = .5 + .5 * Math.sin(t * 2.1 + p.s); c.globalAlpha = .5 + .5 * v; c.fillStyle = rgb(v > .6 ? pal.f : pal.e); c.fillRect(p.x, p.y, p.w, 1); }
       c.globalAlpha = 1;
+    },
+  },
+
+  // The snowy hill (Snowpup, Yetling): snowy peaks far off, a white hill with small pines, big pines framing the
+  // sides, drifts and frosted rocks, a frozen pond. Snow keeps falling; after dark an aurora moves over the peaks.
+  snow: {
+    bed: { name: 'bed.snow', x: 196, y: 98 },
+    paint(k) {
+      const { g, f, r, W, FLOOR, rep, pal, tile, time } = k;
+      const white = [255, 255, 255], SN = { W: mix(pal.W, white, .55), X: mix(pal.W, pal.A, .3), g: mix(pal.W, pal.A, .55), b: mix(mix(pal.X, pal.A, .45), pal.b, .3), V: mix(pal.X, white, .5), R: pal.K };
+      const S = n => tile(n, time + 'snow', { ...pal, ...SN });
+      const far = n => tile(n, time + 'snowfar', { ...pal, ...SN, G: mix(pal.F, pal.D, .3), H: mix(pal.F, pal.D, .45), M: mix(pal.F, pal.D, .35), R: mix(pal.F, pal.D, .3) });
+      rep('sky', 0); k.stars();
+      // far peaks, snow-capped: a jagged ridge in the haze, with a lighter rim
+      ridge(g, r, W, 54, 11, mix(mix(SN.g, pal.A, .25), pal.D, .3), mix(SN.W, pal.D, .25), true);
+      // the hill: one soft white ridge running down to the ground, little far pines along its top
+      const near = ridge(g, r, W, 72, 5, SN.W, SN.X);
+      g.fillStyle = rgb(SN.W); g.fillRect(0, 72, W, FLOOR + 3 - 72);
+      for (let x = 6 + Math.floor(r() * 14); x < W; x += 14 + Math.floor(r() * 30)) mirrored(g, far('pine.small'), x, near[Math.min(W - 1, x)] + 3 + Math.floor(r() * 4), r() < .5);
+      // shade on the snow: soft blue streaks, more towards you
+      g.fillStyle = rgb(SN.X); for (let i = 0; i < 90; i++) { const x = Math.floor(r() * W), d = r(), y = Math.round(near[x] + 3 + d * (FLOOR - near[x] - 3)); g.fillRect(x, y, 2 + Math.floor(r() * 5), 1); }
+      // the frozen pond, somewhere in the middle distance
+      const px = 70 + Math.round(r() * 110); mirrored(g, S('ice.pond'), px, 78 + Math.round(r() * 2), r() < .5);
+      // the ground: the grass tile, snowed over
+      const ground = tile('ground', time + 'snowground', { ...pal, M: SN.g, N: SN.X, O: SN.W, P: white });
+      for (let x = 0; x < W; x += ground.width) g.drawImage(ground, x, FLOOR - 1);
+      // drifts and frosted rocks on the hill, then big pines framing both sides
+      for (let i = 0, n = 2 + Math.floor(r() * 3); i < n; i++) mirrored(g, S(r() < .5 ? 'drift.1' : 'drift.2'), 30 + Math.round(r() * 196), FLOOR + 1 - Math.round(r() * 6), r() < .5);
+      const rocks = [[34 + Math.round(r() * 30), r() < .5], [196 + Math.round(r() * 30), r() < .5]];
+      for (const [x, fl] of rocks) mirrored(g, S(r() < .4 ? 'frock.tall' : 'frock'), x, FLOOR + 1, fl);
+      const side = (x0, dir) => { const n = 1 + Math.floor(r() * 2); for (let i = 0; i < n; i++) mirrored(g, S(i ? 'pine.small' : 'pine.big'), x0 + dir * (i * 16 + Math.round(r() * 6)), FLOOR + 2 + i, r() < .5); };
+      side(8 + Math.round(r() * 6), 1); side(W - 8 - Math.round(r() * 6), -1);
+      // snow on the front band
+      for (let x = 2 + Math.floor(r() * 10); x < W; x += 24 + Math.floor(r() * 30)) f.drawImage(S('drift.2'), x, 10);
+      // where the flakes fall from: a fixed scatter, so every creature's snow falls its own way
+      k.spots = Array.from({ length: 46 }, () => ({ x: r() * W, y: r() * 120, v: 4 + r() * 6, s: r() * 6, big: r() < .3 }));
+    },
+    // falling snow, and an aurora at night
+    live(c, t, pal, spots, time) {
+      if (time === 'night') {
+        for (let band = 0; band < 3; band++) {
+          c.fillStyle = ['#5fe0a8', '#7fd0e8', '#b58ce8'][band];
+          for (let x = 0; x < 256; x += 2) { const y = 10 + band * 5 + Math.round(Math.sin(x * .035 + t * .4 + band * 1.7) * 5 + Math.sin(x * .011 - t * .25) * 4); c.globalAlpha = .1 + .08 * Math.sin(x * .05 + t * .7 + band); c.fillRect(x, y, 2, 7 + Math.round(3 * Math.sin(x * .02 + band))); }
+        }
+        c.globalAlpha = 1;
+      }
+      c.fillStyle = time === 'night' ? '#c9d4f0' : '#ffffff';
+      for (const p of spots || []) { const y = (p.y + t * p.v) % 118, x = (p.x + Math.sin(t * .8 + p.s) * 3 + 256) % 256; c.fillRect(Math.round(x), Math.round(y), p.big ? 2 : 1, p.big ? 2 : 1); }
     },
   },
 };
