@@ -26,8 +26,10 @@ Plain JavaScript modules and a canvas: no build step, no dependencies. Nothing l
 | `web/js/actor.js` | every animation, as poses over time |
 | `web/js/brain.js` | what it does when left alone, per mood |
 | `web/js/room.js` | the scene: time of day, props, effects; paints the creature's home |
-| `web/js/habitats.js` | one home per species (forest clearing, pond; meadow and rocky ledge to come), painted from hand-drawn pieces placed by the creature's own seed, so every home differs a little but stays the same for that creature |
+| `web/js/habitats.js` | one home per species (Bramblet's forest clearing, Gillow's pond, Duskwing's flower meadow, Cindling's rocky ledge), painted from hand-drawn pieces placed by the creature's own seed, so every home differs a little but stays the same for that creature |
 | `web/art/pond.txt` | the pond's pieces: reeds, cattails, lily pads and flowers, stones, clouds, the lily-pad bed |
+| `web/art/meadow.txt` | the meadow's pieces: foxgloves, daisies, bluebells, buttercups, moonflowers (they glow after dark), the open-flower bed |
+| `web/art/ledge.txt` | the ledge's pieces: boulders, rock slabs, dry tufts, the bed of warm stones; mountains, the smoking volcano and glowing cracks are drawn by habitats.js |
 | `web/js/lessons.js`, `words.js` | lesson engine, English word list |
 | `web/js/store.js` | players, needs, saving |
 | `web/js/hands.js` | see-through hands on the helper keyboard (SVG, not pixel art): one drawn left hand (palm, thumb pad, wrist, fingers with coloured nails), mirrored for the right. The finger for the next key turns on its knuckle and stretches or shortens to reach it, filled with its key colour |

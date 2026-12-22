@@ -1,11 +1,12 @@
-// Each species has its own home (2026-12-22): the critter's forest clearing, the axolotl's pond. The moth's meadow
-// and the dragon's rocky ledge are still to come; until then they live in the forest.
-// A home is painted from hand-drawn pieces (world.txt, pond.txt); where the pieces go, how many, and small
+// Each species has its own home (2026-12-22): the critter's forest clearing, the axolotl's pond, the moth's flower
+// meadow and the dragon's rocky ledge.
+// A home is painted from hand-drawn pieces (world.txt, pond.txt, meadow.txt, ledge.txt); where they go, how many, and small
 // variations come from the creature's own seed, so every creature's home is a little different but always its own.
 // Painters get a kit: g (backdrop context), f (front band context), T(name) (a piece in this time of day's colours),
-// pal (the time of day's palette), r() (seeded random 0..1), and the room's size.
+// pal (the time of day's palette), r() (seeded random 0..1), and the room's size. A painter can leave k.spots for
+// live(), which draws the moving bits every frame (glints, glowing flowers, smoke, embers).
 
-export const HOME_OF = { critter: 'forest', axolotl: 'pond', moth: 'forest', dragon: 'forest' };
+export const HOME_OF = { critter: 'forest', axolotl: 'pond', moth: 'meadow', dragon: 'ledge' };
 
 // a small seeded random number generator (mulberry32), from any string
 export function seeded(text) {
@@ -15,6 +16,19 @@ export function seeded(text) {
   return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 }
 const between = (r, a, b) => a + r() * (b - a);
+const rgb = c => `rgb(${c.join(',')})`, mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+// a ridge of hills or mountains: one column per pixel, its height from a few waves (soft) or a random walk (jagged)
+function ridge(g, r, W, base, amp, colour, edge, jagged) {
+  const h = []; let y = 0, v = 0;
+  const w = Array.from({ length: 3 }, (_, i) => [between(r, .01, .03) * (i + 1), r() * 7, amp / (i + 1.4)]);
+  for (let x = 0; x < W; x++) {
+    if (jagged) { v += between(r, -.9, .9) - y * .04; v = Math.max(-1.6, Math.min(1.6, v)); y += v; y = Math.max(-amp, Math.min(amp, y)); h.push(base - amp - Math.round(y)); }
+    else h.push(base - Math.round(w.reduce((s, [f, ph, a]) => s + Math.sin(x * f + ph) * a, 0)) - amp);
+  }
+  g.fillStyle = rgb(colour); h.forEach((y, x) => g.fillRect(x, y, 1, base + 40 - y));
+  if (edge) { g.fillStyle = rgb(edge); h.forEach((y, x) => { if (x % 2 || h[x - 1] > y) g.fillRect(x, y, 1, 1); }); }
+  return h;
+}
 const mirrored = (g, img, x, y, flip) => { if (!flip) return g.drawImage(img, x - img.ox, y - img.oy); g.save(); g.translate(x, y); g.scale(-1, 1); g.drawImage(img, -img.ox, -img.oy); g.restore(); };
 
 // the distant tree line, fading into the sky
@@ -72,8 +86,77 @@ export const HOMES = {
     // a few glints on the water come and go
     glints: Array.from({ length: 8 }, (_, i) => ({ x: 18 + i * 30, y: 62 + (i * 7) % 19, s: i * 1.7 })),
     live(c, t, pal) {
-      c.fillStyle = `rgb(${pal.X.join(',')})`;
+      c.fillStyle = rgb(pal.X);
       for (const p of this.glints) { const v = Math.sin(t * 1.1 + p.s); if (v > .4) c.fillRect(Math.round(p.x + Math.sin(t * .3 + p.s) * 6), p.y, v > .8 ? 3 : 2, 1); }
+    },
+  },
+
+  meadow: {
+    bed: { name: 'bed.meadow', x: 196, y: 98 },
+    paint(k) {
+      const { g, f, T, r, W, FLOOR, rep, pal } = k;
+      rep('sky', 0); k.stars();
+      for (let i = 0, n = 1 + Math.floor(r() * 3); i < n; i++) mirrored(g, T(r() < .5 ? 'cloud.1' : 'cloud.2'), 20 + (i + r() * .8) * (216 / n), 8 + Math.round(r() * 16), r() < .5);
+      // two rows of soft hills, the far one fading into the sky; the near one runs down to the ground
+      ridge(g, r, W, 56, 8, mix(pal.F, pal.D, .65), mix(pal.F, pal.D, .45));
+      const near = ridge(g, r, W, 70, 6, pal.N, pal.O);
+      g.fillStyle = rgb(pal.N); g.fillRect(0, 70, W, FLOOR + 3 - 70);
+      // flowers dotted over the meadow, more and bigger towards you
+      const dots = ['Z', 'W', 'Y', 'b', 'W', 'Z'];
+      for (let i = 0; i < 260; i++) { const x = Math.floor(r() * W), d = r(), y = Math.round(near[x] + 2 + d * d * (FLOOR - near[x] - 2)); if (y >= FLOOR) continue; const c = dots[Math.floor(r() * dots.length)]; g.fillStyle = rgb(pal[c]); g.fillRect(x, y, 1, 1); if (d > .55) { g.fillRect(x + 1, y, 1, 1); g.fillStyle = rgb(pal.M); g.fillRect(x, y + 1, 1, 1); } }
+      rep('ground', FLOOR - 1);
+      // tall flowers framing both sides; a small bunch somewhere in between; moonflowers that glow after dark
+      const glow = [], kinds = ['daisy', 'bluebell', 'buttercup', 'reed.b'];
+      const bunch = (cx, spread, n, tall) => { const items = []; for (let i = 0; i < n; i++) { const nm = tall && r() < .45 ? 'foxglove' : r() < .12 ? 'moonflower' : kinds[Math.floor(r() * kinds.length)]; items.push([cx + Math.round(between(r, -spread, spread)), FLOOR + 1 + Math.round(r() * 4), nm, r() < .5]); } items.sort((a, b) => a[1] - b[1]).forEach(([x, y, nm, fl]) => { mirrored(g, T(nm), x, y, fl); if (nm === 'moonflower') glow.push([x + (fl ? -0 : 0), y - 8]); }); };
+      bunch(12, 13, 11, true); bunch(W - 12, 13, 11, true);
+      for (let i = 0, n = 1 + Math.floor(r() * 2); i < n; i++) bunch(60 + Math.round(r() * 120), 7, 3 + Math.floor(r() * 3), false);
+      if (glow.length < 2) for (const x of [40 + Math.round(r() * 20), 170 + Math.round(r() * 20)]) { mirrored(g, T('moonflower'), x, FLOOR + 2, false); glow.push([x, FLOOR - 6]); }
+      k.spots = glow.map(([x, y], i) => ({ x, y, s: i * 1.9 }));
+      for (let x = 2 + Math.floor(r() * 10); x < W; x += 20 + Math.floor(r() * 36)) f.drawImage(T(r() < .3 ? 'buttercup' : r() < .5 ? 'blades.1' : 'blades.2'), x, r() < .3 ? 6 : 5);
+    },
+    // moonflowers light up at dusk and at night
+    live(c, t, pal, spots, time) {
+      if (time !== 'dusk' && time !== 'night') return;
+      for (const p of spots || []) { const v = .55 + .45 * Math.sin(t * 1.3 + p.s); c.globalAlpha = .25 * v; c.fillStyle = '#fff3b0'; c.fillRect(p.x - 4, p.y - 3, 9, 7); c.fillRect(p.x - 2, p.y - 5, 5, 11); c.globalAlpha = .7 * v; c.fillRect(p.x - 1, p.y - 1, 3, 3); }
+      c.globalAlpha = 1;
+    },
+  },
+
+  ledge: {
+    bed: { name: 'bed.ledge', x: 196, y: 98 },
+    paint(k) {
+      const { g, f, T, tile, r, W, FLOOR, rep, pal, time } = k;
+      rep('sky', 0); k.stars();
+      // far mountains with a smoking peak, nearer jagged ridges, then the rock you stand on
+      const fc = mix(pal.S, pal.D, .45), far = ridge(g, r, W, 52, 12, fc, mix(pal.S, pal.D, .25), true);
+      const vx = 50 + Math.round(r() * 156), vy = far[vx];
+      // the volcano: a cone with a glowing rim, lit from the left, reaching down behind the nearer ridge so no sky shows under it
+      for (let y = 0; vy - 22 + y < 64; y++) { const w = 7 + Math.round(y * 1.6); g.fillStyle = rgb(fc); g.fillRect(vx - w, vy - 22 + y, 2 * w + 1, 1); g.fillStyle = rgb(mix(pal.S, pal.D, .2)); g.fillRect(vx - w, vy - 22 + y, Math.max(1, Math.round(w * .5)), 1); }
+      g.fillStyle = rgb(pal.e); g.fillRect(vx - 6, vy - 23, 13, 1); g.fillStyle = rgb(pal.f); g.fillRect(vx - 3, vy - 23, 6, 1);
+      for (let i = 0; i < 3; i++) { g.fillStyle = rgb(pal.e); const lx = vx - 3 + i * 3; for (let y = 0; y < 4 + i * 3; y++) g.fillRect(lx + (y % 3 === 2 ? 1 : 0), vy - 22 + y, 1, 1); }
+      ridge(g, r, W, 66, 8, mix(pal.R, pal.D, .35), mix(pal.S, pal.D, .3), true);
+      ridge(g, r, W, 78, 5, pal.Q, pal.R, true);
+      g.fillStyle = rgb(pal.Q); g.fillRect(0, 78, W, FLOOR + 3 - 78);
+      const stone = tile('ground', time + 'stone', { ...pal, M: pal.Q, N: pal.R, O: pal.S, P: pal.g, Q: pal.J, R: pal.K, S: pal.L });
+      for (let x = 0; x < W; x += stone.width) g.drawImage(stone, x, FLOOR - 1);
+      // warm cracks in the ground (they glow, see live) and pebbles
+      const cracks = []; for (let i = 0; i < 5; i++) { const x = 30 + Math.round(r() * 196), y = FLOOR + 6 + Math.round(r() * 18); g.fillStyle = rgb(pal.J); g.fillRect(x, y, 4 + Math.floor(r() * 5), 1); cracks.push({ x: x + 1, y, w: 2 + Math.floor(r() * 3), s: i * 1.3 }); }
+      for (let i = 0; i < 4; i++) mirrored(g, T('boulder.3'), 50 + Math.round(r() * 150), FLOOR + 4 + Math.round(r() * 14), r() < .5);
+      // rock piles and slabs framing both sides, a boulder or two in between, dry tufts
+      const pile = (cx, side) => { mirrored(g, T('slab'), cx + side * 2, FLOOR + 3, side < 0); mirrored(g, T('boulder.1'), cx - side * 10, FLOOR + 4, r() < .5); mirrored(g, T('boulder.2'), cx + side * 14, FLOOR + 5, r() < .5); mirrored(g, T('tuft'), cx - side * 18, FLOOR + 3, r() < .5); };
+      pile(10, -1); pile(W - 10, 1);
+      for (let i = 0, n = 1 + Math.floor(r() * 2); i < n; i++) mirrored(g, T(r() < .5 ? 'boulder.2' : 'boulder.1'), 70 + Math.round(r() * 110), FLOOR + 2, r() < .5);
+      for (let i = 0; i < 3; i++) mirrored(g, T('tuft'), 40 + Math.round(r() * 170), FLOOR + 2 + Math.round(r() * 3), r() < .5);
+      k.spots = { cracks, smoke: [vx, vy - 24] };
+      for (let x = 6 + Math.floor(r() * 10); x < W; x += 30 + Math.floor(r() * 40)) f.drawImage(T(r() < .5 ? 'tuft' : 'boulder.3'), x, 7);
+    },
+    // smoke drifting up from the far peak; embers glowing in the cracks
+    live(c, t, pal, spots) {
+      if (!spots) return;
+      const [sx, sy] = spots.smoke;
+      for (let i = 0; i < 7; i++) { const u = (t * .08 + i / 7) % 1; c.globalAlpha = .55 * (1 - u); c.fillStyle = rgb(mix(pal.S, pal.D, .3)); const x = Math.round(sx + Math.sin(u * 4 + i) * 3 + u * 18), y = Math.round(sy - u * 34), s = 3 + Math.round(u * 7); c.fillRect(x - (s >> 1), y - (s >> 1), s, s); c.fillRect(x - (s >> 1) - 1, y - (s >> 1) + 1, s + 2, s - 2); }
+      for (const p of spots.cracks) { const v = .5 + .5 * Math.sin(t * 2.1 + p.s); c.globalAlpha = .5 + .5 * v; c.fillStyle = rgb(v > .6 ? pal.f : pal.e); c.fillRect(p.x, p.y, p.w, 1); }
+      c.globalAlpha = 1;
     },
   },
 };

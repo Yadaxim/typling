@@ -5,12 +5,13 @@ import { HOMES, seeded } from './habitats.js';
 
 export const RW = 256, RH = 115, FLOOR = 84;
 
-// A B C D sky | E F far trees | G H I leaves | J K L bark | M N O P grass | Q R S soil | U V X water, Z lily pink
+// A B C D sky | E F far trees | G H I leaves | J K L bark | M N O P grass | Q R S soil | U V X water, Z pink
+// W white petal, Y yellow, b blue flower, e f embers, g light stone
 const TIMES = {
-  day:   'A:#8fd0dd B:#a9dfe0 C:#c8ecdd D:#e6f5d6 E:#7fb9a4 F:#93c9ab G:#2f6a4c H:#448a52 I:#73b35b J:#5a3b38 K:#7b5446 L:#a1745a M:#3d7a4b N:#5a9c50 O:#7dba58 P:#a9d76c Q:#5f4238 R:#7b5847 S:#8f8577 U:#3f8a96 V:#5fb0b5 X:#c4ece2 Z:#f08aa8',
-  dawn:  'A:#8aa6d6 B:#b7b4df C:#eebfcb D:#ffdcb4 E:#8e8fb4 F:#a59dbd G:#2f5a55 H:#477a5a I:#82a561 J:#553a41 K:#77524e L:#b07a62 M:#3d6b52 N:#5d8c56 O:#85aa5c P:#bcc872 Q:#5a3f40 R:#74544c S:#8d8078 U:#4f6f9a V:#7d8fbc X:#f2d0cc Z:#e889a6',
-  dusk:  'A:#4b4a86 B:#7c5b98 C:#c9718f D:#f7a873 E:#5d4a7c F:#74568a G:#25404f H:#3a5c55 I:#68804f J:#3f2b3c K:#5d3f48 L:#94605a M:#34554f N:#4d7252 O:#718c52 P:#a8ab5e Q:#472f3b R:#5e4145 S:#786a70 U:#3c3d6e V:#6a5590 X:#f1a37a Z:#c86a8c',
-  night: 'A:#121a3a B:#1a2750 C:#243a68 D:#33557f E:#1c2f55 F:#243a62 G:#0f2433 H:#1a3a42 I:#2c5650 J:#1e1b30 K:#30293f L:#4a4054 M:#1b3a42 N:#28514c O:#3a6a55 P:#5a8a5f Q:#241d30 R:#33293a S:#4a4555 U:#0d1634 V:#1b2c54 X:#4f70a0 Z:#7a4a6e',
+  day:   'A:#8fd0dd B:#a9dfe0 C:#c8ecdd D:#e6f5d6 E:#7fb9a4 F:#93c9ab G:#2f6a4c H:#448a52 I:#73b35b J:#5a3b38 K:#7b5446 L:#a1745a M:#3d7a4b N:#5a9c50 O:#7dba58 P:#a9d76c Q:#5f4238 R:#7b5847 S:#8f8577 U:#3f8a96 V:#5fb0b5 X:#c4ece2 Z:#f08aa8 W:#f4f1e6 Y:#f2c94c b:#7d9fe0 e:#d9542f f:#ffb347 g:#c9c2b8',
+  dawn:  'A:#8aa6d6 B:#b7b4df C:#eebfcb D:#ffdcb4 E:#8e8fb4 F:#a59dbd G:#2f5a55 H:#477a5a I:#82a561 J:#553a41 K:#77524e L:#b07a62 M:#3d6b52 N:#5d8c56 O:#85aa5c P:#bcc872 Q:#5a3f40 R:#74544c S:#8d8078 U:#4f6f9a V:#7d8fbc X:#f2d0cc Z:#e889a6 W:#f3dfe0 Y:#f0bf63 b:#8a93d0 e:#e2603e f:#ffbc6a g:#c8b9bb',
+  dusk:  'A:#4b4a86 B:#7c5b98 C:#c9718f D:#f7a873 E:#5d4a7c F:#74568a G:#25404f H:#3a5c55 I:#68804f J:#3f2b3c K:#5d3f48 L:#94605a M:#34554f N:#4d7252 O:#718c52 P:#a8ab5e Q:#472f3b R:#5e4145 S:#786a70 U:#3c3d6e V:#6a5590 X:#f1a37a Z:#c86a8c W:#e7c7c8 Y:#e9a75b b:#6c6fb0 e:#f06a3a f:#ffc070 g:#a6949d',
+  night: 'A:#121a3a B:#1a2750 C:#243a68 D:#33557f E:#1c2f55 F:#243a62 G:#0f2433 H:#1a3a42 I:#2c5650 J:#1e1b30 K:#30293f L:#4a4054 M:#1b3a42 N:#28514c O:#3a6a55 P:#5a8a5f Q:#241d30 R:#33293a S:#4a4555 U:#0d1634 V:#1b2c54 X:#4f70a0 Z:#7a4a6e W:#9aa6c8 Y:#9a9a6a b:#3c4f86 e:#e0582f f:#ffb050 g:#5e6278',
 };
 const PROPS = 'o:#e9805f O:#ffc09a p:#b06ad0 P:#eab3f5 b:#7a5a34 B:#a9824a Y:#d8b56a k:#2a1a24 q:#4a3040 Q:#35212c z:#2a1a24 T:#7fa8c9 t:#56789c r:#c23b52 R:#f0707a W:#ffffff y:#f0a23c S:#9a93a6 s:#6d677c G:#5f9a3c g:#376b3a';
 const BALL = { k: '#2a1a24', Y: '#ffe08a', y: '#f2b23e', r: '#3f7fb5', R: '#7fbfe0', W: '#ffffff' };
@@ -21,7 +22,7 @@ const obj = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, hex(v)
 export const timeOfDay = (h = new Date().getHours()) => h >= 21 || h < 6 ? 'night' : h < 8 ? 'dawn' : h >= 18 ? 'dusk' : 'day';
 
 let art;
-export async function loadWorld(base = 'art/') { const t = await Promise.all(['world', 'pond'].map(async n => (await fetch(base + n + '.txt')).text())); art = Object.assign({}, ...t.map(parseArt)); return art; }
+export async function loadWorld(base = 'art/') { const t = await Promise.all(['world', 'pond', 'meadow', 'ledge'].map(async n => (await fetch(base + n + '.txt')).text())); art = Object.assign({}, ...t.map(parseArt)); return art; }
 const sheet = new Map();
 // a grid turned into a small canvas, once per palette
 export function tile(name, palName, pal) {
@@ -52,7 +53,8 @@ export class Room {
     this.front = document.createElement('canvas'); this.front.width = RW; this.front.height = 14; const f = this.front.getContext('2d');
     const stars = () => { if (this.time !== 'night') return; g.fillStyle = '#dfe9ff'; for (const [x, y] of [[40, 22], [67, 31], [96, 18], [118, 36], [141, 23], [171, 30], [188, 17], [84, 42], [205, 38], [56, 47], [155, 44]]) g.fillRect(x, y, 1, 1); };
     const H = HOMES[this.home];
-    H.paint({ g, f, T, tile, pal, time: this.time, r: seeded(this.home + '|' + this.seed), W: RW, H: RH, FLOOR, rep, stars });
+    const kit = { g, f, T, tile, pal, time: this.time, r: seeded(this.home + '|' + this.seed), W: RW, H: RH, FLOOR, rep, stars };
+    H.paint(kit); this.spots = kit.spots;
     this.pal = pal; this.bed = { ...H.bed, img: H.bed.name === 'nest' ? propTile('nest') : T(H.bed.name) };
     this.bg = c; return c;
   }
@@ -86,7 +88,7 @@ export class Room {
   }
   img(i, x, y, flip) { if (!i) return; x = Math.round(x); y = Math.round(y); if (!flip) return this.ctx.drawImage(i, x - i.ox, y - i.oy); this.ctx.save(); this.ctx.translate(x, y); this.ctx.scale(-1, 1); this.ctx.drawImage(i, -i.ox, -i.oy); this.ctx.restore(); }
   render() {
-    const c = this.ctx, a = this.actor; c.globalAlpha = 1; c.drawImage(this.backdrop(), 0, 0); HOMES[this.home].live?.(c, this.t, this.pal);
+    const c = this.ctx, a = this.actor; c.globalAlpha = 1; c.drawImage(this.backdrop(), 0, 0); HOMES[this.home].live?.(c, this.t, this.pal, this.spots, this.time);
     if (this.time === 'night' || this.time === 'dusk') for (const f of this.nightFlies) { const on = Math.sin(this.t * 1.4 + f.s) > .1; if (on) { c.fillStyle = Math.sin(this.t * 1.4 + f.s) > .7 ? '#ffe98a' : '#b8c25a'; c.fillRect(Math.round(f.x + Math.sin(this.t * .5 + f.s) * 10), Math.round(f.y + Math.sin(this.t * .8 + f.s * 2) * 6), 1, 1); } }
     const L = [];
     const bed = this.bed; L.push([92, () => this.img(bed.img, bed.x, bed.y)]);
