@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf8><style>body{margin:0;background:#222}canvas{image-rendering:pixelated;width:1024px;display:block;margin-bottom:4px}</style>
+<script type=module>
+import {loadArt} from './js/creature.js';import {Room,loadWorld,Actor} from './js/room.js';
+await loadArt('critter');await loadWorld();
+window.go=(list)=>{for(const [time,dna,stage,act,o,th,x,dusty,T] of list){const c=document.createElement('canvas');document.body.append(c);const r=new Room(c);r.time=time;const a=new Actor({species:'critter',ear:'fox',tail:'fox',eye:'round',mark:'none',crest:'sprout',palette:'ember',...dna},stage,x||128,103);r.setActor(a);a.start(act,o);a.dusty=dusty;r.thought=th;for(let i=0;i<(T||20);i++){a.update(.05);r.update(.05);}r.render();}};
+</script>

@@ -1,0 +1,728 @@
+// AXOLOTL: wide flat head, feathery gills, a long fin for a tail. Anything not drawn here (eyes, egg, loaf, back) comes from critter.txt.
+
+@head.5 mirror 17,16 ear=3,9 face=17,10 crest=17,1 eyes=10,0
+.............oooo
+........ooooollll
+.....ooollllllhhh
+...oolllllllhhhhh
+..obllllllllhhhhh
+.obblllllllllllhh
+.obbbllllllllllll
+obbbbbbllllllllll
+obbbbbbbbbbllllll
+obbbbbbbbbbbbbbbb
+obbbbbbbbbbbbbbbb
+obbbbbbbbbbbbbbbb
+osbbbbbbbbbbbbbbb
+.osbbbbbbbbbbbbbb
+..ossbbbbbbbbbbbb
+...oossssssssssss
+.....oooooooooooo
+@head.4 mirror 15,15 ear=3,8 face=15,9 crest=15,1 eyes=9,0
+...........oooo
+.......oooollll
+....ooollllllhh
+..oollllllllhhh
+.obllllllllllhh
+.obblllllllllll
+obbbbblllllllll
+obbbbbbbbllllll
+obbbbbbbbbbbbbb
+obbbbbbbbbbbbbb
+obbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+.osbbbbbbbbbbbb
+..ossbbbbbbbbbb
+...ooosssssssss
+......ooooooooo
+@head.3 mirror 15,15 ear=3,8 face=15,9 crest=15,1 eyes=9,0
+..........ooooo
+......oooolllll
+...ooollllllhhh
+..oblllllllhhhh
+.obblllllllllhh
+.obbbllllllllll
+obbbbblllllllll
+obbbbbbbbllllll
+obbbbbbbbbbbbbb
+obbbbbbbbbbbbbb
+obbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+.ossbbbbbbbbbbb
+..ooossssssssss
+.....oooooooooo
+@head.2 mirror 13,13 ear=2,7 face=13,8 crest=13,1 eyes=8,0
+.........oooo
+.....oooollll
+...oolllllhhh
+..oblllllhhhh
+.obbllllllllh
+.obbbllllllll
+obbbbblllllll
+obbbbbbbbllll
+obbbbbbbbbbbb
+obbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+.ossbbbbbbbbb
+...oossssssss
+.....oooooooo
+@head.1 mirror 11,11 ear=2,6 face=11,7 crest=11,1 eyes=6,0
+.......oooo
+....ooollll
+..oollllhhh
+.obllllllhh
+.obbbllllll
+obbbbbbllll
+obbbbbbbbbb
+obbbbbbbbbb
+obbbbbbbbbb
+osbbbbbbbbb
+.ossbbbbbbb
+..ooossssss
+
+// bodies: long, low, smooth, with a pale belly
+@stand.5 17,9 tail=3,4 head=28,3 near=28,8;9,8 far=24,8;13,8
+......oooooooooooooooooooo.........
+...ooobllllllllllllllllllbooo......
+.oobbllllllllllllllllllllllbboo....
+obbbbbblllllllllllllllllbbbbbbcoo..
+obbbbbbbbbbbbbbbbbbbbbbbbbbbbccwco.
+obbbbbbbbbbbbbbbbbbbbbbbbbbbccwwco.
+osbbbbbbbbbbbbbbbbbbbbbbbbbccwwwco.
+osbbbbbbbbbccccccccccccbbbccwwwco..
+.ossbbbbccwwwwwwwwwwwwwcbbbccccoo..
+..ooossddddddddddddddddddssdddo....
+.....oooooooooooooooooooooooo......
+@stand.4 15,8 tail=2,4 head=24,3 near=24,7;7,7 far=21,7;10,7
+.....oooooooooooooooooo.......
+..ooobllllllllllllllllboo.....
+.obbbllllllllllllllllllbbo....
+obbbbbbllllllllllllllbbbbcoo..
+obbbbbbbbbbbbbbbbbbbbbbbccwco.
+osbbbbbbbbbbbbbbbbbbbbbccwwco.
+osbbbbbbbbcccccccccbbbccwwwco.
+.ossbbbccwwwwwwwwwwccbbcccoo..
+..ooossddddddddddddddsssoo....
+.....oooooooooooooooooo.......
+@stand.3 12,7 tail=2,4 head=19,2 near=19,6;5,6 far=16,6;8,6
+....oooooooooooooo......
+..oobllllllllllllboo....
+.obbllllllllllllllbbco..
+obbbbbllllllllllbbbcwco.
+obbbbbbbbbbbbbbbbbccwco.
+osbbbbbbcccccccbbbcwwco.
+.ossbbccwwwwwwwccbbccoo.
+..ooosdddddddddddssoo...
+.....ooooooooooooo......
+@stand.2 9,6 tail=2,3 head=14,2 near=14,5;4,5 far=12,5;6,5
+...oooooooooooo...
+.oobllllllllllboo.
+obbbllllllllbbccwo
+obbbbbbbbbbbbbcwwo
+osbbbbbcccccbbcwco
+.osbbccwwwwwccccoo
+..ooosddddddddsoo.
+.....oooooooooo...
+@stand.1 6,4 tail=1,2 head=7,1 near=9,4;3,4 far=8,4;4,4
+.oooooooooo.
+obbbbbbbbbbo
+obbbbbccwwco
+osbbbccwwcco
+.osssddddoo.
+// short stubby legs, borrowed sizes
+@leg.5.0 = leg.3.0
+@leg.5.1 = leg.3.1
+@leg.5.2 = leg.3.2
+@leg.5.3 = leg.3.3
+@leg.4.0 = leg.3.0
+@leg.4.1 = leg.3.1
+@leg.4.2 = leg.3.2
+@leg.4.3 = leg.3.3
+@leg.3.0 = leg.2.0
+@leg.3.1 = leg.2.1
+@leg.3.2 = leg.2.2
+@leg.3.3 = leg.2.3
+
+// sitting up, round belly, arms resting on it
+@sit.5 mirror 14,21 tail=4,18 head=14,4
+.........ooooo
+.......oobbbbb
+......obbbcccc
+.....obbbccwww
+.....obbbcwwww
+....obbbccwwww
+....obbbcwwwww
+....obbbcwwwww
+...obbbbcwwwww
+...obbbbcwwwww
+..obbbbbccwwww
+..obbssbbcwwww
+..obso.sbbcwww
+..oso.obllocww
+..obboobllocww
+..obbbboooccww
+..osbbbcccwwww
+..osbbbccwwwww
+.oosbbbbcccccc
+obblossbbddddd
+obllbosssddddd
+.ooooooooooooo
+@sit.4 mirror 12,20 tail=4,17 head=12,4
+........oooo
+......oobbbb
+.....obbbccc
+.....obbccww
+....obbbcwww
+....obbccwww
+....obbcwwww
+....obbcwwww
+...obbbcwwww
+...obbbccwww
+..obbbbbcwww
+..obbsbbbcww
+..obsosbblow
+..osoobllocw
+..obboobbocw
+..obbbboocww
+..osbbbccwww
+..osbbbbcccc
+.oosbbbbbddd
+oblbossssddd
+.ooooooooooo
+@sit.3 mirror 11,15 tail=3,13 head=11,3
+.......oooo
+.....oobbbb
+....obbbccc
+....obbccww
+...obbbcwww
+...obbccwww
+...obbcwwww
+..obbbcwwww
+..obbbbcwww
+..obsbbblow
+..osoobllow
+..obboobocw
+..osbbbccww
+.oosbbbbccc
+oblbosssddd
+.oooooooooo
+@sit.2 mirror 9,11 tail=2,9 head=9,2
+.....oooo
+...oobbbb
+..obbbccc
+..obbccww
+.obbbcwww
+.obbccwww
+.obsbblow
+.osobllow
+.obboobcw
+.osbbbccc
+oblbosddd
+.oooooooo
+@sit.1 mirror 7,6 tail=1,4 head=7,1
+..ooooo
+.obbccc
+.obbcww
+.obblow
+.osbbcc
+.oblodd
+..ooooo
+
+// face: no snout, two nostrils, a very wide smile
+@muzzle.L mirror 13,2
+........ccccc
+....ccccwwwww
+..ccwwwwwwwww
+.ccwwwwwwwwww
+..dccwwwwwwww
+....ddddccccc
+@muzzle.S mirror 9,1
+.....cccc
+..cccwwww
+.ccwwwwww
+..dddcccc
+@nose.L mirror 2,1
+s.
+@nose.S mirror 1,1
+s
+@mouth.calm mirror 6,1
+k.....
+.kkkkk
+@mouth.smile mirror 7,1
+k......
+kk.....
+.kkkkkk
+@mouth.open mirror 6,1
+kkkkkk
+kkqqqq
+.kqppp
+..kkkk
+@mouth.sad mirror 5,0
+.kkkk
+k....
+
+// ---------- GILLS (left side; the right side is the reflection) ----------
+@ear.feather.L 13,12
+....op.........
+...opqpo.......
+..opqpqpo......
+...opqqpo......
+....opqqpo.....
+oo...opqqpo....
+pqpoo.opqqpo...
+opqqppoopqqpo..
+.opqqqqppqqqpo.
+..oppqqqqqqqqpo
+....oopppqqqqqq
+..oooo.ooppqqqq
+.opqqppoo.opqqq
+opqqqqqqpppqqqq
+.oppqqqqqqqqqqq
+...oopppqqqqqqq
+......ooopppqqq
+.........ooooo.
+@ear.coral.L 13,11
+...oo..........
+..oppo.oo......
+..oppoopo......
+...opppo..oo...
+oo..oppo.oppo..
+ppo..oppoopo...
+oppoo.opppo....
+.opppo.oppo....
+..ooppoooppo...
+.oo.oppppppqoo.
+oppoooopppppqqo
+.opppppppppppqq
+..ooooppppppqqq
+..oo..oopppppqq
+.oppoopppppqqqq
+.oppppppppqqqq.
+..oooopppqqoo..
+......ooooo....
+@ear.frond.L 13,12
+......ooo......
+....ooGGo......
+...oGGgGo......
+...oGggGo......
+....oGgggo.....
+.ooo.ogGggo....
+oGGGooogGgo....
+oGggGGoogGgo...
+.ogGggGGogGgo..
+..oogGggGggGgo.
+....oogGggGggff
+..oooo.oogGggff
+.oGGGGoooogGgff
+oGggggGGGGgGggf
+.oogGggggggggff
+...oooggggfffff
+......ooooffff.
+..........ooo..
+@ear.bud.L 12,11
+....ooo.......
+...olhho......
+...obllo......
+...osbbo......
+....osbo......
+.....obbo.....
+ooo...obbo....
+lhho...obbo...
+bllboo.osbbo..
+sbblbboosbbbo.
+.osbbbbbbbbbbo
+..ooosbbbbbbbb
+.ooo..osbbbbbb
+olhhoo.osbbbbb
+oblllbbbbbbbbb
+osbbbbbbbbbbb.
+.oossbbbbsso..
+...oooooooo...
+@ear.feather.M 10,9
+...op.......
+..opqpo.....
+.opqqpo.....
+..opqqpo....
+oo.opqqpo...
+pqpoopqqpo..
+opqqppqqqpo.
+.oppqqqqqqqp
+...ooppqqqqq
+.oooo.opqqqq
+opqqppppqqqq
+.oppqqqqqqqq
+...oopppqqq.
+......oooo..
+@ear.coral.M 10,8
+...oo.......
+..oppoo.....
+...oppoo....
+oo.oppppo...
+ppooopppo...
+opppooppo...
+.oopppppqoo.
+oo.oopppppqo
+ppoooppppqqq
+opppppppqqqq
+.ooopppqqqq.
+....oooooo..
+@ear.frond.M 10,9
+.....oo.....
+...ooGGo....
+...oGggo....
+.oo.oGggo...
+oGGoogGgo...
+oGggGoogGgo.
+.ogGggGggGgo
+..oogGggGggf
+.oooooogGgff
+oGGGGGggGggf
+.oogggggggff
+...ooogggff.
+......oooo..
+@ear.bud.M 9,8
+...oo......
+..ohho.....
+..oblo.....
+...obbo....
+oo..obbo...
+hho..obbo..
+bbboosbbbo.
+.osbbbbbbbo
+..oosbbbbbb
+.oo..osbbbb
+ohhoobbbbbb
+osbbbbbbbb.
+.ooosssoo..
+....ooo....
+@ear.feather.S 8,7
+..op.....
+.opqpo...
+..opqpo..
+oo.opqpo.
+pqpoopqpo
+opqqpqqqp
+.ooppqqqq
+.oooopqqq
+opqqppqqq
+.oppqqqq.
+...oooo..
+@ear.coral.S 8,6
+..oo.....
+.oppo....
+..oppoo..
+oo.oppo..
+ppooppqo.
+opppppqqo
+.oooppqqq
+oppppppqq
+.oopppqq.
+...oooo..
+@ear.frond.S 8,7
+...oo....
+..oGGo...
+..oGgo...
+oo.oGgo..
+GGo.ogGo.
+oGgGogGgo
+.ogGggGgg
+..ooogGgf
+.oGGGggff
+..oogggf.
+....ooo..
+@ear.bud.S 7,6
+..oo....
+.ohho...
+.oblo...
+..obbo..
+oo.obbo.
+hhoosbbo
+obbbbbbb
+.ooosbbb
+.ohhbbbb
+..osbbb.
+...oooo.
+@ear.feather.T 5,4
+.op...
+opqpo.
+.opqpo
+oooppq
+pqqqqq
+.oopqq
+...oo.
+@ear.coral.T 5,4
+.oo...
+oppo..
+.oppo.
+oooppq
+pppppq
+.oopqq
+...oo.
+@ear.frond.T 5,4
+.oo...
+oGGo..
+.oGgo.
+ooogGg
+GGGggf
+.oogff
+...oo.
+@ear.bud.T 4,4
+.oo..
+ohho.
+.obo.
+ooobb
+hhbbb
+.oobb
+...oo
+
+// ---------- FINS ----------
+@tail.fin.L.0 20,12
+.....oooooo............
+...oopppppoooo.........
+..opppqpppppppooo......
+.oppqpppqppppppppooo...
+.oppppqpppppbbbppppqoo.
+opqpppppbbbbbbbbbbppqqo
+oppppbbbbbbbbbbbbbbbbbb
+opppbbbbbbbbbbbbbbbbbbb
+opqpbbbbbbbbbbbbbbbbbbb
+.oppsbbbbbbbbbbbbbbbbbb
+.oppqsssbbbbbbbbbbbbbbb
+..oppppqsssssbbbbbbbbbb
+...oopqppppqsssssbbbbbs
+.....oopppqppppqqsssss.
+.......ooopppppppqqoo..
+..........ooooooooo....
+@tail.fin.L.1 20,10
+..oooooo...............
+.oppppppooo............
+oppqppppppppoo.........
+oppppqpppppppppooo.....
+opqpppbbbbpppppppqoo...
+oppppbbbbbbbbbpppppqqo.
+.oppqsbbbbbbbbbbbbbbbbo
+.oppppsbbbbbbbbbbbbbbbb
+..oppqpssbbbbbbbbbbbbbb
+...oppppqssbbbbbbbbbbbb
+....oopqpppsssbbbbbbbbb
+......oopppqppsssbbbbbb
+........ooppppqppsssssb
+..........ooopppppqqss.
+.............oooooooo..
+@tail.ribbon.L.0 20,14
+.ooo...................
+oppqoo.................
+oppppqoo...............
+.oppqppqo..............
+.osbppqppoo............
+..osbbppqppoo..........
+..osbbbbppqppooo.......
+...osbbbbbppqpppoo.....
+...ossbbbbbbppppqqooo..
+....ossbbbbbbbbbppppqqo
+.....ossbbbbbbbbbbbbbbb
+......oossbbbbbbbbbbbbb
+........oossbbbbbbbbbbb
+..........oossssbbbbbbb
+............ooosssssbbb
+...............ooooosss
+....................oo.
+@tail.ribbon.L.1 20,10
+....oooo...............
+.oooppqpoo.............
+oppqpppqppoo...........
+oppppsbbppqpooo........
+.ooossbbbbppqppoooo....
+...oossbbbbbppppppqooo.
+.....oossbbbbbbbbbppqqo
+.......oossbbbbbbbbbbbb
+.........oossbbbbbbbbbb
+...........oosssbbbbbbb
+.............ooosssbbbb
+................oooosss
+....................oo.
+@tail.paddle.L.0 20,9
+...ooooooo.............
+..obbbbbbboo...........
+.obllllbbbbboo.........
+obllllbbsbbbbbooo......
+oblllbbsbbbbbbbbbooooo.
+obblbbsbbsbbbbbbbbbbbbo
+obbbbsbbsbbbbbbbbbbbbbb
+osbbsbbsbbbbbbbbbbbbbbb
+osbsbbsbbsbbbbbbbbbbbbb
+.osbbsbbsbbbbbssssssbbb
+.ossbbbsbbbssoooooooss.
+..osssbbbssoo..........
+...ooossoo.............
+......oo...............
+@tail.paddle.L.1 20,8
+..ooooooo..............
+.obbbbbbboo............
+obllllbbbbboo..........
+oblllbbsbbbbboo........
+obllbbsbbsbbbbbooo.....
+obbbbsbbsbbbbbbbbbooo..
+osbbsbbsbbsbbbbbbbbbboo
+osbsbbsbbsbbbbbbbbbbbbb
+.osbbsbbsbbbbbbbbbbbbbb
+.ossbbbsbbbbssssbbbbbbb
+..osssbbbssoooooosssbbb
+...ooossoo.......ooosss
+.....ooo............oo.
+@tail.fin.M.0 14,8
+....oooo........
+..oopppppooo....
+.oppqppppppqoo..
+oppppbbbbppppqo.
+opqbbbbbbbbbbbbo
+oppbbbbbbbbbbbbb
+oppsbbbbbbbbbbbb
+.oppqssbbbbbbbbb
+..oppppqsssbbbbs
+...oopqppppqsss.
+.....ooooooooo..
+@tail.fin.M.1 14,7
+.oooo...........
+oppppooo........
+opqppppppoo.....
+oppbbbppppqqoo..
+opqbbbbbbbbppqo.
+.oppsbbbbbbbbbbo
+.oppqsbbbbbbbbbb
+..oppppssbbbbbbb
+...oopqppssbbbbs
+.....oopppqqsss.
+.......oooooo...
+@tail.ribbon.M.0 14,10
+oo..............
+pqoo............
+oppqo...........
+.osppqo.........
+.osbbppoo.......
+..osbbbppqoo....
+..ossbbbbpppqoo.
+...ossbbbbbbbbbo
+....oossbbbbbbbb
+......oosssbbbbb
+........ooossssb
+...........oooss
+@tail.ribbon.M.1 14,7
+..ooo...........
+oopqpoo.........
+oppsbppqoo......
+.oossbbbppqooo..
+...oossbbbbppqo.
+.....oossbbbbbbo
+.......ossbbbbbb
+........oossbbbb
+..........ooosss
+.............oo.
+@tail.paddle.M.0 14,7
+..ooooo.........
+.obllbboo.......
+oblllbbbboo.....
+obllbbsbbbbooo..
+obbbbsbbsbbbbboo
+osbbsbbsbbbbbbbb
+osbsbbsbbbbbbbbb
+.osbbsbbbssssbbb
+..ossbbsoo..ooss
+...ooooo........
+@tail.paddle.M.1 14,6
+.ooooo..........
+obllbboo........
+oblllbbbbo......
+obllbbsbbboo....
+osbbsbbsbbbboo..
+osbsbbsbbbbbbboo
+.osbbsbbbbbbbbbb
+..ossbbssssbbbbb
+...ooooo...oosss
+@tail.fin.S.0 9,6
+..oooo.....
+.oppppooo..
+oppbbbppqo.
+opbbbbbbbbo
+opsbbbbbbbb
+.oppssbbbbb
+..ooppqsss.
+....ooooo..
+@tail.fin.S.1 9,5
+.ooo.......
+opppooo....
+oppbbppqo..
+opsbbbbbbo.
+.oppsbbbbbo
+..ooppsbbbb
+....ooosss.
+@tail.ribbon.S.0 9,7
+oo.........
+pqoo.......
+oppqo......
+.osbpqoo...
+..osbbppqo.
+...osbbbbbo
+....oosbbbb
+......oosss
+........oo.
+@tail.ribbon.S.1 9,5
+.ooo.......
+opqpoo.....
+osbbpqoo...
+.oosbbbpqo.
+...oosbbbbo
+.....oosbbb
+.......ooss
+@tail.paddle.S.0 9,5
+.oooo......
+obllboo....
+oblbsbboo..
+obbsbbbbboo
+osbbsbbbbbb
+.osbbssbbbb
+..oooo.ooss
+@tail.paddle.S.1 9,4
+oooo.......
+bllboo.....
+olbsbboo...
+osbbsbbbboo
+.osbbbbbbbb
+..ooosssbbb
+.....ooooss
+@tail.fin.T.0 5,3
+.oooo..
+opbbpo.
+opbbbbo
+.opssbb
+..oooo.
+@tail.fin.T.1 5,2
+oooo...
+opbbpo.
+.opsbbb
+..oooss
+@tail.ribbon.T.0 5,4
+oo.....
+pqo....
+osbqo..
+.osbbo.
+..oosbb
+....oo.
+@tail.ribbon.T.1 5,2
+.ooo...
+opbpoo.
+.oosbbb
+...ooss
+@tail.paddle.T.0 5,3
+.ooo...
+oblbo..
+obbsboo
+.osbbbb
+..oooo.
+@tail.paddle.T.1 5,2
+ooo....
+oblboo.
+osbsbbb
+.ooooss

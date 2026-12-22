@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Typling: the creatures</title>
+<link rel="stylesheet" href="style.css">
+<style>#v{display:flex;flex-wrap:wrap;background:#7dba58;border-block:4px solid #120c14}#v canvas{image-rendering:pixelated;width:33.333%}main{width:min(1200px,100%)}.row{margin:12px 16px}.row button.on{background:var(--honey);color:#2a1a24}</style>
+<header><h1>Typling</h1><p id="who"></p><nav><button id="egg" class="main">New egg</button></nav></header>
+<main><div id="v"></div><div class="row" id="sp"></div><div class="row" id="act"></div></main>
+<script type="module">
+// all six stages of one random creature, side by side, playing the same action
+import { loadArt, SPECIES, STAGES, PALETTES } from './js/creature.js'; import { Actor } from './js/actor.js'; import { randomDna } from './js/store.js';
+const $ = s => document.querySelector(s), acts = { sit: {}, stand: {}, walk: {}, run: ['walk', { run: 1 }], hop: { times: 2 }, eat: {}, sleep: {}, lie: {}, petted: {}, sulk: {}, flinch: {}, perk: {}, startle: {}, yawn: {}, stretch: {}, groom: {}, shake: {}, tailchase: {}, beg: {}, plead: {}, kick: {}, cheer: {} };
+await Promise.all(Object.keys(SPECIES).map(s => loadArt(s)));
+let sp = null, act = 'sit', actors = [];
+const cvs = STAGES.map(() => { const c = document.createElement('canvas'); c.width = 100; c.height = 76; $('#v').append(c); return c; });
+const play = a => { const e = acts[act], [n, o] = Array.isArray(e) ? e : [act, e]; return a.stage ? [n, { ...o }] : ['egg', {}]; };
+const roll = () => { const d = randomDna(sp || undefined); actors = STAGES.map((_, i) => { const a = new Actor(d, i, 50, 70); a.start(...play(a)); return a; }); $('#who').textContent = `${SPECIES[d.species].name}, ${PALETTES[d.palette].name.toLowerCase()}: ${Object.entries(d).filter(([k]) => !['species', 'palette'].includes(k)).map(([k, v]) => k + ' ' + v).join(', ')}`; };
+const mark = (box, b) => { box.querySelectorAll('.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); };
+const btn = (box, t, fn) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => { fn(); mark(box, b); }; box.append(b); return b; };
+mark($('#sp'), btn($('#sp'), 'Any', () => { sp = null; roll(); })); for (const k in SPECIES) btn($('#sp'), SPECIES[k].name, () => { sp = k; roll(); });
+for (const k in acts) { const b = btn($('#act'), k, () => { act = k; actors.forEach(a => a.start(...play(a))); }); if (k === act) b.classList.add('on'); }
+$('#egg').onclick = roll; roll(); let last = performance.now();
+(function frame() { requestAnimationFrame(frame); const t = performance.now(), dt = Math.min(.1, (t - last) / 1000); last = t; actors.forEach((a, i) => { a.update(dt, play); a.x = 50; a.y = 70; const g = cvs[i].getContext('2d'); g.clearRect(0, 0, 100, 76); a.render(g); }); })();
+window.view = { roll: s => { sp = s; roll(); }, play: k => { act = k; actors.forEach(a => a.start(...play(a))); } };
+</script>

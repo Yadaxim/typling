@@ -1,0 +1,50 @@
+# Typling
+
+A typing tutor with a needy pixel creature. It grows with your speed and accuracy, and it stays happy if you keep coming back.
+
+    ./typling            # serves web/ at http://127.0.0.1:4646 and opens it
+    ./typling --no-open --port 4650
+
+`viewer.html` (same address) shows all six stages of a random creature and plays every animation. `sheets/` holds the same as images.
+
+Plain JavaScript modules and a canvas: no build step, no dependencies. Nothing leaves the computer. Progress is kept in the browser's localStorage (`typling.v1`) for that address, so another port or browser starts empty, and clearing site data erases it.
+
+## Rules of the game
+
+- **Growth = skill**, on one fixed scale (`MARKS` in `web/js/lessons.js`): hatchling 5 wpm / 80 %, cub 14 / 88, youngster 25 / 91, teen 40 / 93, adult 60 / 95. Average of the last five rounds. From youngster on, only rounds with the whole alphabet count. Creatures never shrink.
+- **Care = coming back**, the same for everyone: food comes in berries (each species has its own: berry, shrimp, blossom, chili): a lesson with 80% clean keys earns one. The food bar is the tummy (10 berries, empty in 24 h); a berry is eaten at once if it fits, otherwise it goes on the plate (up to 5, 12 more hours), and the creature eats from the plate by itself as the tummy empties. Fun lasts 36 h, affection 48 h; a calm round adds 4–8 to love (by accuracy), a game 0–8 to fun in proportion to its success (fireflies caught out of caught + escaped, balls returned out of returned + dropped). After 72 h without practice it sulks, and three rounds win it back. It never dies or leaves.
+- **Lessons** start at four letters (or where the placement text puts you), unlock groups as speed and accuracy allow, and pick words that contain your slowest and most-missed letters and pairs.
+- Errors are marked with an underline and honey colour, never with red against green.
+
+## Files
+
+| | |
+|---|---|
+| `web/art/*.txt` | every sprite, drawn as a grid: one character = one pixel |
+| `web/js/sprite.js` | reads the grids, composes them |
+| `web/js/creature.js` | palettes, species, how the parts fit together |
+| `web/js/actor.js` | every animation, as poses over time |
+| `web/js/brain.js` | what it does when left alone, per mood |
+| `web/js/room.js` | the scene: time of day, props, effects; paints the creature's home |
+| `web/js/habitats.js` | one home per species (forest clearing, pond; meadow and rocky ledge to come), painted from hand-drawn pieces placed by the creature's own seed, so every home differs a little but stays the same for that creature |
+| `web/art/pond.txt` | the pond's pieces: reeds, cattails, lily pads and flowers, stones, clouds, the lily-pad bed |
+| `web/js/lessons.js`, `words.js` | lesson engine, English word list |
+| `web/js/store.js` | players, needs, saving |
+| `web/js/hands.js` | see-through hands on the helper keyboard (SVG, not pixel art): one drawn left hand (palm, thumb pad, wrist, fingers with coloured nails), mirrored for the right. The finger for the next key turns on its knuckle and stretches or shortens to reach it, filled with its key colour |
+| `web/js/games.js`, `sound.js`, `main.js` | two games, sounds, screens |
+| `web/check.html` | checks the art files for missing parts, unknown colours, uneven rows |
+| `tools/shot.py` | headless Chromium screenshots and scripted runs (needs Python `websockets`) |
+
+For testing, `index.html?speed=5` runs the animations faster, and `typling.force('night')` in the console sets the time of day.
+
+## Adding a species
+
+1. Create `web/art/<name>.txt`: `head`, `stand` and `sit` for stages 1 to 5, its ears and tails in sizes T S M L, and wings if it has them. Whatever is missing is borrowed from `critter.txt`.
+2. Register it in `SPECIES` in `web/js/creature.js`.
+3. Open `check.html`, then `viewer.html`.
+
+Grid format: `@name ox,oy anchor=x,y`, then rows. `mirror` draws the left half only. Letters: `o` outline, `s b l h` fur from shade to highlight, `c d w` belly, `p q` inner ear, `m M n` markings, `k` eye, `i j` iris, `W` glint.
+
+## Credits
+
+Fonts: Silkscreen and JetBrains Mono, both under the SIL Open Font License (texts in `web/fonts/`).

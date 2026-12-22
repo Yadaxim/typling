@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf8><title>sheet</title>
+<style>body{margin:0;background:#8fae8b;font:12px monospace}canvas{image-rendering:pixelated;margin:2px;background:#9dbb98}div{display:inline-block;text-align:center}</style>
+<script type=module>
+import {loadArt,draw,palette} from './js/creature.js';
+const q=new URLSearchParams(location.search), Z=+(q.get('z')||4);
+const sp=q.get('sp')||'critter'; await loadArt(sp);
+window.show=(list)=>{document.body.innerHTML='';for(const [label,dna,stage,pose] of list){const b=draw({species:sp,ear:'fox',tail:'fox',eye:'round',mark:'none',tuft:'none',palette:'ember',...dna},stage,pose);const c=b.toCanvas(palette(dna.palette||'ember'));const crop=document.createElement('canvas');const x0=+(q.get('x0')||14),y0=+(q.get('y0')||8),w=+(q.get('w')||78),h=+(q.get('h')||76);crop.width=w*Z;crop.height=h*Z;const g=crop.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(c,x0,y0,w,h,0,0,w*Z,h*Z);const d=document.createElement('div');d.append(crop,document.createElement('br'),label);document.body.append(d);}};
+window.ready=1;
+</script>

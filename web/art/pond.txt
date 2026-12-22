@@ -1,0 +1,185 @@
+// The axolotl's pond: pieces the pond habitat places (habitats.js). Landscape letters as in world.txt
+// (A B C D sky, E F far, J K L bark browns, M N O P greens, Q R S soil and stone) plus the water letters
+// U deep, V mid, X light (glints, the horizon), Z lily-flower pink. Every letter is recoloured per time of day.
+
+// a tall reed blade, leaning a little
+@reed.a 1,33
+.....O.
+.....O.
+....OP.
+....OP.
+....OO.
+...OPO.
+...OPO.
+...ON..
+..OPN..
+..OPN..
+..OPN..
+..OON..
+..OON..
+.OPON..
+.OPN...
+.OPN...
+.OPN...
+.OPN...
+.OON...
+.OON...
+.ONN...
+.ONN...
+OPNN...
+OPN....
+OPN....
+OPN....
+OON....
+OON....
+ONN....
+ONM....
+ONM....
+NNM....
+NMM....
+NMM....
+
+// a shorter blade bending the other way
+@reed.b 4,21
+O.....
+PO....
+.PO...
+.OP...
+.OPO..
+..OP..
+..OPO.
+..ONO.
+...OP.
+...ON.
+...OPN
+...OPN
+...ONN
+...OON
+...OON
+...ONN
+...ONN
+...NNM
+...NNM
+...NMM
+...NMM
+...NMM
+
+// a cattail: brown head on a long stalk
+@cattail 2,40
+..N..
+..N..
+.JKJ.
+JKLKJ
+JKLKJ
+JKKLJ
+JKLKJ
+JKKKJ
+JKLKJ
+JKKKJ
+JKKKJ
+.JKJ.
+..O..
+..O..
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..ON.
+..NN.
+..NM.
+..NM.
+..NM.
+
+// lily pads floating on the water, seen from the bank: flat, with the notch
+@lily.1 6,4
+...NNN.NNN...
+.NOOOPN.OOON.
+NOOPOOOOOOPON
+MNNOOOOOOONNM
+.MMNNNNNNNMM.
+@lily.2 4,3
+.NNN.NN.
+NOOPNOON
+MNOOOONM
+.MMNNMM.
+@lily.3 5,3
+..NNNN.NN.
+.NOPOONOON
+MNOOOOOONM
+.MMMNNNMM.
+
+// a water-lily flower sitting on its pad
+@lily.f 3,4
+..Z.Z..
+.ZDZDZ.
+ZZDPDZZ
+.ZZZZZ.
+..NNN..
+
+// stones at the water's edge
+@rock.1 5,4
+...RRRR....
+.RRSSSRRR..
+RRSSSSSRRQ.
+RQRRSRRRQQQ
+.QQQQQQQQQ.
+@rock.2 3,3
+..RRR..
+.RSSRR.
+RRSRRQQ
+.QQQQQ.
+
+// clouds, in the sky's lightest colour
+@cloud.1 11,4
+........DDDD..........
+.....DDDDDDDDD..DDD...
+..DDDDDDDDDDDDDDDDDDD.
+DDDDDDDDDDDDDDDDDDDDDD
+.CCCCCDDDDDDDDCCCCCCC.
+@cloud.2 7,3
+....DDDD......
+..DDDDDDDD.DD.
+DDDDDDDDDDDDDD
+.CCCCDDDDCCCC.
+
+// the axolotl's bed: a lily pad lying in a puddle on the bank
+@bed.pond 16,7
+.........VVVVVVVVVVVVVV.........
+....VVVVVMMNNNNNN.NNNNNMVVVVV...
+..VVVVMNNOOOOOOPN..NOOOONNMVVVV.
+.VVVVNOOOPOOOOOOOPNNOOPOOOOMVVV.
+VVVVNOOOOOOOOOOOOOONNOOOOOOONVVV
+VVVVMNOOOOOOOOPOOOOOOOOOOOOONVVU
+.UVVVMNNOOOOOOOOOOOOOOOOONNNMVU.
+..UUVVMMNNNNNNNNNNNNNNNNNMMVVUU.
+....UUUUVVVVVVVVVVVVVVVVVUUUU...
+
+// reed tips for the front band, in front of the creature
+@tips 4,9
+....O.....O.
+...OP.....P.
+O..OP....OP.
+PO.ON..O.ON.
+.P.ON.OP.ON.
+.ON.N.ON.NN.
+.ON.NOPN.NM.
+.NN.NONM.NM.
+.NM.NNNM.MM.

@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf8><title>Typling gallery</title>
+<style>body{margin:0;background:#8fae8b;font:12px monospace}canvas{image-rendering:pixelated;margin:1px;background:#9dbb98;display:block}.r{display:flex;align-items:center}b{width:70px}</style>
+<script type=module>
+// film strips: one row per action, frames left to right. Used for checking the animation by eye.
+import {loadArt} from './js/creature.js'; import {Actor} from './js/actor.js';
+const q=new URLSearchParams(location.search), sp=q.get('sp')||'critter', Z=+(q.get('z')||2); await loadArt(sp);
+window.strip=(dna,stage,list,n=12,crop=[14,14,82,70])=>{document.body.innerHTML='';for(const [name,o,dt] of list){
+  const a=new Actor({species:sp,ear:'fox',tail:'fox',eye:'round',mark:'none',crest:'sprout',palette:'ember',...dna},stage);a.blinkAt=99;a.start(name,o||{});
+  const c=document.createElement('canvas');c.width=n*crop[2]*Z;c.height=crop[3]*Z;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.scale(Z,Z);
+  for(let i=0;i<n;i++){a.x=56;a.y=82;a.update(i?dt||.1:0.001,()=>['pose',{for:99,pose:{body:'sit'}}]);const x=i*crop[2];g.save();g.beginPath();g.rect(x,0,crop[2]-1,crop[3]);g.clip();g.translate(x-crop[0],-crop[1]);a.x=56;a.render(g);g.restore();}
+  const d=document.createElement('div');d.className='r';const b=document.createElement('b');b.textContent=name;d.append(b,c);document.body.append(d);}};
+</script>
