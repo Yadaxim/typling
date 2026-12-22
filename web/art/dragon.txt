@@ -391,13 +391,13 @@ opqqqppqqb
 .oooppqqbb
 ..opqqqqbb
 ...oooosbb
-@ear.ram.S 4,4
-.oooo..
-oTTTTo.
-oTootTo
-otTo.TT
-.oToott
-..oo.oo
+@ear.ram.S 4,5
+.ooo...
+oTTTo..
+.ootTo.
+...otTo
+...oTto
+..oTttT
 @ear.spike.S 3,7
 oo....
 oTo...
@@ -423,26 +423,34 @@ oppqoo.
 oppqqqb
 .oopqbb
 ...oobb
-@ear.ram.T 2,2
-oo..
-TTo.
-otTT
-.oot
-@ear.spike.T 2,3
-o...
-To..
-oTo.
-.oTT
-@ear.prong.T 2,3
-.o..
-oTo.
-.oTo
-.oTT
-@ear.fin.T 3,2
-.oo..
-opqo.
-.oqqb
-..oob
+@ear.ram.T 3,5
+.oo...
+oTTo..
+.ooTo.
+...oTo
+..oTto
+..ottT
+@ear.spike.T 3,5
+o.....
+oTo...
+.oTo..
+.otTo.
+..otTo
+..ottT
+@ear.prong.T 3,5
+o.o...
+oToTo.
+.oTTo.
+.otTo.
+..otTo
+..ottT
+@ear.fin.T 4,5
+.oo....
+opqoo..
+opqqqo.
+.opqqbo
+..oqqbb
+...oobb
 
 // ---------- TAILS ----------
 @tail.spade.L.0 18,18

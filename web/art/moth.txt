@@ -422,26 +422,37 @@ tootTo.
 ..otTo.
 ...otTo
 ....oo.
-@ear.feather.T 2,3
-oo..
-lbo.
-osbo
-.osb
-@ear.club.T 2,3
-oo..
-bbo.
-.obo
-..ob
-@ear.curl.T 2,3
-.oo.
-obo.
-osbo
-.osb
-@ear.twig.T 2,3
-o.o.
-toTo
-.otT
-..ot
+@ear.feather.T 4,6
+ooo...
+olbo..
+oblbo.
+.oobo.
+...obo
+...osb
+....ob
+@ear.club.T 4,6
+.oo...
+obbo..
+obbo..
+.oobo.
+...obo
+...osb
+....ob
+@ear.curl.T 4,6
+.ooo..
+o.obo.
+oo.bo.
+...obo
+...obo
+...osb
+....ob
+@ear.twig.T 4,5
+o.o...
+toTo..
+.otTo.
+..otTo
+...otT
+....ot
 
 // the moth's tail is only a tuft
 @tail.tuft.L.0 5,5
