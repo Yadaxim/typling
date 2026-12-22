@@ -36,8 +36,25 @@ Plain JavaScript modules and a canvas: no build step, no dependencies. Nothing l
 | `web/js/games.js`, `sound.js`, `main.js` | two games, sounds, screens |
 | `web/check.html` | checks the art files for missing parts, unknown colours, uneven rows |
 | `tools/shot.py` | headless Chromium screenshots and scripted runs (needs Python `websockets`) |
+| `tools/test.py`, `tools/browser.py` | the tests (see below) |
+| `web/tests/` | unit tests (`unit.js`, also runnable by hand at `tests/unit.html`) and the helpers the flow tests inject |
 
 For testing, `index.html?speed=5` runs the animations faster, and `typling.force('night')` in the console sets the time of day.
+
+## Tests
+
+    python3 tools/test.py          # all: unit, art, flows (about 2 minutes)
+    python3 tools/test.py unit     # or: art, flows
+
+- **unit**: care (berries, the plate, how fast the bars run down, sulking), lessons (weak keys and pairs, unlocking,
+  growth marks), every species at every stage and pose, random creatures, every home at every time of day (the same
+  seed always paints the same home, two seeds differ, no holes).
+- **art**: `check.html` over every art file: missing parts, unknown colours, parts running off the buffer.
+- **flows**: the real game, played by a script in a fresh page each: a new player hatching an egg into its species and
+  home, lessons that earn or miss a berry or fill the plate, a calm round, both games, the player and egg screens without
+  a scene, delete and start over, no word jumping lines, the helper keyboard and hands.
+
+A flow also fails on any page or console error. New features add their tests here.
 
 ## Adding a species
 
