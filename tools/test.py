@@ -29,11 +29,12 @@ FLOWS = [
       if (typling.room.home !== H.HOME_OF[sp]) return 'home ' + typling.room.home + ' for ' + sp;
       if (typling.me.petName !== 'Bob') return 'name ' + typling.me.petName;
       return 'ok';"""),
-    ('a clean lesson feeds the creature a berry, and the bars show on the results', "{stage:5,needs:{food:40}}", r"""
+    ('a clean lesson feeds the creature a berry at its bowl, and the bars show on the results', "{stage:5,needs:{food:40}}", r"""
       key('1'); await until(() => typling.round); await auto(12);
       await until(() => document.querySelector('.nums')); const bars = document.querySelectorAll('.nums ~ .care .meter').length;
       await until(() => !typling.busy, 20000);
       if (bars !== 3) return 'bars on results: ' + bars;
+      if (Math.abs(typling.actor.x - typling.room.bowlX) > 40) return `ate at x ${typling.actor.x}, the bowl is at ${typling.room.bowlX}`;
       if (Math.round(typling.me.needs.food) !== 50) return 'food ' + typling.me.needs.food;
       return 'ok';"""),
     ('a sloppy lesson earns no berry', "{stage:5,needs:{food:40}}", r"""
@@ -111,6 +112,11 @@ FLOWS = [
       if (!k || !k.classList.contains('next')) return 'key ' + want + ' not lit';
       if (!document.querySelector('svg.phantom path')) return 'no hands';
       return /finger|thumb/.test(document.querySelector('#finger').textContent) ? 'ok' : 'hint: ' + document.querySelector('#finger').textContent;"""),
+    ('at night, left alone, it goes to sleep in its bed, on whichever side the bed is', "{stage:4,id:'sleepy-left'}", r"""
+      typling.force('night'); const t0 = performance.now();
+      while (typling.actor.act !== 'sleep' && performance.now() - t0 < 40000) await zz(250);
+      if (typling.actor.act !== 'sleep') return 'still ' + typling.actor.act + ' after 40 s';
+      return Math.abs(typling.actor.x - typling.room.bed.x) < 4 ? 'ok' : `asleep at ${typling.actor.x}, the bed is at ${typling.room.bed.x}`;"""),
     ('every home shows in the game for its species, at every time of day', "{stage:4}", r"""
       const H = await import('/js/habitats.js'), C = await import('/js/creature.js'), out = [];
       for (const sp in C.SPECIES) for (const t of ['day', 'dawn', 'dusk', 'night']) { typling.force(t); typling.room.setHome(H.HOME_OF[sp], 'x' + sp, C.SPECIES[sp].food); await zz(80); if (typling.room.home !== H.HOME_OF[sp]) out.push(sp); }

@@ -719,3 +719,23 @@ kWWWWWWWWWWWWWk
 .kWWkkWWkkWk...
 .kWk.kWk.kWk...
 ..k...k...k....
+
+// ---------- extras a forest may have (habitats.js picks 0-2 per creature) ----------
+// a fallen log
+@log 15,8
+..JJJJJJJJJJJJJJJJJJJJJJJJJ...
+.JLLLKKKKLLLKKKKKLLLKKKKKJJJJ.
+JLKKKKLLKKKKKKLLKKKKKKLLJLKLJ.
+JLKKKKKKKKKKKKKKKKKKKKKKJKJKJ.
+JKKRKKKKKKRKKKKKKKRKKKKKJLKLJ.
+JKRRKKKKKRRKKKKKKRRKKKKKJJJJ..
+.JRRRRRRRRRRRRRRRRRRRRRRJ.....
+..JJJJJJJJJJJJJJJJJJJJJJ......
+.....N..O.....NO....N..O......
+// one toadstool; a ring is several
+@toadstool 2,4
+.eee.
+eWeWe
+eeeee
+..W..
+..W..

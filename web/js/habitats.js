@@ -31,6 +31,11 @@ function ridge(g, r, W, base, amp, colour, edge, jagged) {
 }
 const mirrored = (g, img, x, y, flip) => { if (!flip) return g.drawImage(img, x - img.ox, y - img.oy); g.save(); g.translate(x, y); g.scale(-1, 1); g.drawImage(img, -img.ox, -img.oy); g.restore(); };
 
+// Extras (2026-12-22): each home has a few things only some creatures' homes have. extras() picks none, one or two,
+// with the home's second random stream (k.r2); spot() finds a place on the ground clear of the bed and the bowl.
+function extras(k, list) { const r = k.r2, n = r() < .2 ? 0 : r() < .6 ? 1 : 2, pool = [...list], out = []; for (let i = 0; i < n && pool.length; i++) out.push(pool.splice(Math.floor(r() * pool.length), 1)[0]); return out; }
+function spot(k, w, lo = 34, hi = 222) { for (let i = 0; i < 20; i++) { const x = lo + Math.round(k.r2() * (hi - lo)); if (Math.abs(x - k.bedX) > 22 + w / 2 && Math.abs(x - k.bowlX) > 14 + w / 2) return x; } return k.bedX > 128 ? 90 : 166; }
+
 // the distant tree line, fading into the sky
 function farTrees(k, y0, fill) {
   const { g, tile, pal, time, W, FLOOR } = k;
@@ -47,9 +52,14 @@ export const HOMES = {
       farTrees(k, 42, true);
       rep('fartrees', 58, 52 - Math.floor(r() * 20));
       rep('ground', FLOOR - 1);
-      for (const x of [14 + Math.round(between(r, -3, 2)), 238 + Math.round(between(r, -2, 3))]) { for (let y = 0; y < FLOOR - 7; y += 24) { const h = Math.min(24, FLOOR - 7 - y); g.drawImage(T('trunk'), 0, 0, 22, h, x - 11, y, 22, h); } g.drawImage(T('roots'), x - 19, FLOOR - 7); }
+      const inward = k.r2() < .4 ? Math.round(10 + k.r2() * 14) : 0, which = k.r2() < .5;
+      for (const x of [14 + Math.round(between(r, -3, 2)) + (which ? inward : 0), 238 + Math.round(between(r, -2, 3)) - (which ? 0 : inward)]) { for (let y = 0; y < FLOOR - 7; y += 24) { const h = Math.min(24, FLOOR - 7 - y); g.drawImage(T('trunk'), 0, 0, 22, h, x - 11, y, 22, h); } g.drawImage(T('roots'), x - 19, FLOOR - 7); }
       const c0 = Math.floor(r() * 4); for (let i = 0; i < 4; i++) g.drawImage(T('canopy'), i * 64, [0, -3, -4, 0, -2][(i + c0) % 5]);
       g.drawImage(T('fern'), 30 + Math.round(r() * 10), FLOOR - 11); g.drawImage(T('fern'), 190 + Math.round(r() * 12) - (r() < .5 ? 60 : 0), FLOOR - 12);
+      for (const e of extras(k, ['log', 'ring'])) {
+        if (e === 'log') mirrored(g, T('log'), spot(k, 30), FLOOR + 1, k.r2() < .5);
+        else { const cx = spot(k, 24), n = 4 + Math.floor(k.r2() * 3); for (let i = 0; i < n; i++) { const a = Math.PI * (i / (n - 1)); mirrored(g, T('toadstool'), cx + Math.round(Math.cos(a) * 12), FLOOR + 2 - Math.round(Math.sin(a) * 3), false); } }
+      }
       for (let x = 2 + Math.floor(r() * 10); x < W; x += 22 + Math.floor(r() * 40)) f.drawImage(T(r() < .5 ? 'blades.1' : 'blades.2'), x, 5);
     },
   },
@@ -81,6 +91,10 @@ export const HOMES = {
       // reeds and cattails framing both sides, and a small clump somewhere along the shore
       const clump = (cx, spread, n) => { const items = []; for (let i = 0; i < n; i++) items.push([cx + Math.round(between(r, -spread, spread)), FLOOR + 1 + Math.round(r() * 4), r() < .3 ? 'cattail' : r() < .5 ? 'reed.a' : 'reed.b', r() < .5]); items.sort((a, b) => a[1] - b[1]).forEach(([x, y, n, fl]) => mirrored(g, T(n), x, y, fl)); };
       clump(10, 12, 9); clump(W - 10, 12, 9); clump(70 + Math.round(r() * 110), 6, 3 + Math.floor(r() * 2));
+      for (const e of extras(k, ['jetty', 'frog'])) {
+        if (e === 'jetty') { const left = k.bedX > 128; mirrored(g, T('jetty'), left ? 0 : W, 70, !left); }
+        else mirrored(g, T('frogstone'), 60 + Math.round(k.r2() * 136), top + 14 + Math.round(k.r2() * 6), k.r2() < .5);
+      }
       for (let x = 2 + Math.floor(r() * 10); x < W; x += 22 + Math.floor(r() * 40)) f.drawImage(T(r() < .4 ? 'tips' : r() < .5 ? 'blades.1' : 'blades.2'), x, 5);
     },
     // a few glints on the water come and go
@@ -108,7 +122,11 @@ export const HOMES = {
       // tall flowers framing both sides; a small bunch somewhere in between; moonflowers that glow after dark
       const glow = [], kinds = ['daisy', 'bluebell', 'buttercup', 'reed.b'];
       const bunch = (cx, spread, n, tall) => { const items = []; for (let i = 0; i < n; i++) { const nm = tall && r() < .45 ? 'foxglove' : r() < .12 ? 'moonflower' : kinds[Math.floor(r() * kinds.length)]; items.push([cx + Math.round(between(r, -spread, spread)), FLOOR + 1 + Math.round(r() * 4), nm, r() < .5]); } items.sort((a, b) => a[1] - b[1]).forEach(([x, y, nm, fl]) => { mirrored(g, T(nm), x, y, fl); if (nm === 'moonflower') glow.push([x + (fl ? -0 : 0), y - 8]); }); };
-      bunch(12, 13, 11, true); bunch(W - 12, 13, 11, true);
+      for (const e of extras(k, ['fence', 'hive'])) {
+        if (e === 'fence') { const x0 = Math.round(k.r2() * 120); for (let x = x0; x < x0 + 64 + Math.round(k.r2() * 70); x += 32) g.drawImage(T('fence'), x, FLOOR - 13); }
+        else mirrored(g, T('beehive'), spot(k, 14), FLOOR + 1, false);
+      }
+      bunch(12 + Math.round(k.r2() * 14), 13, 11, true); bunch(W - 12 - Math.round(k.r2() * 14), 13, 11, true);
       for (let i = 0, n = 1 + Math.floor(r() * 2); i < n; i++) bunch(60 + Math.round(r() * 120), 7, 3 + Math.floor(r() * 3), false);
       if (glow.length < 2) for (const x of [40 + Math.round(r() * 20), 170 + Math.round(r() * 20)]) { mirrored(g, T('moonflower'), x, FLOOR + 2, false); glow.push([x, FLOOR - 6]); }
       k.spots = glow.map(([x, y], i) => ({ x, y, s: i * 1.9 }));
@@ -144,7 +162,8 @@ export const HOMES = {
       for (let i = 0; i < 4; i++) mirrored(g, T('boulder.3'), 50 + Math.round(r() * 150), FLOOR + 4 + Math.round(r() * 14), r() < .5);
       // rock piles and slabs framing both sides, a boulder or two in between, dry tufts
       const pile = (cx, side) => { mirrored(g, T('slab'), cx + side * 2, FLOOR + 3, side < 0); mirrored(g, T('boulder.1'), cx - side * 10, FLOOR + 4, r() < .5); mirrored(g, T('boulder.2'), cx + side * 14, FLOOR + 5, r() < .5); mirrored(g, T('tuft'), cx - side * 18, FLOOR + 3, r() < .5); };
-      pile(10, -1); pile(W - 10, 1);
+      pile(10 + Math.round(k.r2() * 12), -1); pile(W - 10 - Math.round(k.r2() * 12), 1);
+      for (const e of extras(k, ['crystals', 'pillar'])) mirrored(g, T(e), e === 'pillar' ? (k.bedX > 128 ? 34 + Math.round(k.r2() * 30) : W - 34 - Math.round(k.r2() * 30)) : spot(k, 14), FLOOR + 1, k.r2() < .5);
       for (let i = 0, n = 1 + Math.floor(r() * 2); i < n; i++) mirrored(g, T(r() < .5 ? 'boulder.2' : 'boulder.1'), 70 + Math.round(r() * 110), FLOOR + 2, r() < .5);
       for (let i = 0; i < 3; i++) mirrored(g, T('tuft'), 40 + Math.round(r() * 170), FLOOR + 2 + Math.round(r() * 3), r() < .5);
       k.spots = { cracks, smoke: [vx, vy - 24] };
@@ -178,8 +197,9 @@ export const HOMES = {
       for (let x = 6 + Math.floor(r() * 14); x < W; x += 14 + Math.floor(r() * 30)) mirrored(g, far('pine.small'), x, near[Math.min(W - 1, x)] + 3 + Math.floor(r() * 4), r() < .5);
       // shade on the snow: soft blue streaks, more towards you
       g.fillStyle = rgb(SN.X); for (let i = 0; i < 90; i++) { const x = Math.floor(r() * W), d = r(), y = Math.round(near[x] + 3 + d * (FLOOR - near[x] - 3)); g.fillRect(x, y, 2 + Math.floor(r() * 5), 1); }
+      const ex = extras(k, ['pond', 'arch', 'pines']);
       // the frozen pond, somewhere in the middle distance
-      const px = 70 + Math.round(r() * 110); mirrored(g, S('ice.pond'), px, 78 + Math.round(r() * 2), r() < .5);
+      if (ex.includes('pond')) mirrored(g, S('ice.pond'), 70 + Math.round(k.r2() * 110), 78 + Math.round(k.r2() * 2), k.r2() < .5);
       // the ground: the grass tile, snowed over
       const ground = tile('ground', time + 'snowground', { ...pal, M: SN.g, N: SN.X, O: SN.W, P: white });
       for (let x = 0; x < W; x += ground.width) g.drawImage(ground, x, FLOOR - 1);
@@ -188,7 +208,9 @@ export const HOMES = {
       const rocks = [[34 + Math.round(r() * 30), r() < .5], [196 + Math.round(r() * 30), r() < .5]];
       for (const [x, fl] of rocks) mirrored(g, S(r() < .4 ? 'frock.tall' : 'frock'), x, FLOOR + 1, fl);
       const side = (x0, dir) => { const n = 1 + Math.floor(r() * 2); for (let i = 0; i < n; i++) mirrored(g, S(i ? 'pine.small' : 'pine.big'), x0 + dir * (i * 16 + Math.round(r() * 6)), FLOOR + 2 + i, r() < .5); };
-      side(8 + Math.round(r() * 6), 1); side(W - 8 - Math.round(r() * 6), -1);
+      if (ex.includes('arch')) mirrored(g, S('icearch'), spot(k, 30), FLOOR + 1, false);
+      if (ex.includes('pines')) { const cx = spot(k, 30); for (const [dx, dy] of [[-9, 0], [8, 1], [0, 3]]) mirrored(g, S('pine.small'), cx + dx, FLOOR + 1 + dy, k.r2() < .5); }
+      side(8 + Math.round(r() * 6) + Math.round(k.r2() * 10), 1); side(W - 8 - Math.round(r() * 6) - Math.round(k.r2() * 10), -1);
       // snow on the front band
       for (let x = 2 + Math.floor(r() * 10); x < W; x += 24 + Math.floor(r() * 30)) f.drawImage(S('drift.2'), x, 10);
       // where the flakes fall from: a fixed scatter, so every creature's snow falls its own way

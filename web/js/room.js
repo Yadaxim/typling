@@ -40,7 +40,7 @@ export class Room {
     this.cv = canvas; canvas.width = RW; canvas.height = RH;
     this.ctx = canvas.getContext('2d'); this.ctx.imageSmoothingEnabled = false;
     this.fx = []; this.time = timeOfDay(); this.t = 0; this.plate = 0; this.home = 'forest'; this.seed = ''; this.food = { big: 'berry', small: 'berry.s' }; this.ball = { x: 168, y: 104, vx: 0, z: 0, vz: 0, r: 0, show: true };
-    this.pebble = { x: 0, y: 0, vx: 0, on: false }; this.actor = null; this.flies = []; this.thought = null; this.drawExtra = null; this.butterfly = null;
+    this.pebble = { x: 0, y: 0, vx: 0, on: false }; this.bowlX = 62; this.actor = null; this.flies = []; this.thought = null; this.drawExtra = null; this.butterfly = null;
     this.nightFlies = Array.from({ length: 9 }, () => ({ x: rnd(10, 246), y: rnd(30, 88), s: rnd(0, 9) }));
   }
   // the creature's home, painted from its own seed (habitats.js)
@@ -53,9 +53,13 @@ export class Room {
     this.front = document.createElement('canvas'); this.front.width = RW; this.front.height = 14; const f = this.front.getContext('2d');
     const stars = () => { if (this.time !== 'night') return; g.fillStyle = '#dfe9ff'; for (const [x, y] of [[40, 22], [67, 31], [96, 18], [118, 36], [141, 23], [171, 30], [188, 17], [84, 42], [205, 38], [56, 47], [155, 44]]) g.fillRect(x, y, 1, 1); };
     const H = HOMES[this.home];
-    const kit = { g, f, T, tile, pal, time: this.time, r: seeded(this.home + '|' + this.seed), W: RW, H: RH, FLOOR, rep, stars };
+    // the bed and the bowl swap sides for half the creatures; extras get their own random numbers, so adding one
+    // never moves the rest of a home
+    const flip = seeded(this.home + '|' + this.seed + '|side')() < .5, bedX = flip ? RW - H.bed.x : H.bed.x;
+    this.bowlX = flip ? RW - 62 : 62;
+    const kit = { g, f, T, tile, pal, time: this.time, r: seeded(this.home + '|' + this.seed), r2: seeded(this.home + '|' + this.seed + '|extras'), W: RW, H: RH, FLOOR, rep, stars, bedX, bowlX: this.bowlX };
     H.paint(kit); this.spots = kit.spots;
-    this.pal = pal; this.bed = { ...H.bed, img: H.bed.name === 'nest' ? propTile('nest') : T(H.bed.name) };
+    this.pal = pal; this.bed = { ...H.bed, x: bedX, img: H.bed.name === 'nest' ? propTile('nest') : T(H.bed.name) };
     this.bg = c; return c;
   }
   setActor(a) { this.actor = a; a.fx = (n, who) => this.emit(n, who); }
@@ -97,9 +101,9 @@ export class Room {
     const L = [];
     const bed = this.bed; if (!this.hideBed) L.push([92, () => this.img(bed.img, bed.x, bed.y)]);
     if (!this.hideBowl) L.push([99.5, () => {   // the plate with its berries piled up: three at the back, two in front
-      this.img(propTile('bowl.0'), 62, 100); const n = Math.ceil(this.plate - 1e-6);
-      [[-1, 95], [-6, 96], [4, 96], [-4, 92], [2, 92]].slice(0, n).forEach(([dx, y]) => this.img(propTile(this.food.small), 62 + dx, y));   // a row in the bowl, then two on top
-      if (n) this.img(propTile('bowl.front'), 62, 100);
+      const bx = this.bowlX; this.img(propTile('bowl.0'), bx, 100); const n = Math.ceil(this.plate - 1e-6);
+      [[-1, 95], [-6, 96], [4, 96], [-4, 92], [2, 92]].slice(0, n).forEach(([dx, y]) => this.img(propTile(this.food.small), bx + dx, y));   // a row in the bowl, then two on top
+      if (n) this.img(propTile('bowl.front'), bx, 100);
     }]);
     const b = this.ball; if (b.show) L.push([b.y, () => { this.shadow(b.x, b.y, 1, .6); this.img(ballTile(b.r), b.x, b.y - b.z); }]);
     const p = this.pebble; if (p.on) L.push([p.y, () => this.img(propTile('pebble'), p.x, p.y - p.z)]);

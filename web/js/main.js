@@ -80,9 +80,9 @@ function newcomer(old) {
   more.onclick = roll; roll(); panel.append(f, box, more); if (old) f.querySelector('input').value = old.name; f.querySelector('input').focus();
 }
 function enter(p) {
-  document.body.classList.remove('lobby'); me = p; db.current = p.id; age(p); save(); stir(now()); room.setHome(HOME_OF[p.dna.species], p.id, SPECIES[p.dna.species].food);
+  document.body.classList.remove('lobby'); me = p; db.current = p.id; age(p); save(); stir(now()); room.setHome(HOME_OF[p.dna.species], p.id, SPECIES[p.dna.species].food); room.backdrop();
   actor = new Actor(p.dna, p.stage, 128, 103); room.setActor(actor); brain = idle(room, () => mood(me), now); room.cine = null;
-  if (p.stage && p.trust < 3) { actor.x = 200; actor.y = 97; actor.start('sulk', { for: 14 }); }
+  if (p.stage && p.trust < 3) { actor.x = room.bed.x + (room.bed.x > 128 ? 4 : -4); actor.y = 97; actor.start('sulk', { for: 14 }); }
   else if (p.stage) { actor.x = 60; actor.start('walk', { to: 128, toY: 106, run: 1 }); }
   home();
 }
@@ -233,8 +233,8 @@ async function after(res, fresh, forgave, kind, r, got, was) {
   busy = true; results(res, fresh, r, was); actor.dusty = me.trust < 3 || forgave;
   if (kind === 'food') {
     const pl = me.plate || 0;
-    if (got === 'ate') { room.plate = pl + 1; room.add('fx.starS', 62, 88, { vy: -8, life: .5 }); await actor.now('walk', { to: 62 + [0, 14, 18, 22, 29, 30][me.stage], toY: 101, run: 1 }); actor.dir = -1; room.onBite = () => sound.munch(); await actor.now('eat', { bites: 4 }); room.onBite = null; room.plate = pl; }
-    else if (got === 'plate') { room.plate = pl; room.add('fx.starS', 62, 88, { vy: -8, life: .5 }); say(`${name()} is full. The ${food()} goes on the plate (${pl} of ${PLATE}).`, 5000); await actor.now('hop', { times: 1 }); }
+    if (got === 'ate') { room.plate = pl + 1; const bs = room.bowlX < 128 ? 1 : -1; room.add('fx.starS', room.bowlX, 88, { vy: -8, life: .5 }); await actor.now('walk', { to: room.bowlX + bs * [0, 14, 18, 22, 29, 30][me.stage], toY: 101, run: 1 }); actor.dir = -bs; room.onBite = () => sound.munch(); await actor.now('eat', { bites: 4 }); room.onBite = null; room.plate = pl; }
+    else if (got === 'plate') { room.plate = pl; room.add('fx.starS', room.bowlX, 88, { vy: -8, life: .5 }); say(`${name()} is full. The ${food()} goes on the plate (${pl} of ${PLATE}).`, 5000); await actor.now('hop', { times: 1 }); }
     else if (got === 'full') say(`${name()} is stuffed and the plate is full. No ${food()} needed.`, 5000);
     else say(`No ${food()} this time: a ${food()} needs ${BERRY_ACC * 100}% clean keys.`, 5000);
     refresh();   // the bars on the results screen catch up

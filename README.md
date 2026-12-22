@@ -15,6 +15,11 @@ Ten kinds of creature, two to each home. The egg decides which:
 | rocky ledge | Cindling, a little dragon (chilies); Pebblin, a cut-stone creature with crystal shards (gem candy) |
 | snowy hill | Snowpup, a fox pup with a cream ruff (snowberries); Yetling, a shaggy little yeti with horns (pinecones) |
 
+Every creature's home is its own: the creature's id seeds where things go. The bed and the bowl stand on one side or the
+other, the framing trees, reeds, flowers, rocks and pines shift, and each home may have none, one or two extras:
+forest a fallen log or a ring of toadstools; pond a jetty or a frog on a stone; meadow a fence or a beehive; ledge a
+crystal cluster or a stone pillar; snowy hill a frozen pond, an ice arch or a cluster of small pines.
+
 The new six (2026-12-22) have their own heads, ears, tails and crests and borrow the critter's bodies and faces.
 
 `viewer.html` (same address) shows all six stages of a random creature and plays every animation. `sheets/` holds the same as images.

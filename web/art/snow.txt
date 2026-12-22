@@ -115,3 +115,27 @@ WXXgLgKgLgKLgKgLgKgLKgXW.
 .WXXggggggggggggggggXXW..
 ..WWXXXXXXXXXXXXXXXXWW...
 ....WWWWWWWWWWWWWWWW.....
+
+// ---------- extras a snowy hill may have ----------
+// an arch of ice
+@icearch 15,19
+........XXXXXXXXXXXXXX........
+.....XXXWWWWWWWWWWWWWWXXX.....
+...XXWWWbbbbbbbbbbbbbbWWWXX...
+..XWWbbbbXXXXXXXXXXXXbbbbWWX..
+.XWbbbXX..............XXbbbWX.
+.XWbbX..................XbbWX.
+XWbbX....................XbbWX
+XWbbX....................XbbWX
+XWbVX....................XVbWX
+XWbbX....................XbbWX
+XWbbX....................XbbWX
+XWbVX....................XVbWX
+XWbbX....................XbbWX
+XWbbX....................XbbWX
+XWbbX....................XbbWX
+XWbbX....................XbbWX
+XWbbX....................XbbWX
+XWWbbX..................XbbWWX
+XXWWWWX................XWWWWXX
+.XXXXXX................XXXXXX.

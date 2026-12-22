@@ -106,3 +106,44 @@ JRRQJeeffffffffffeeJQQJ..
 .JQQJJeeeeeeeeeeeeJJQJ...
 ..JJJQQJJJJJJJJJJQQJJ....
 ....JJJJ.......JJJJ......
+
+// ---------- extras a ledge may have ----------
+// a crystal cluster on a rock
+@crystals 7,12
+......W.......
+.....WbX......
+..W..bbX......
+.WbX.bbX..W...
+.bbX.bbbX.bX..
+.bbbXbbbXWbbX.
+.bbbXbbbXbbbX.
+..bbbbbbbbbX..
+.SSSSSSSSSSSS.
+SSRSSSSRSSSSSS
+SRRSSSRRSSSRRS
+.SSSSSSSSSSSS.
+..RRRRRRRRRR..
+// a stack of stone, like a pillar
+@pillar 6,21
+..JJJJJJJJ..
+.JLLLKKKKKJ.
+.JLKKKKKKQJ.
+JJJJJJJJJJJJ
+.JLLKKKKKQJ.
+.JLKKKKKQQJ.
+.JLKKKKKKQJ.
+.JLKKKKKQQJ.
+JJJJJJJJJJJJ
+.JLLKKKKKQJ.
+.JLKKKKKKQJ.
+.JLKKKKKQQJ.
+.JLKKKKKKQJ.
+.JLKKKKKQQJ.
+JJJJJJJJJJJJ
+.JLLKKKKKQJ.
+.JLKKKKKKQJ.
+.JLKKKKKQQJ.
+.JLKKKKKKQJ.
+JLLKKKKKKQQJ
+JLKKKKKKKQQJ
+JJJJJJJJJJJJ

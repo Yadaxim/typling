@@ -100,6 +100,10 @@ test("a creature's home is always the same, and differs from another creature's"
 test('no home leaves holes in the backdrop', () => {
   for (const h in HOMES) for (const s of ['a', 'b', 'c']) { const d = paint(h, s, 'day'); let holes = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 255) holes++; eq(holes, 0, `${h}/${s} transparent pixels`); }
 });
+test('the bed and the bowl sit on either side, the same for one creature every time', () => {
+  const side = (h, seed) => { const r = new Room(document.createElement('canvas')); r.time = 'day'; r.setHome(h, seed); r.backdrop(); return [r.bed.x, r.bowlX]; };
+  for (const h in HOMES) { const seen = new Set(); for (const s of 'abcdefghijklmnop') { const [bed, bowl] = side(h, s); ok((bed > 128) !== (bowl > 128), `${h}/${s}: bed and bowl on one side`); eq(side(h, s), [bed, bowl], `${h}/${s} moved`); seen.add(bed > 128); } eq(seen.size, 2, `${h}: always the same side`); }
+});
 test('the seeded random numbers repeat for the same seed', () => { const a = seeded('x'), b = seeded('x'), c = seeded('y'); const A = [a(), a(), a()]; eq([b(), b(), b()], A); ok(c() !== A[0], 'other seed'); });
 
 // ---------------------------------------------------------------- run
