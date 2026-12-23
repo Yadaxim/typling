@@ -293,6 +293,104 @@ kPYPk
 ..G..
 ..G..
 // a small berry for the pile on the plate
+// Bloomlet's food: a dewdrop
+@dewdrop 3,8
+...k...
+..kTk..
+.kTWTk.
+.kTWTk.
+kTWTTtk
+kTTTTtk
+ktTTTtk
+.kttTk.
+..kkk..
+@dewdrop.s 2,5
+..k..
+.kTk.
+kTWTk
+ktTtk
+.kkk.
+// Shellby's food: a lettuce leaf
+@lettuce 4,7
+..kkkk..
+.kGGGGk.
+kGGgGGGk
+kGgGgGGk
+kGGgGgGk
+.kGGgGk.
+..kkgkk.
+....k...
+@lettuce.s 2,4
+.kkk.
+kGgGk
+kGgGk
+.kgk.
+..k..
+// Puffkin's food: a four-leaf clover
+@clover 3,8
+.kk.kk.
+kGGkGGk
+kGgGgGk
+.kGgGk.
+kGGgGGk
+kGgkgGk
+.kk.kk.
+...k...
+...k...
+@clover.s 2,4
+kk.kk
+kGkGk
+.kGk.
+kGkGk
+..k..
+// Pebblin's food: a gem candy
+@gemcandy 3,7
+...k...
+..kPk..
+.kPWPk.
+kPPWPpk
+kpPPPpk
+.kpPpk.
+..kpk..
+...k...
+@gemcandy.s 2,4
+..k..
+.kPk.
+kPWpk
+.kpk.
+..k..
+// Snowpup's food: a snowberry
+@snowberry 3,6
+..kGk..
+.kWWWk.
+kWWWWSk
+kWWWSSk
+kSWSSsk
+.kSssk.
+..kkk..
+@snowberry.s 2,4
+.kGk.
+kWWSk
+kWSsk
+.kkk.
+// Yetling's food: a pinecone
+@pinecone 3,8
+...k...
+..kBk..
+.kBYBk.
+kbBYBbk
+kBYBYBk
+kbBYBbk
+.kBYBk.
+..kbk..
+...k...
+@pinecone.s 2,5
+..k..
+.kBk.
+kBYBk
+kbBbk
+.kbk.
+..k..
 @berry.s 2,5
 .kGk.
 krRrk
@@ -485,6 +583,70 @@ kkkk
 @fx.spark 0,0
 Y
 // thought bubble, and what it wants
+// game pieces (games.js): a bubble with a letter in it, a stepping stone, a tower block, the tug flag
+@fx.bubble 7,7
+....BBBBBB.....
+..BBCCCCCCBB...
+.BCCWW....CCB..
+.BCWW......CB..
+BCCW........CB.
+BCW.........CB.
+BC..........CB.
+BC..........CB.
+BC..........CB.
+BCC........CCB.
+.BC........WCB.
+.BCC......WCB..
+..BBCCCCCCBB...
+....BBBBBB.....
+@fx.flag 1,8
+kk...
+kRRk.
+kRrRk
+kRRk.
+kk...
+k....
+k....
+k....
+@stone 11,4
+.....kkkkkkkkkkkk.....
+..kkkSSSSSSSSSSSSkkk..
+.kSSSSWSSSSSSSSSSsssk.
+kSSSSSSSSSSSSSssssssk.
+ksSSSSSSSSsssssssssssk
+.kssssssssssssssssskk.
+..kkkkssssssssskkkk...
+......kkkkkkkkk.......
+// bigger stones for bigger creatures (stepping stones picks one by stage)
+@stone.mid 14,5
+.......kkkkkkkkkkkkkk.......
+...kkkkSSSSSSSSSSSSSSkkkk...
+.kkSSSSSWWSSSSSSSSSSSSsssk..
+kSSSSSSWSSSSSSSSSSSSSssssskk
+kSSSSSSSSSSSSSSSSSSsssssssk.
+ksSSSSSSSSSSSssssssssssssssk
+.kssssssssssssssssssssssskk.
+..kkkkssssssssssssssskkkk...
+......kkkkkkkkkkkkkkk.......
+@stone.big 17,5
+.........kkkkkkkkkkkkkkkkk........
+....kkkkkSSSSSSSSSSSSSSSSSkkkkk...
+..kkSSSSSSSWWSSSSSSSSSSSSSSSssskk.
+.kSSSSSSSSWSSSSSSSSSSSSSSSSsssssk.
+kSSSSSSSSSSSSSSSSSSSSSSSSssssssssk
+kSSSSSSSSSSSSSSSSSSSSSssssssssssk.
+ksSSSSSSSSSSSSSssssssssssssssssssk
+.ksssssssssssssssssssssssssssssskk
+..kkkksssssssssssssssssssssskkkk..
+......kkkkkkkkkkkkkkkkkkkkkk......
+@block 8,6
+kkkkkkkkkkkkkkkk
+kYYYYYYYYYYYYYBk
+kYBBBBBBBBBBBBbk
+kYBBBBBBBBBBBBbk
+kYBBBBBBBBBBBBbk
+kBbbbbbbbbbbbbbk
+kkkkkkkkkkkkkkkk
 @bubble 9,20
 ....kkkkkkkkkk....
 ..kkWWWWWWWWWWkk..
@@ -579,3 +741,23 @@ kWWWWWWWWWWWWWk
 .kWWkkWWkkWk...
 .kWk.kWk.kWk...
 ..k...k...k....
+
+// ---------- extras a forest may have (habitats.js picks 0-2 per creature) ----------
+// a fallen log
+@log 15,8
+..JJJJJJJJJJJJJJJJJJJJJJJJJ...
+.JLLLKKKKLLLKKKKKLLLKKKKKJJJJ.
+JLKKKKLLKKKKKKLLKKKKKKLLJLKLJ.
+JLKKKKKKKKKKKKKKKKKKKKKKJKJKJ.
+JKKRKKKKKKRKKKKKKKRKKKKKJLKLJ.
+JKRRKKKKKRRKKKKKKRRKKKKKJJJJ..
+.JRRRRRRRRRRRRRRRRRRRRRRJ.....
+..JJJJJJJJJJJJJJJJJJJJJJ......
+.....N..O.....NO....N..O......
+// one toadstool; a ring is several
+@toadstool 2,4
+.eee.
+eWeWe
+eeeee
+..W..
+..W..

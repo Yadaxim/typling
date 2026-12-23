@@ -183,3 +183,26 @@ PO.ON..O.ON.
 .ON.NOPN.NM.
 .NN.NONM.NM.
 .NM.NNNM.MM.
+
+// ---------- extras a pond may have ----------
+// a little wooden jetty out over the water, drawn from its bank end
+@jetty 0,3
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLL..
+KLKKLKKKLKKLKKKLKKLKKKLKKLKKKL..
+KKKKKKKKKKKKKKKKKKKKKKKKKKKKKK..
+JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ..
+.JK.......JK.......JK.......JK..
+.JK.......JK.......JK.......JK..
+.JK.......JK.......JK.......JK..
+.XX.......XX.......XX.......XX..
+// a stone in the water with a frog on it
+@frogstone 7,8
+....WJ.JW.....
+...OIIIIIO....
+..OIIPPIIIO...
+..OIIIIIIIO...
+.SSOOIIIOOSS..
+SSSSSSSSSSSSSS
+SRSSSSRSSSSRSS
+SRRSSSRRSSSRRS
+.SSSSSSSSSSSS.

@@ -1,0 +1,666 @@
+// Yetling: a small snowy-hill yeti. A tall head under a shaggy fringe, two cowlicks on top, little horns.
+// Bodies, legs, faces and markings come from the critter.
+
+@head.5 mirror 14,21 ear=3,6 face=14,13 crest=14,0 eyes=6,0
+...........o.o
+..........olol
+.......ooolllh
+.....oollllllh
+....olllllhlll
+...ollhllhllhl
+..olhllhllhllh
+..olhlhllhlhll
+.olhlhllhlhllh
+.oslhlslhlslhl
+osbsbbsbbsbbsb
+obbbbbbbbbbbbb
+obbbbbbbbbbbbb
+obbbbbbbbbbbbb
+obbbbbbbbbbbbb
+osbbbbbbbbbbbb
+osbbbbbbbbbbbb
+.osbbbbbbbbbbb
+.osbbbbbbbbbbb
+..ossbbbbbbbbb
+...ooossssssss
+......oooooooo
+
+@head.4 mirror 12,18 ear=3,5 face=12,11 crest=12,0 eyes=6,0
+.........o.o
+........olol
+.....oolllll
+....ollllhll
+...ollhllhll
+..olhllhllhl
+..olhlhllhlh
+.olhlhllhlhl
+.oslhslhslhs
+osbsbbsbbsbb
+obbbbbbbbbbb
+obbbbbbbbbbb
+obbbbbbbbbbb
+osbbbbbbbbbb
+osbbbbbbbbbb
+.osbbbbbbbbb
+..ossbbbbbbb
+...ooossssss
+......oooooo
+
+@head.3 mirror 12,18 ear=3,5 face=12,11 crest=12,0 eyes=6,0
+.........o.o
+........olol
+.....oolllll
+....ollllhll
+...ollhllhll
+..olhllhllhl
+..olhlhllhlh
+.olhlhllhlhl
+.oslhslhslhs
+osbsbbsbbsbb
+obbbbbbbbbbb
+obbbbbbbbbbb
+obbbbbbbbbbb
+osbbbbbbbbbb
+osbbbbbbbbbb
+.osbbbbbbbbb
+..ossbbbbbbb
+...ooossssss
+......oooooo
+
+@head.2 mirror 11,15 ear=2,4 face=11,9 crest=11,0 eyes=5,0
+........o.o
+.......olol
+.....oollll
+...oollhlll
+..olhllhllh
+.olhlhllhlh
+.oslhslhslh
+osbsbbsbbsb
+obbbbbbbbbb
+obbbbbbbbbb
+osbbbbbbbbb
+osbbbbbbbbb
+.osbbbbbbbb
+..ossbbbbbb
+...ooosssss
+......ooooo
+
+@head.1 mirror 9,12 ear=2,3 face=9,7 crest=9,0 eyes=4,0
+......o.o
+.....olol
+...oollll
+..olhllhl
+.olhlhlhl
+.oslhslhs
+osbsbbsbb
+obbbbbbbb
+obbbbbbbb
+osbbbbbbb
+.osbbbbbb
+..ooossss
+.....oooo
+
+// ---------- little horns: curving up, or round nubs ----------
+@ear.horn.L 5,7
+o.....
+oTo...
+otTo..
+.otTo.
+.otTTo
+..otTo
+..otTT
+...ott
+@ear.horn.M 4,5
+o....
+oTo..
+otTo.
+.otTo
+.otTT
+..ott
+@ear.horn.S 3,4
+o...
+oTo.
+otTo
+.otT
+..ot
+@ear.horn.T 2,2
+o..
+oTo
+.ot
+@ear.nub.L 4,4
+.oo..
+oTTo.
+oTtTo
+.otTT
+..ott
+@ear.nub.M 3,3
+.oo.
+oTTo
+otTT
+.ott
+@ear.nub.S 2,2
+oo.
+oTo
+.ot
+@ear.nub.T 1,1
+o.
+oT
+
+// ---------- crest: a pine sprig ----------
+@crest.pine.2 2,4
+..G..
+.GgG.
+GgggG
+..f..
+..f..
+@crest.pine.1 1,2
+.G.
+GgG
+.f.
+
+// ---------- its own body: stocky and shaggy, long arms down its sides, a ragged hem of long hair ----------
+@stand.5 14,15 tail=3,5 head=24,3 near=24,12;7,12 far=20,12;11,12
+.....o.o.oo.o.oo.o.o............
+...ooolllllllllllllooooo........
+..obblllhlllllllhllllllooo......
+.obbbbllllllllllllllllllbblo....
+.obbbbbbbllllllllllbbbbbblllo...
+obbbbbbbbsbbbbbbbsbbbbbbblllo...
+obbbbbbbbbsbbbbbbbsbbbbblllllo..
+obbbbbbbbbsbbbbbbbsbbbbblllllo..
+obbbbbbbsbbbbbbbbbbsbbbblllllo..
+osbbbbbbbsbbbbbbbbbsbbbbbllllo..
+osbbbbbbbsbbbbbbbbbbbbbbbbllo...
+osbbbbbbbsbbbbbbbbbbbsbbbbbo....
+.osbbbbbbsbsbbsbsbbsbbbbbbo.....
+.osbbbbbsbsbsbsbsbsbsbbbbso.....
+..osbbbbsosbsosbsosbsbbbbso.....
+...ossbso.o.o..o.o...ossbso.....
+@stand.4 11,11 tail=2,4 head=20,2 near=20,10;5,10 far=17,10;8,10
+....o.o.oo.o.oo.o.o.....
+..oobllllllllllllllboo..
+.obbllllhllllllhllbbblo.
+.obbbbblllllllllbbbbllo.
+obbbbbbbbbbbbbbbbbbbllo.
+obbbbbbsbbbbbbbsbbbbllo.
+obbbbbsbbbbbbbbbsbbblllo
+osbbbbbsbbbbbbbbbbbbbllo
+osbbbbbsbbbbbbbbbsbbbbo.
+.osbbbbsbsbsbsbsbbbbbso.
+.osbbbsosbsosbsoosbbbso.
+..ossso.o.o..o...osssoo.
+@stand.2 8,8 tail=2,3 head=13,2 near=13,7;4,7 far=11,7;6,7
+...o.o.oo.o.o....
+.oobllllllllbbo..
+.obbllhllllbblo..
+obbbbbbbbbbbbllo.
+obbbbsbbbbbsblllo
+obbbbbsbbbbbblllo
+osbbbbsbbbbbbllo.
+osbbbsbsbsbbbbo..
+.ossso.o.oossso..
+@stand.1 6,4 tail=1,2 head=7,1 near=9,4;3,4 far=8,4;4,4
+.o.o.oo.o.o.
+obbbbbbbbbbo
+obsbbbbsbllo
+osbbbbbbblho
+.osososssso.
+@stand.3 11,11 tail=2,4 head=20,2 near=20,10;5,10 far=17,10;8,10
+....o.o.oo.o.oo.o.o.....
+..oobllllllllllllllboo..
+.obbllllhllllllhllbbblo.
+.obbbbblllllllllbbbbllo.
+obbbbbbbbbbbbbbbbbbbllo.
+obbbbbbsbbbbbbbsbbbbllo.
+obbbbbsbbbbbbbbbsbbblllo
+osbbbbbsbbbbbbbbbbbbbllo
+osbbbbbsbbbbbbbbbsbbbbo.
+.osbbbbsbsbsbsbsbbbbbso.
+.osbbbsosbsosbsoosbbbso.
+..ossso.o.o..o...osssoo.
+@loaf.5 14,15 tail=3,5 head=24,5
+.....o.o.oo.o.oo.o.o............
+...ooolllllllllllllooooo........
+..obblllhlllllllhllllllooo......
+.obbbbllllllllllllllllllbblo....
+.obbbbbbbllllllllllbbbbbblllo...
+obbbbbbbbsbbbbbbbsbbbbbbblllo...
+obbbbbbbbbsbbbbbbbsbbbbblllllo..
+obbbbbbbbbsbbbbbbbsbbbbblllllo..
+obbbbbbbsbbbbbbbbbbsbbbblllllo..
+osbbbbbbbsbbbbbbbbbsbbbbbllllo..
+osbbbbbbbsbbbbbbbbbbbbbbbbllo...
+osbbbbbbbsbbbbbbbbbbbsbbbbbo....
+.osbbbbbbsbsbbsbsbbsbbbbbbo.....
+.osbbbbbsbsbsbsbsbsbsbbbbso.....
+..osbbbbsosbsosbsosbsbbbbso.....
+...ossbsoooooooooooooossbso.....
+@loaf.4 11,11 tail=2,4 head=20,4
+....o.o.oo.o.oo.o.o.....
+..oobllllllllllllllboo..
+.obbllllhllllllhllbbblo.
+.obbbbblllllllllbbbbllo.
+obbbbbbbbbbbbbbbbbbbllo.
+obbbbbbsbbbbbbbsbbbbllo.
+obbbbbsbbbbbbbbbsbbblllo
+osbbbbbsbbbbbbbbbbbbbllo
+osbbbbbsbbbbbbbbbsbbbbo.
+.osbbbbsbsbsbsbsbbbbbso.
+.osbbbsosbsosbsoosbbbso.
+..osssoooooooooooosssoo.
+@loaf.2 8,8 tail=2,3 head=13,4
+...o.o.oo.o.o....
+.oobllllllllbbo..
+.obbllhllllbblo..
+obbbbbbbbbbbbllo.
+obbbbsbbbbbsblllo
+obbbbbsbbbbbblllo
+osbbbbsbbbbbbllo.
+osbbbsbsbsbbbbo..
+.osssoooooossso..
+@loaf.1 6,4 tail=1,2 head=7,3
+.o.o.oo.o.o.
+obbbbbbbbbbo
+obsbbbbsbllo
+osbbbbbbblho
+.osososssso.
+@loaf.3 11,11 tail=2,4 head=20,4
+....o.o.oo.o.oo.o.o.....
+..oobllllllllllllllboo..
+.obbllllhllllllhllbbblo.
+.obbbbblllllllllbbbbllo.
+obbbbbbbbbbbbbbbbbbbllo.
+obbbbbbsbbbbbbbsbbbbllo.
+obbbbbsbbbbbbbbbsbbblllo
+osbbbbbsbbbbbbbbbbbbbllo
+osbbbbbsbbbbbbbbbsbbbbo.
+.osbbbbsbsbsbsbsbbbbbso.
+.osbbbsosbsosbsoosbbbso.
+..osssoooooooooooosssoo.
+
+// ---------- its face: bare and pale under the fringe, ringed in the coat's shade so it shows on a white coat too ----------
+@muzzle.L mirror 11,5
+....sssssss
+..sswwwwwww
+.swwwwwwwww
+swwwwwwwwww
+swwwwwwwwww
+swwwwwwwwww
+scwwwwwwwww
+.scwwwwwwww
+..sscwwwwww
+....sssssss
+@muzzle.S mirror 8,4
+...sssss
+.sswwwww
+swwwwwww
+swwwwwww
+scwwwwww
+.sscwwww
+...sssss
+
+// ---------- short thick legs: a yeti stomps ----------
+@leg.5.0 3,1
+.bbbbb.
+obbbbbo
+osbbbbo
+osbbbbo
+osbbbbo
+osbbblo
+osuluuo
+.ooooo.
+@leg.5.1 3,1
+.bbbbb..
+obbbbbo.
+osbbbbo.
+.osbbbbo
+.osbbbbo
+.osbbblo
+.osuluuo
+..ooooo.
+@leg.5.2 4,1
+..bbbbb.
+.obbbbbo
+.osbbbbo
+osbbbbo.
+osbbbbo.
+osbbblo.
+osuluuo.
+.ooooo..
+@leg.5.3 3,1
+.bbbbb.
+obbbbbo
+osbbbbo
+osbbbbo
+osbblo.
+osuluo.
+.oooo..
+@leg.4.0 2,1
+.bbbb.
+obbbbo
+osbbbo
+osbbbo
+osbblo
+osuluo
+.oooo.
+@leg.4.1 2,1
+.bbbb..
+obbbbo.
+osbbbo.
+.osbbbo
+.osbblo
+.osuluo
+..oooo.
+@leg.4.2 3,1
+..bbbb.
+.obbbbo
+.osbbbo
+osbbbo.
+osbblo.
+osuluo.
+.oooo..
+@leg.4.3 2,1
+.bbbb.
+obbbbo
+osbbbo
+osbblo
+osulo.
+.ooo..
+@leg.2.0 2,1
+.bbb.
+obbbo
+osblo
+osulo
+.ooo.
+@leg.2.1 2,1
+.bbb..
+obbbo.
+.osblo
+.osulo
+..ooo.
+@leg.2.2 2,1
+.bbb.
+obbbo
+osblo
+oulo.
+.oo..
+@leg.2.3 2,1
+.bbb.
+obbbo
+osulo
+.ooo.
+@leg.1.0 1,0
+obo
+ooo
+@leg.1.1 1,0
+obo.
+.ooo
+@leg.1.2 2,0
+.obo
+ooo.
+@leg.1.3 1,0
+obo
+...
+@leg.3.0 2,1
+.bbbb.
+obbbbo
+osbbbo
+osbbbo
+osbblo
+osuluo
+.oooo.
+@leg.3.1 2,1
+.bbbb..
+obbbbo.
+osbbbo.
+.osbbbo
+.osbblo
+.osuluo
+..oooo.
+@leg.3.2 3,1
+..bbbb.
+.obbbbo
+.osbbbo
+osbbbo.
+osbblo.
+osuluo.
+.oooo..
+@leg.3.3 2,1
+.bbbb.
+obbbbo
+osbbbo
+osbblo
+osulo.
+.ooo..
+// ---------- sitting: pear-shaped, long arms hanging at its sides with dark palms, big feet in front ----------
+@sit.5 mirror 14,23 tail=3,19 head=14,4
+......oooooooo
+....oollllllll
+...ollllhlllll
+..olllllllllhl
+.olllhllllllll
+.obbbbbbbbbbbb
+obbbbbbbbbbbbb
+obhbbbsbbbbbbb
+obbbbbsbbbbbll
+obbhbbsbbbblll
+obbbbbsbbblllh
+obbbhbsbbbllll
+obbbbbsbbbllll
+osbbbbsbbbblll
+osbbbbsbbbbbll
+.osbbbobbbbbbb
+.osuuuosbbbbbb
+.ouuuuuosbbbbb
+..ooooosbbbbbb
+...osbbbbbbbbb
+..osbbbbbbbbbs
+..obbbbbbbbbso
+..ouuuuuuuuuo.
+...oooooooooo.
+@sit.4 mirror 12,19 tail=3,16 head=12,4
+.....ooooooo
+...ollllllll
+..ollllhllll
+.olllllllllh
+.obbbbbbbbbb
+obbbbbbbbbbb
+obhbbsbbbbbb
+obbbbsbbbbll
+obbhbsbbblll
+obbbbsbbblll
+osbbbsbbblll
+osbbbsbbbbll
+.osbbobbbbbb
+.osuuosbbbbb
+.ouuuuosbbbb
+..oooosbbbbb
+..osbbbbbbbb
+..obbbbbbbbs
+..ouuuuuuuuo
+...oooooooo.
+@sit.2 mirror 9,14 tail=2,11 head=9,3
+....ooooo
+..ollllll
+.ollhllll
+.obbbbbbb
+obbbbbbbb
+obhbsbbbl
+obbbsbbll
+osbbsbbll
+.osbobbbb
+.ouuosbbb
+..ooosbbb
+..osbbbbb
+..ouuuuus
+...oooooo
+@sit.1 mirror 7,8 tail=1,6 head=7,2
+..ooooo
+.olllll
+obbbbbb
+obbsbbl
+osbsbbl
+ouuosbb
+.oosbbb
+.ouuuuo
+..ooooo
+@back.5 mirror 14,23 tail=14,19 head=14,4
+......oooooooo
+....oollllllll
+...ollllhlllll
+..olllllllllhl
+.olllhllllllll
+.obbbbbbbbbbbb
+obbbbbbbbbbbbb
+obhbbbsbbbbbbb
+obbbbbsbbbbbll
+obbhbbsbbbblll
+obbbbbsbbblllh
+obbbhbsbbbllll
+obbbbbsbbbllll
+osbbbbsbbbblll
+osbbbbsbbbbbll
+.osbbbobbbbbbb
+.osuuuosbbbbbb
+.ouuuuuosbbbbb
+..ooooosbbbbbb
+...osbbbbbbbbb
+..osbbbbbbbbbs
+..obbbbbbbbbso
+..ouuuuuuuuuo.
+...oooooooooo.
+@back.4 mirror 12,19 tail=12,15 head=12,4
+.....ooooooo
+...ollllllll
+..ollllhllll
+.olllllllllh
+.obbbbbbbbbb
+obbbbbbbbbbb
+obhbbsbbbbbb
+obbbbsbbbbll
+obbhbsbbblll
+obbbbsbbblll
+osbbbsbbblll
+osbbbsbbbbll
+.osbbobbbbbb
+.osuuosbbbbb
+.ouuuuosbbbb
+..oooosbbbbb
+..osbbbbbbbb
+..obbbbbbbbs
+..ouuuuuuuuo
+...oooooooo.
+@back.2 mirror 9,14 tail=9,10 head=9,3
+....ooooo
+..ollllll
+.ollhllll
+.obbbbbbb
+obbbbbbbb
+obhbsbbbl
+obbbsbbll
+osbbsbbll
+.osbobbbb
+.ouuosbbb
+..ooosbbb
+..osbbbbb
+..ouuuuus
+...oooooo
+@back.1 mirror 7,8 tail=7,4 head=7,2
+..ooooo
+.olllll
+obbbbbb
+obbsbbl
+osbsbbl
+ouuosbb
+.oosbbb
+.ouuuuo
+..ooooo
+@sit.3 mirror 12,19 tail=3,16 head=12,4
+.....ooooooo
+...ollllllll
+..ollllhllll
+.olllllllllh
+.obbbbbbbbbb
+obbbbbbbbbbb
+obhbbsbbbbbb
+obbbbsbbbbll
+obbhbsbbblll
+obbbbsbbblll
+osbbbsbbblll
+osbbbsbbbbll
+.osbbobbbbbb
+.osuuosbbbbb
+.ouuuuosbbbb
+..oooosbbbbb
+..osbbbbbbbb
+..obbbbbbbbs
+..ouuuuuuuuo
+...oooooooo.
+@back.3 mirror 12,19 tail=12,15 head=12,4
+.....ooooooo
+...ollllllll
+..ollllhllll
+.olllllllllh
+.obbbbbbbbbb
+obbbbbbbbbbb
+obhbbsbbbbbb
+obbbbsbbbbll
+obbhbsbbblll
+obbbbsbbblll
+osbbbsbbblll
+osbbbsbbbbll
+.osbbobbbbbb
+.osuuosbbbbb
+.ouuuuosbbbb
+..oooosbbbbb
+..osbbbbbbbb
+..obbbbbbbbs
+..ouuuuuuuuo
+...oooooooo.
+
+// ---------- growing up: seedling to pine with a cone, a chin tuft and then a beard ----------
+@crest.pine.3 2,3
+G...G
+.G.G.
+..g..
+..f..
+@crest.pine.4 2,6
+..G..
+.GgG.
+GgfgG
+..g..
+GGgGG
+..f..
+..f..
+@crest.pine.5 3,8
+...G......
+..GgG.....
+.GgfgG....
+...g......
+.GGgGG.oo.
+GgggggoTto
+...f..otTo
+...f..oTto
+...f...oo.
+@collar.front.5 mirror 6,1
+.cwwww
+cwwcww
+cwcwwc
+.cwcwc
+.cwcwc
+..c.cw
+....c.
+@collar.side.5 3,1
+.cwwc.
+cwcwwc
+cwcwc.
+.cwc..
+..c...
+@collar.front.4 mirror 3,1
+.cw
+cwc
+.c.
+@collar.side.4 2,1
+.cw.
+cwc.
+.c..

@@ -21,6 +21,7 @@ body.lobby #window { display: none; }
 #labels span { position: absolute; transform: translate(-50%, 0); background: var(--bark); color: var(--ink); font-weight: 700; padding: 1px 8px; font-size: 18px; white-space: pre; }
 #labels span.on { outline: 3px solid var(--honey); }
 #labels span b { color: #8b7a8c; }
+#labels span.bubble { background: none; color: #fffbea; text-shadow: 1px 1px 0 #2a1a24, -1px 1px 0 #2a1a24, 1px -1px 0 #2a1a24, -1px -1px 0 #2a1a24; padding: 0; font-size: 20px; }
 #labels .hud { left: 50%; top: 40px; font: 16px Silk; background: none; text-shadow: 2px 2px 0 #120c14; }
 #say { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; text-align: center; font: 16px Silk; text-shadow: 2px 2px 0 #120c14, -2px 2px 0 #120c14, 2px -2px 0 #120c14, -2px -2px 0 #120c14; min-height: 24px; pointer-events: none; }
 #panel { padding: 20px 16px 32px; min-height: 300px; }

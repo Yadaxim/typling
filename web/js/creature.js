@@ -22,8 +22,14 @@ export const PALETTES = {
 // the swappable parts of each species
 export const SPECIES = {
   critter: { name: 'Bramblet', food: { name: 'berry', big: 'berry', small: 'berry.s' }, parts: { ear: ['fox', 'round', 'hare', 'tuft', 'flop'], tail: ['fox', 'dormouse', 'puff', 'curl', 'leaf'], mark: ['none', 'mask', 'blaze', 'spots', 'stripes', 'socks'], crest: ['sprout', 'antler', 'shroom', 'leaf'], eye: ['round', 'almond', 'sleepy', 'button'], palette: Object.keys(PALETTES) } },
-  axolotl: { name: 'Gillow', food: { name: 'shrimp', big: 'shrimp', small: 'shrimp.s' }, parts: { ear: ['feather', 'coral', 'frond', 'bud'], tail: ['fin', 'ribbon', 'paddle'], mark: ['none', 'spots', 'stripes', 'socks', 'blaze'], crest: ['none', 'sprout', 'leaf', 'shroom'], eye: ['round', 'button', 'almond', 'sleepy'], palette: ['rose', 'snow', 'honey', 'lagoon', 'dusk', 'moss', 'soot', 'berry', 'ember', 'walnut'] } },
+  axolotl: { name: 'Gillow', grow: { ear: { 3: 'S' } }, food: { name: 'shrimp', big: 'shrimp', small: 'shrimp.s' }, parts: { ear: ['feather', 'coral', 'frond', 'bud'], tail: ['fin', 'ribbon', 'paddle'], mark: ['none', 'spots', 'stripes', 'socks', 'blaze'], crest: ['none', 'sprout', 'leaf', 'shroom'], eye: ['round', 'button', 'almond', 'sleepy'], palette: ['rose', 'snow', 'honey', 'lagoon', 'dusk', 'moss', 'soot', 'berry', 'ember', 'walnut'] } },
   moth: { name: 'Duskwing', food: { name: 'blossom', big: 'blossom', small: 'blossom.s' }, parts: { ear: ['feather', 'club', 'curl', 'twig'], tail: ['tuft'], wing: ['owl', 'luna', 'leaf', 'round'], mark: ['none', 'spots', 'stripes', 'socks', 'blaze', 'mask'], crest: ['none', 'none', 'sprout', 'leaf', 'shroom'], eye: ['round', 'button', 'almond', 'sleepy'], palette: Object.keys(PALETTES) } },
+  bloomlet: { name: 'Bloomlet', grow: { ear: { 3: 'S' } }, biped: true, avoid: { daisy: ['snow'], tulip: ['honey', 'rose', 'snow'], sunny: ['snow', 'honey', 'rose'], leafy: ['moss', 'honey'] }, food: { name: 'dewdrop', big: 'dewdrop', small: 'dewdrop.s' }, parts: { ear: ['daisy', 'tulip', 'sunny', 'leafy'], tail: ['stem', 'puff', 'leaf'], mark: ['none', 'spots', 'mask', 'blaze'], crest: ['bud', 'bud', 'sprout', 'none'], eye: ['round', 'button', 'almond', 'sleepy'], palette: ['honey', 'rose', 'moss', 'berry', 'snow', 'lagoon', 'dusk'] } },
+  shellby: { name: 'Shellby', grow: { tail: { 3: 'S' } }, legless: true, shell: true, food: { name: 'lettuce leaf', big: 'lettuce', small: 'lettuce.s' }, parts: { ear: ['stalk', 'curl'], tail: ['cream', 'marked', 'amber'], mark: ['none', 'spots', 'blaze'], crest: ['none', 'none', 'sprout', 'leaf'], eye: ['round', 'button', 'sleepy', 'almond'], palette: ['lagoon', 'moss', 'snow', 'rose', 'honey', 'walnut', 'dusk'] } },
+  puffkin: { name: 'Puffkin', grow: { ear: { 3: 'S' }, tail: { 3: 'S' } }, food: { name: 'clover', big: 'clover', small: 'clover.s' }, parts: { ear: ['lop', 'lop', 'hare', 'round'], tail: ['puff', 'puff', 'dormouse'], mark: ['none', 'spots', 'socks', 'blaze', 'mask'], crest: ['dandelion', 'none', 'sprout', 'dandelion'], eye: ['round', 'button', 'almond', 'sleepy'], palette: ['snow', 'honey', 'rose', 'dusk', 'walnut', 'berry', 'lagoon'] } },
+  pebblin: { name: 'Pebblin', grow: { ear: { 3: 'S' }, tail: { 3: 'S' } }, avoid: { mint: ['moss', 'walnut'], amber: ['honey'], rose: ['soot'] }, food: { name: 'gem candy', big: 'gemcandy', small: 'gemcandy.s' }, parts: { ear: ['rose', 'mint', 'amber'], tail: ['pebbles', 'pebbles', 'puff'], mark: ['none', 'spots', 'spots', 'mask', 'blaze'], crest: ['geode', 'none', 'geode', 'sprout'], eye: ['round', 'button', 'almond', 'sleepy'], palette: ['soot', 'walnut', 'snow', 'dusk', 'lagoon', 'moss', 'honey'] } },
+  snowpup: { name: 'Snowpup', grow: { ear: { 3: 'S' }, tail: { 3: 'S' } }, food: { name: 'snowberry', big: 'snowberry', small: 'snowberry.s' }, parts: { ear: ['peak', 'peak', 'muff'], tail: ['fox', 'puff', 'curl'], mark: ['none', 'mask', 'blaze', 'socks', 'spots'], crest: ['none', 'frost', 'frost', 'sprout'], eye: ['round', 'almond', 'button', 'sleepy'], palette: ['snow', 'snow', 'soot', 'dusk', 'lagoon'] } },     // winter coats only: in warm colours it was Bramblet
+  yetling: { name: 'Yetling', grow: { ear: { 3: 'S' } }, food: { name: 'pinecone', big: 'pinecone', small: 'pinecone.s' }, parts: { ear: ['horn', 'nub'], tail: ['puff', 'puff', 'dormouse'], mark: ['none', 'socks', 'blaze', 'spots'], crest: ['none', 'pine', 'pine', 'none'], eye: ['round', 'button', 'almond', 'sleepy'], palette: ['snow', 'walnut', 'dusk', 'lagoon', 'soot', 'honey', 'berry'] } },
   dragon: { name: 'Cindling', food: { name: 'chili', big: 'chili', small: 'chili.s' }, parts: { ear: ['ram', 'spike', 'prong', 'fin'], tail: ['spade', 'flame', 'club'], wing: ['bat', 'feather', 'leaf'], mark: ['none', 'spots', 'stripes', 'socks', 'mask', 'blaze'], crest: ['ridge', 'none', 'sprout', 'leaf'], eye: ['round', 'almond', 'sleepy', 'button'], palette: Object.keys(PALETTES) } },
 };
 
@@ -50,6 +56,8 @@ export async function loadArt(species, base = 'art/') {
   const own = parseArt(await (await fetch(`${base}${species}.txt`)).text()), all = { ...art.critter, ...own };
   // aliases point at the base set, so a species can borrow a smaller pair of legs
   for (const k in own) if (own[k].alias) all[k] = (art.critter || own)[own[k].alias] || own[own[k].alias];
+  // a collar (a ruff, a mane) belongs to the kind that draws one, and is never borrowed from the critter
+  if (species !== 'critter') for (const k in all) if (k.startsWith('collar.') && !own[k]) delete all[k];
   return (art[species] = all);
 }
 
@@ -73,12 +81,14 @@ export function measure(species, stage) {
   if (!stage) return { top: 26, reach: 0 };
   const A = art[species], sit = A[`sit.${stage}`], st = A[`stand.${stage}`], hd = A[`head.${stage}`], leg = A[`leg.${stage}.0`];
   const chin = (leg.h - 1 - leg.oy) + (st.oy - st.a.near[0][1]) + st.oy - st.a.head[0][1] - (hd.h - 1 - hd.oy);
-  return { top: sit.oy - sit.a.head[0][1] + hd.oy, reach: Math.max(1, chin - (stage < 3 ? 6 : 8)) };
+  // neck: how far in front of the body's middle the head sits when standing (a snail's is far forward, a flower's on top)
+  return { top: sit.oy - sit.a.head[0][1] + hd.oy, reach: Math.max(1, chin - (stage < 3 ? 6 : 8)), neck: st.a.head[0][0] - st.ox };
 }
 
 // pose: { body, dx, dy, headDx, headDy, face, eye, mouth, blush, tail, tailDy, ear, earDy, legs:[n,n,f,f] }
 export function draw(dna, stage, pose, buf = new Buffer()) {
-  const A = art[dna.species], S = SIZE[stage];
+  // a kind can hold back its ears or tail a stage (gills, petals, a shell still growing): grow: { ear: { 3: 'S' } }
+  const A = art[dna.species], G = SPECIES[dna.species]?.grow || {}, S = G.ear?.[stage] || SIZE[stage], TS = G.tail?.[stage] || SIZE[stage];
   const P = { body: 'stand', dx: 0, dy: 0, headDx: 0, headDy: 0, face: 0, faceDy: 0, eye: 'open', mouth: 'calm', tail: 0, tailDy: 0, legs: [0, 0, 0, 0], legDy: [0, 0, 0, 0], ...pose };
   const at = (g, k, x, y, n = 0) => { const p = g.a[k]?.[n]; return p ? [x - g.ox + p[0], y - g.oy + p[1]] : [x, y]; };
   if (stage === 0) return drawEgg(A, dna, P, buf);
@@ -87,7 +97,7 @@ export function draw(dna, stage, pose, buf = new Buffer()) {
   let gy = GROUND + P.dy;
   if (P.body === 'stand') gy -= (leg.h - 1 - leg.oy) - (body.oy - body.a.near[0][1]);
   const ly = gy; gy += P.crouch || 0;
-  const tail = A[`tail.${dna.tail}.${S}.${P.tail}`] || A[`tail.${dna.tail}.${S}.0`];
+  const tail = A[`tail.${dna.tail}.${TS}.${P.tail}`] || A[`tail.${dna.tail}.${TS}.0`];
   const back = P.body === 'back';
   const putTail = () => { const [x, y] = at(body, 'tail', gx, gy); buf.put(tail, x, y + P.tailDy); };
   // wings: one behind and one in front when seen from the side, a pair when seen from the front or back
@@ -97,16 +107,22 @@ export function draw(dna, stage, pose, buf = new Buffer()) {
   const putWing = (side, opt) => { const [x, y] = wingAt(side); buf.put(wing, x, y, { flip: !!side, ...opt }); };
   if (wing && P.body === 'stand') { const [x, y] = wingAt(0); buf.put(wing, x + 5, y - 1, { map: FAR }); }
   if (wing && P.body === 'sit') { putWing(0); putWing(1); }
+  const shellOnTop = back && SPECIES[dna.species]?.shell;          // a snail's shell is nearer than its head, seen from behind
   if (!back) putTail();
-  if (P.body === 'stand') for (let n = 0; n < 2; n++) { const [x, y] = at(body, 'far', gx, ly, n); buf.put(A[`leg.${stage}.${P.legs[n + 2]}`], x, y + P.legDy[n + 2], { map: FAR }); }
+  const legsN = SPECIES[dna.species]?.biped ? 1 : 2;                // a two-legged walker draws one near leg and one far leg
+  if (P.body === 'stand') for (let n = 0; n < legsN; n++) { const [x, y] = at(body, 'far', gx, ly, n); buf.put(A[`leg.${stage}.${P.legs[n + 2]}`], x, y + P.legDy[n + 2], { map: FAR }); }
   const mark = (key, x, y, opt = {}) => buf.put(A[`mark.${dna.mark}.${key}`], x, y, { map: markMap, only: FUR, ...opt });
   buf.put(body, gx, gy);
   mark(`${back ? 'sit' : P.body}.${BSIZE[stage]}`, gx, P.body === 'stand' ? gy + (body.h - 1 - body.oy) : gy);
   if (P.body !== 'stand') mark('paws', gx, gy);
-  if (P.body === 'stand') for (let n = 0; n < 2; n++) { const [x, y] = at(body, 'near', gx, ly, n); buf.put(A[`leg.${stage}.${P.legs[n]}`], x, y + P.legDy[n]); if (dna.mark === 'socks') mark('leg', x, GROUND + P.dy); }
+  if (P.body === 'stand') for (let n = 0; n < legsN; n++) { const [x, y] = at(body, 'near', gx, ly, n); buf.put(A[`leg.${stage}.${P.legs[n]}`], x, y + P.legDy[n]); if (dna.mark === 'socks') mark('leg', x, GROUND + P.dy); }
   if (wing && (P.body === 'stand' || P.body === 'loaf')) putWing(0);
   if (wing && back) { putWing(0); putWing(1); }
-  if (back) putTail();
+  if (back && !shellOnTop) putTail();
+  // a collar some species wear under the chin (ruff, leaves, fluff), at the neck: front view when sitting, side view
+  // standing or lying; none from behind
+  const collar = !back && A[`collar.${P.body === 'sit' ? 'front' : 'side'}.${stage}`];
+  if (collar) { const [cx, cy] = at(body, 'head', gx, gy); buf.put(collar, cx + Math.round(P.headDx / 2), cy + Math.max(0, P.headDy)); }
   // head
   const head = A[`head.${stage}`];
   let [hx, hy] = at(body, 'head', gx, gy); hx += P.headDx; hy += P.headDy;
@@ -117,6 +133,7 @@ export function draw(dna, stage, pose, buf = new Buffer()) {
   if (P.ear && !A[`ear.${dna.ear}.${S}.${P.ear}`]) P.earDy = (P.earDy || 0) + (stage > 2 ? 2 : 1);      // no drawing for "pinned back": let them hang lower
   buf.put(ear, ex, ey + (P.earDy || 0), { map: em }); buf.put(ear, ex2, ey + (P.earDy || 0), { flip: true, map: em });
   buf.put(head, hx, hy);
+  if (shellOnTop) putTail();
   { const [mx, my] = at(head, 'face', hx, hy), turn = dna.mark === 'mask' || dna.mark === 'blaze'; if (!back || !turn) mark(`head.${MSIZE[stage]}`, mx + (turn ? P.face : 0), my + (turn ? P.faceDy : 0)); }
   const crest = A[`crest.${dna.crest}.${stage}`];
   if (crest) { const [cx, cy] = at(head, 'crest', hx, hy); buf.put(crest, cx, cy); }

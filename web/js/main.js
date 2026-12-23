@@ -5,7 +5,7 @@ import { Room, loadWorld, Actor, RW, RH, fxTile, timeOfDay } from './room.js';
 import { idle, stir } from './brain.js';
 import { db, save, age, care, feed, mood, newPlayer, randomDna, PLATE, BERRY_ACC } from './store.js';
 import * as L from './lessons.js';
-import { playFireflies, playToss } from './games.js';
+import { playFireflies, playToss, playTug, playBubbles, playStones, playTower } from './games.js';
 import { sound } from './sound.js';
 import { drawHands, FC } from './hands.js';
 
@@ -80,16 +80,16 @@ function newcomer(old) {
   more.onclick = roll; roll(); panel.append(f, box, more); if (old) f.querySelector('input').value = old.name; f.querySelector('input').focus();
 }
 function enter(p) {
-  document.body.classList.remove('lobby'); me = p; db.current = p.id; age(p); save(); stir(now()); room.setHome(HOME_OF[p.dna.species], p.id, SPECIES[p.dna.species].food);
+  document.body.classList.remove('lobby'); me = p; db.current = p.id; age(p); save(); stir(now()); room.setHome(HOME_OF[p.dna.species], p.id, SPECIES[p.dna.species].food); room.backdrop();
   actor = new Actor(p.dna, p.stage, 128, 103); room.setActor(actor); brain = idle(room, () => mood(me), now); room.cine = null;
-  if (p.stage && p.trust < 3) { actor.x = 200; actor.y = 97; actor.start('sulk', { for: 14 }); }
+  if (p.stage && p.trust < 3) { actor.x = room.bed.x + (room.bed.x > 128 ? 4 : -4); actor.y = 97; actor.start('sulk', { for: 14 }); }
   else if (p.stage) { actor.x = 60; actor.start('walk', { to: 128, toY: 106, run: 1 }); }
   home();
 }
 
 // ---------- home ----------
 const food = () => SPECIES[me.dna.species].food.name;   // berry, shrimp, blossom or chili
-const WANTS = { food: ['Feed', () => `A typing lesson. ${BERRY_ACC * 100}% clean keys earns a ${food()}.`], love: ['Pet', 'A calm round. No clock, only clean keys.'], fun: ['Play', 'Two games: fireflies and ball toss.'] };
+const WANTS = { food: ['Feed', () => `A typing lesson. ${BERRY_ACC * 100}% clean keys earns a ${food()}.`], love: ['Pet', 'A calm round. No clock, only clean keys.'], fun: ['Play', 'Six games to choose from.'] };
 function refresh() {
   if (!me) return; const m = mood(me); actor.dusty = me.stage > 0 && me.trust < 3;
   room.plate = me.plate || 0;
@@ -105,7 +105,7 @@ function careRow(was = me) {
 }
 const act = k => busy ? null : k === 'food' ? startRound('lesson') : k === 'love' ? startRound('calm') : chooseGame();
 function home() {
-  round = null; room.drawExtra = null; room.tick = null; room.hideBowl = false; room.ball.show = true; $('#labels').replaceChildren(); panel.replaceChildren();
+  round = null; room.drawExtra = room.drawUnder = null; room.tick = null; room.hideBowl = room.hideBed = false; room.ball.show = true; $('#labels').replaceChildren(); panel.replaceChildren();
   if (!me.stage) return eggHome();
   panel.append(careRow(), growth()); refresh();
   const l = mood(me); say({ sulking: `${name()} missed you, and wants you to know it.`, hungry: `${name()} keeps looking at the bowl.`, lonely: `${name()} wants company.`, bored: `${name()} has nothing to do.`, happy: '', content: '' }[l], 5000);
@@ -152,7 +152,7 @@ function startRound(kind) {
   stir(now()); const s = me.skill, text = L.makeText(s, kind), calm = kind === 'calm';
   round = { kind, text, i: 0, slips: new Set(), start: 0, last: 0, res: {}, wordSlip: false, words: 0, clean: 0, wrong: 0, flinchAt: 0 };
   $('#say').textContent = ''; room.thought = null; panel.replaceChildren();
-  const quit = el('<button type="button">Stop</button>'); quit.onclick = () => { actor.now('stand', { for: .5 }); room.tick = null; room.drawExtra = null; home(); };
+  const quit = el('<button type="button">Stop</button>'); quit.onclick = () => { actor.now('stand', { for: .5 }); room.tick = null; room.drawExtra = room.drawUnder = null; home(); };
   const strip = el(`<div class="strip"><span>${{ lesson: s.extra > 1 ? 'Capitals, punctuation and numbers' : s.extra ? 'Capitals and punctuation' : L.allLetters(s) ? 'All letters' : 'Letters: ' + [...L.letters(s)].join(' '), calm: 'Slowly. Every clean word is a stroke.', placement: 'Type this at your own pace.' }[kind]}</span><span id="combo"></span></div>`);
   // each word and the space after it sit in a span that never breaks: the cursor is an inline-block, and a line could
   // otherwise break beside it, so the word (or the space) at the end of a line jumped between lines as you typed it
@@ -176,7 +176,7 @@ function mark() {
 }
 const combo = () => { const c = $('#combo'); if (c) c.textContent = me.combo > 2 ? `${me.combo} clean words in a row` : ''; };
 function typed(e) {
-  if (e.key === 'Escape') { room.tick = null; room.drawExtra = null; actor.now('stand', { for: .3 }); return home(); }
+  if (e.key === 'Escape') { room.tick = null; room.drawExtra = room.drawUnder = null; actor.now('stand', { for: .3 }); return home(); }
   if (e.key.length !== 1 || !round || round.over) return; e.preventDefault(); if (e.repeat) return;
   const t = now(), want = round.text[round.i], span = round.spans[round.i], prev = round.text[round.i - 1], ok = e.key === want, first = !round.slips.has(round.i);
   if (!round.start) { round.start = t; round.last = t; }
@@ -218,7 +218,7 @@ function stroke(e) {
 }
 
 async function finish() {
-  const r = round, s = me.skill, secs = Math.max(1, now() - r.start); r.over = true; onKey = null; room.tick = null; room.drawExtra = null; actor.keen = false;
+  const r = round, s = me.skill, secs = Math.max(1, now() - r.start); r.over = true; onKey = null; room.tick = null; room.drawExtra = room.drawUnder = null; actor.keen = false;
   const chars = r.text.length - 1, res = { wpm: chars / 5 / (secs / 60), acc: 1 - r.slips.size / r.text.replace(/ /g, '').length, full: r.kind === 'placement' || L.allLetters(s), kind: r.kind, t: Date.now() };
   // the calm round is meant to be slow, so it never drags the speed average down
   if (r.kind !== 'calm') { s.rounds.push(res); s.rounds = s.rounds.slice(-200); }
@@ -233,8 +233,9 @@ async function after(res, fresh, forgave, kind, r, got, was) {
   busy = true; results(res, fresh, r, was); actor.dusty = me.trust < 3 || forgave;
   if (kind === 'food') {
     const pl = me.plate || 0;
-    if (got === 'ate') { room.plate = pl + 1; room.add('fx.starS', 62, 88, { vy: -8, life: .5 }); await actor.now('walk', { to: 62 + [0, 14, 18, 22, 29, 30][me.stage], toY: 101, run: 1 }); actor.dir = -1; room.onBite = () => sound.munch(); await actor.now('eat', { bites: 4 }); room.onBite = null; room.plate = pl; }
-    else if (got === 'plate') { room.plate = pl; room.add('fx.starS', 62, 88, { vy: -8, life: .5 }); say(`${name()} is full. The ${food()} goes on the plate (${pl} of ${PLATE}).`, 5000); await actor.now('hop', { times: 1 }); }
+    // eating: stand so the head, wherever it sits on the body (a snail's far forward, a flower's on top), comes down over the bowl
+    if (got === 'ate') { room.plate = pl + 1; const bs = room.bowlX < 128 ? 1 : -1; room.add('fx.starS', room.bowlX, 88, { vy: -8, life: .5 }); await actor.now('walk', { to: room.bowlX + bs * (actor.neck + [0, 13, 13, 15, 20, 20][me.stage]), toY: 101, run: 1 }); actor.dir = -bs; room.onBite = () => sound.munch(); await actor.now('eat', { bites: 4 }); room.onBite = null; room.plate = pl; }
+    else if (got === 'plate') { room.plate = pl; room.add('fx.starS', room.bowlX, 88, { vy: -8, life: .5 }); say(`${name()} is full. The ${food()} goes on the plate (${pl} of ${PLATE}).`, 5000); await actor.now('hop', { times: 1 }); }
     else if (got === 'full') say(`${name()} is stuffed and the plate is full. No ${food()} needed.`, 5000);
     else say(`No ${food()} this time: a ${food()} needs ${BERRY_ACC * 100}% clean keys.`, 5000);
     refresh();   // the bars on the results screen catch up
@@ -261,7 +262,9 @@ const grown = () => { panel.querySelectorAll('button[disabled]').forEach(b => { 
 // ---------- games ----------
 function chooseGame() {
   panel.replaceChildren(el('<h2>What shall we play?</h2>')); const r = el('<div class="care"></div>');
-  const g = [['Fireflies', 'Type a word and it leaps to catch that light. One minute.', playFireflies], ['Ball toss', 'Type the word before the ball comes down. Three drops and the game is over.', playToss]];
+  const g = [['Fireflies', 'Type a word and it leaps to catch that light. One minute.', playFireflies], ['Ball toss', 'Type the word before the ball comes down. Three drops and the game is over.', playToss],
+    ['Tug of war', 'Every key pulls the rope your way, and a friend pulls back. Bring the flag over your line.', playTug], ['Bubbles', 'Letters float up. Pop them before they reach the top. One minute.', playBubbles],
+    ['Stepping stones', 'Type the word on the next stone to hop across the river. Stones sink if you wait too long.', playStones], ['Tower', 'Each word typed without a slip adds a block. A slip knocks one off. One minute.', playTower]];
   g.forEach(([t, d, fn], i) => { const b = el(`<button type="button"><span class="t">${t}</span><kbd>${i + 1}</kbd><small>${d}</small></button>`); b.onclick = () => game(fn); r.append(b); });
   const back = el('<button type="button" style="margin-top:14px">Back</button>'); back.onclick = home; panel.append(r, back);
   onKey = e => { if (g[e.key - 1]) { e.preventDefault(); game(g[e.key - 1][2]); } if (e.key === 'Escape') home(); };
@@ -269,12 +272,14 @@ function chooseGame() {
 async function game(fn) {
   round = { game: 1 }; room.thought = null; $('#say').textContent = ''; room.hideBowl = true; room.ball.show = false;
   const set = k => { onKey = k; }; panel.replaceChildren(el('<p class="note center" style="margin-inline:auto">Type the words you see in the clearing. A wrong key costs nothing but time. Escape ends the game.</p>'));
-  const out = await fn({ room, actor, skill: me.skill, labels: $('#labels'), keys: set, stage: me.stage, sound, words: n => L.makeWords(me.skill, n, 'game'), record: (c, p, ok, ms) => L.record(me.skill, c, p, ok, ms) });
-  onKey = null; room.tick = null; room.drawExtra = null; $('#labels').replaceChildren(); room.hideBowl = false; room.ball.show = true;
+  const rival = new Actor({ ...randomDna(me.dna.species), species: me.dna.species }, me.stage, 84, 103); rival.fx = () => {};
+  const recent = (me.skill.rounds || []).slice(-5), wpm = recent.length ? recent.reduce((a, r) => a + r.wpm, 0) / recent.length : 12;
+  const out = await fn({ room, actor, rival, wpm, letters: () => L.letters(me.skill), skill: me.skill, labels: $('#labels'), keys: set, stage: me.stage, sound, words: n => L.makeWords(me.skill, n, 'game'), record: (c, p, ok, ms) => L.record(me.skill, c, p, ok, ms) });
+  onKey = null; room.tick = null; room.drawExtra = room.drawUnder = null; $('#labels').replaceChildren(); room.hideBowl = room.hideBed = false; room.ball.show = true;
   if (!out.score) { round = null; return home(); }
   me.best = me.best || {}; const best = out.score > (me.best[out.id] || 0); if (best) me.best[out.id] = out.score;
   const was = { needs: { ...me.needs }, plate: me.plate || 0 }, forgave = care(me, 'fun', 8 * out.success);   // in proportion to how well it went: all caught or returned = 8 save(); busy = true;
-  panel.replaceChildren(el(`<div class="nums"><div><b>${out.score}</b><span>${out.unit}</span></div><div><b>${Math.round(out.success * 100)}%</b><span>${out.id === 'toss' ? 'returned' : 'caught'}</span></div><div><b>${me.best[out.id]}</b><span>your best</span></div></div>`), careRow(was));
+  panel.replaceChildren(el(`<div class="nums"><div><b>${out.score}</b><span>${out.unit}</span></div><div><b>${Math.round(out.success * 100)}%</b><span>${{ toss: 'returned', fireflies: 'caught', tug: 'of the way', bubbles: 'popped', stones: 'stepped', tower: 'clean words' }[out.id] || ''}</span></div><div><b>${me.best[out.id]}</b><span>your best</span></div></div>`), careRow(was));
   const row = el('<div class="row"></div>'), a = el('<button type="button" class="main" disabled>Again<kbd>Enter</kbd></button>'), b = el('<button type="button" disabled>Back to the clearing<kbd>Esc</kbd></button>'); row.append(a, b); panel.append(row, el('<div id="grow"></div>'));
   a.onclick = () => { if (!busy) game(fn); }; b.onclick = () => { if (!busy) home(); };
   await actor.now(best ? 'cheer' : 'hop', { times: 2 }); sound.joy(me.stage); refresh(); onKey = e => { if (e.key === 'Enter') { e.preventDefault(); a.click(); } if (e.key === 'Escape') b.click(); };

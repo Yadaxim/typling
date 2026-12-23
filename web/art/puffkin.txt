@@ -1,0 +1,585 @@
+// Puffkin: a meadow fluff-bunny. A scalloped, cloud-soft head, long ears hanging at its sides, a dandelion clock on top.
+// Bodies, legs, faces and markings come from the critter.
+
+@head.5 mirror 15,20 ear=0,4 face=15,12 crest=15,0 eyes=7,0
+.........ooo.oo
+......ooolllolh
+....oolllllllhh
+..oollllllllhhh
+.olllllllllllhh
+..obllllllllllh
+.obbbllllllllll
+obbbbblllllllll
+.obbbbbbbllllll
+obbbbbbbbbbblll
+obbbbbbbbbbbbbb
+.obbbbbbbbbbbbb
+obbbbbbbbbbbbbb
+obbbbbbbbbbbbbb
+.osbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+.osbbbbbbbbbbbb
+..osbbbbbbbbbbb
+.ossbbbbbbbbbbb
+..oosssobssssss
+....ooo.ooooooo
+
+
+@head.3 mirror 13,17 ear=0,4 face=13,11 crest=13,0 eyes=6,0
+........ooo.o
+.....oolllolh
+...oollllllhh
+..olllllllllh
+.obllllllllll
+..obbllllllll
+.obbbbbllllll
+obbbbbbbbblll
+.obbbbbbbbbbb
+obbbbbbbbbbbb
+obbbbbbbbbbbb
+.osbbbbbbbbbb
+osbbbbbbbbbbb
+.osbbbbbbbbbb
+..osbbbbbbbbb
+.ossbbbbbbbbb
+..ooosobsssss
+.....o.oooooo
+
+@head.2 mirror 12,15 ear=0,4 face=12,9 crest=12,0 eyes=6,0
+.......ooo.o
+....oolllolh
+..oolllllllh
+.obllllllllh
+..obblllllll
+.obbbbblllll
+obbbbbbbbbll
+.obbbbbbbbbb
+obbbbbbbbbbb
+osbbbbbbbbbb
+.osbbbbbbbbb
+osbbbbbbbbbb
+.osbbbbbbbbb
+..ossbbbbbbb
+...oosobssss
+.....o.ooooo
+
+@head.1 mirror 10,12 ear=0,3 face=10,7 crest=10,0 eyes=5,0
+......oo.o
+....oollol
+..oolllllh
+.obllllllh
+..obbbllll
+.obbbbbbll
+obbbbbbbbb
+.obbbbbbbb
+osbbbbbbbb
+.osbbbbbbb
+..ossbbbbb
+...oosobss
+.....o.ooo
+
+// ---------- long ears hanging at the sides ----------
+@ear.lop.L 5,1
+.oooo.
+obbbbo
+obbbbo
+obppbo
+obppbo
+obppbo
+obppbo
+osppbo
+osppbo
+osqpbo
+osqpbo
+.osqbo
+.osqbo
+.osbbo
+..oso.
+...o..
+@ear.lop.M 4,1
+.ooo.
+obbbo
+obpbo
+obpbo
+obpbo
+ospbo
+ospbo
+osqbo
+.osbo
+.osbo
+..oo.
+@ear.lop.S 3,1
+.oo.
+obbo
+obpo
+obpo
+ospo
+osqo
+.obo
+.obo
+..o.
+@ear.lop.T 2,0
+ooo
+obo
+opo
+oso
+.o.
+
+// ---------- crest: a dandelion clock ----------
+@crest.dandelion.2 2,5
+.o.o.
+oWWWo
+oWcWo
+.oWo.
+..g..
+..f..
+@crest.dandelion.1 1,3
+oWo
+.o.
+.g.
+.f.
+
+// ---------- its own body: a round puffball, fluffy all round, a cream belly, little paws ----------
+@stand.5 14,14 tail=2,6 head=22,2 near=21,13;8,13 far=18,13;11,13
+........o.oo.oo.o...........
+......oolollollolo..........
+....oollllllllllllloo.......
+...olllllllllllllllllooo....
+..obllllllllllllllllllbbo...
+.oobbbbbbllllllllllbbbbbwo..
+..obbbbbbbbbbbbbbbbbbbbcwwo.
+.obbbbbbbbbbbbbbbbbbbbbcwwwo
+obbbbbbbbbbbbbbbbbbbbbbcwwwo
+.obbbbbbbbbbbbbbbbbbbbbcwwo.
+osbbbbbbbbbbbbbbbbbbbbbccwo.
+.osbbbbbbbbbbbbbbbbbbbbbbo..
+..osbbbbbbbbbbbbbbbbbbbbso..
+.oossbbbbbbbbbbbbbbbbbsoo...
+...oossso......ooosssoo.....
+@stand.4 12,11 tail=2,5 head=18,2 near=18,10;7,10 far=15,10;10,10
+.......o.oo.oo.o........
+.....oolollollolo.......
+...oollllllllllloo......
+..olllllllllllllllbbo...
+.oobbbbbllllllllbbbbwo..
+..obbbbbbbbbbbbbbbbcwwo.
+.obbbbbbbbbbbbbbbbbcwwwo
+obbbbbbbbbbbbbbbbbbcwwo.
+.osbbbbbbbbbbbbbbbbccwo.
+..osbbbbbbbbbbbbbbbbbo..
+.oossbbbbbbbbbbbbbbsoo..
+...oossso....ooosssoo...
+@sit.2 mirror 9,12 tail=2,10 head=9,2
+......o.o
+....oolol
+..oolllll
+.oollbbbw
+..obbbbww
+.obbbbwww
+obbbbbwww
+.obbbbcww
+osbbbbbcc
+.osbbbbbb
+.oossssss
+..oblbooo
+..ooooooo
+@stand.2 9,8 tail=2,4 head=13,2 near=13,7;5,7 far=11,7;7,7
+.....o.oo.o.......
+...oolollollo.....
+..olllllllllloo...
+.oobbbbllllbbbwo..
+..obbbbbbbbbbcwwo.
+.obbbbbbbbbbbcwwo.
+osbbbbbbbbbbbbcco.
+.oossbbbbbbbbsoo..
+...oosso..oosso...
+@sit.1 mirror 7,7 tail=1,5 head=7,1
+....o.o
+..oolol
+.olllll
+obbbbbw
+.obbbww
+osbbbcw
+.oblbos
+..ooooo
+@stand.1 6,5 tail=1,3 head=9,1 near=9,5;3,5 far=8,5;4,5
+....o.o.o....
+..oollllloo..
+.obbbbbbbbwo.
+obbbbbbbbbcwo
+.osbbbbbbbbo.
+..oooooooooo.
+@loaf.5 14,14 tail=2,6 head=22,4
+........o.oo.oo.o...........
+......oolollollolo..........
+....oollllllllllllloo.......
+...olllllllllllllllllooo....
+..obllllllllllllllllllbbo...
+.oobbbbbbllllllllllbbbbbwo..
+..obbbbbbbbbbbbbbbbbbbbcwwo.
+.obbbbbbbbbbbbbbbbbbbbbcwwwo
+obbbbbbbbbbbbbbbbbbbbbbcwwwo
+.obbbbbbbbbbbbbbbbbbbbbcwwo.
+osbbbbbbbbbbbbbbbbbbbbbccwo.
+.osbbbbbbbbbbbbbbbbbbbbbbo..
+..osbbbbbbbbbbbbbbbbbbbbso..
+.oossbbbbbbbbbbbbbbbbbsoo...
+...oosssoooooooooosssoo.....
+@loaf.4 12,11 tail=2,5 head=18,4
+.......o.oo.oo.o........
+.....oolollollolo.......
+...oollllllllllloo......
+..olllllllllllllllbbo...
+.oobbbbbllllllllbbbbwo..
+..obbbbbbbbbbbbbbbbcwwo.
+.obbbbbbbbbbbbbbbbbcwwwo
+obbbbbbbbbbbbbbbbbbcwwo.
+.osbbbbbbbbbbbbbbbbccwo.
+..osbbbbbbbbbbbbbbbbbo..
+.oossbbbbbbbbbbbbbbsoo..
+...oosssoooooooosssoo...
+@loaf.2 9,8 tail=2,4 head=13,4
+.....o.oo.o.......
+...oolollollo.....
+..olllllllllloo...
+.oobbbbllllbbbwo..
+..obbbbbbbbbbcwwo.
+.obbbbbbbbbbbcwwo.
+osbbbbbbbbbbbbcco.
+.oossbbbbbbbbsoo..
+...oossooooosso...
+@loaf.1 6,5 tail=1,3 head=9,3
+....o.o.o....
+..oollllloo..
+.obbbbbbbbwo.
+obbbbbbbbbcwo
+.osbbbbbbbbo.
+..oooooooooo.
+@back.2 mirror 9,12 tail=9,9 head=9,2
+......o.o
+....oolol
+..oolllll
+.oollbbbw
+..obbbbww
+.obbbbwww
+obbbbbwww
+.obbbbcww
+osbbbbbcc
+.osbbbbbb
+.oossssss
+..oblbooo
+..ooooooo
+@back.1 mirror 7,7 tail=7,4 head=7,1
+....o.o
+..oolol
+.olllll
+obbbbbw
+.obbbww
+osbbbcw
+.oblbos
+..ooooo
+@sit.3 mirror 11,15 tail=2,12 head=11,3
+........o.o
+.....oololh
+....olllllh
+..oolllllll
+.oolllbbbbw
+..obbbbbbww
+.obbbbbbwww
+obbbbbbbwww
+.obbbbbbwww
+obbbbbbcwww
+osbbbbbcwww
+.osbbbbbccc
+osbbbbbbbbb
+.oossbbbbbb
+..oblbossss
+..ooooooooo
+@stand.3 12,11 tail=2,5 head=18,2 near=18,10;7,10 far=15,10;10,10
+.......o.oo.oo.o........
+.....oolollollolo.......
+...oollllllllllloo......
+..olllllllllllllllbbo...
+.oobbbbbllllllllbbbbwo..
+..obbbbbbbbbbbbbbbbcwwo.
+.obbbbbbbbbbbbbbbbbcwwwo
+obbbbbbbbbbbbbbbbbbcwwo.
+.osbbbbbbbbbbbbbbbbccwo.
+..osbbbbbbbbbbbbbbbbbo..
+.oossbbbbbbbbbbbbbbsoo..
+...oossso....ooosssoo...
+@loaf.3 12,11 tail=2,5 head=18,4
+.......o.oo.oo.o........
+.....oolollollolo.......
+...oollllllllllloo......
+..olllllllllllllllbbo...
+.oobbbbbllllllllbbbbwo..
+..obbbbbbbbbbbbbbbbcwwo.
+.obbbbbbbbbbbbbbbbbcwwwo
+obbbbbbbbbbbbbbbbbbcwwo.
+.osbbbbbbbbbbbbbbbbccwo.
+..osbbbbbbbbbbbbbbbbbo..
+.oossbbbbbbbbbbbbbbsoo..
+...oosssoooooooosssoo...
+@back.3 mirror 11,15 tail=11,12 head=11,3
+........o.o
+.....oololh
+....olllllh
+..oolllllll
+.oolllbbbbw
+..obbbbbbww
+.obbbbbbwww
+obbbbbbbwww
+.obbbbbbwww
+obbbbbbcwww
+osbbbbbcwww
+.osbbbbbccc
+osbbbbbbbbb
+.oossbbbbbb
+..oblbossss
+..ooooooooo
+
+// short stubby legs
+@leg.5.0 2,0
+obbbo
+obbbo
+oblbo
+ooooo
+@leg.5.1 2,0
+obbbo.
+.obbbo
+.oblbo
+.ooooo
+@leg.5.2 2,0
+.obbbo
+obbbo.
+oblbo.
+ooooo.
+@leg.5.3 2,0
+obbbo
+oblbo
+ooooo
+.....
+@leg.4.0 2,0
+obbbo
+obbbo
+oblbo
+ooooo
+@leg.4.1 2,0
+obbbo.
+.obbbo
+.oblbo
+.ooooo
+@leg.4.2 2,0
+.obbbo
+obbbo.
+oblbo.
+ooooo.
+@leg.4.3 2,0
+obbbo
+oblbo
+ooooo
+.....
+@leg.3.0 2,0
+obbbo
+obbbo
+oblbo
+ooooo
+@leg.3.1 2,0
+obbbo.
+.obbbo
+.oblbo
+.ooooo
+@leg.3.2 2,0
+.obbbo
+obbbo.
+oblbo.
+ooooo.
+@leg.3.3 2,0
+obbbo
+oblbo
+ooooo
+.....
+@leg.2.0 1,0
+obbo
+oblo
+oooo
+@leg.2.1 1,0
+obbo.
+.oblo
+.oooo
+@leg.2.2 1,0
+.obbo
+oblo.
+oooo.
+@leg.2.3 1,0
+obbo
+oooo
+....
+@leg.1.0 1,0
+obo
+ooo
+@leg.1.1 1,0
+obo.
+.ooo
+@leg.1.2 1,0
+.obo
+ooo.
+@leg.1.3 1,0
+obo
+...
+
+// ---------- growing up: the dandelion goes to seed, scruffy teen cheeks, a fluffy bib for the adult ----------
+@crest.dandelion.3 3,7
+.o.o.o.
+oxXxXxo
+oXxxxXo
+oxXxXxo
+.oxxxo.
+..ogo..
+...g...
+...f...
+@crest.dandelion.4 3,8
+..ooo..
+.oWWWo.
+.oWcWo.
+oGWWWGo
+ogGcGgo
+.oggfo.
+..ogo..
+...g...
+...f...
+@crest.dandelion.5 4,9
+..o.o.o.....o
+.oWoWoWo...oW
+oWWWWWWWo...o
+.oWWcWWo..o..
+oWWcccWWo.oWo
+.oWWcWWo...o.
+oWoWWWoWo....
+..o.g.o......
+....g........
+....f........
+@head.4 mirror 15,17 ear=2,4 face=15,11 crest=15,0 eyes=6,0
+..........ooo.o
+.......oolllolh
+.....oollllllhh
+....olllllllllh
+...obllllllllll
+....obbllllllll
+...obbbbbllllll
+..obbbbbbbbblll
+...obbbbbbbbbbb
+.oobbbbbbbbbbbb
+obbsbbbbbbbbbbb
+.oosbbbbbbbbbbb
+..obsbbbbbbbbbb
+.obssbbbbbbbbbb
+oossbbbbbbbbbbb
+...ossbbbbbbbbb
+....ooosobsssss
+.......o.oooooo
+@sit.5 mirror 13,23 tail=2,19 head=13,3
+.........o.oo
+......oolollh
+.....ollllllh
+...oollllllll
+..olllllllbbb
+.oolllbbbbbbw
+..obbbbbbbbww
+.obbbbbbbbwww
+obbbbbbbbwwww
+.obbbbbbbwwww
+.obbbbbbbwwww
+obbbbbbbbwwww
+obbbbbbbbwwww
+obbbbbbbcwwww
+.osbbbbbcwwww
+osbbbbbbcwwww
+osbbbbbbcwwww
+osbbbbbbbcwww
+osbbbbbbbcwww
+.osbbbbbbbccc
+..osbbbbbbbbb
+.oossbbbbbbbb
+..oblbossssss
+..ooooooooooo
+@back.5 mirror 13,23 tail=13,20 head=13,3
+.........o.oo
+......oolollh
+.....ollllllh
+...oollllllll
+..olllllllbbb
+.oolllbbbbbbw
+..obbbbbbbbww
+.obbbbbbbbwww
+obbbbbbbbwwww
+.obbbbbbbwwww
+.obbbbbbbwwww
+obbbbbbbbwwww
+obbbbbbbbwwww
+obbbbbbbcwwww
+.osbbbbbcwwww
+osbbbbbbcwwww
+osbbbbbbcwwww
+osbbbbbbbcwww
+osbbbbbbbcwww
+.osbbbbbbbccc
+..osbbbbbbbbb
+.oossbbbbbbbb
+..oblbossssss
+..ooooooooooo
+@collar.front.5 mirror 9,1
+...cwwwww
+..cwwwwww
+.cwwcwwww
+cwwwwwcww
+cwcwwwwww
+.cwwcwwcw
+..c.cwc.c
+.....c...
+@collar.side.5 5,1
+..cwwwwwc..
+.cwwwwwwwc.
+cwwcwwwcwwc
+cwwwwcwwwwc
+.cwc.cwwc..
+..c...cc...
+@sit.4 mirror 11,17 tail=2,14 head=11,3
+........o.o
+.....oololh
+....olllllh
+..oolllllll
+.oolllbbbbw
+..obbbbbbww
+.obbbbbbwww
+obbbbbbbwww
+.obbbbbbwww
+.obbbbbbwww
+obbbbbbcwww
+osbbbbbcwww
+.osbbbbbccc
+.osbbbbbccc
+osbbbbbbbbb
+.oossbbbbbb
+..oblbossss
+..ooooooooo
+@back.4 mirror 11,17 tail=11,14 head=11,3
+........o.o
+.....oololh
+....olllllh
+..oolllllll
+.oolllbbbbw
+..obbbbbbww
+.obbbbbbwww
+obbbbbbbwww
+.obbbbbbwww
+.obbbbbbwww
+obbbbbbcwww
+osbbbbbcwww
+.osbbbbbccc
+.osbbbbbccc
+osbbbbbbbbb
+.oossbbbbbb
+..oblbossss
+..ooooooooo

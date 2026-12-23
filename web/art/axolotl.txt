@@ -1,23 +1,5 @@
 // AXOLOTL: wide flat head, feathery gills, a long fin for a tail. Anything not drawn here (eyes, egg, loaf, back) comes from critter.txt.
 
-@head.5 mirror 17,16 ear=3,9 face=17,10 crest=17,1 eyes=10,0
-.............oooo
-........ooooollll
-.....ooollllllhhh
-...oolllllllhhhhh
-..obllllllllhhhhh
-.obblllllllllllhh
-.obbbllllllllllll
-obbbbbbllllllllll
-obbbbbbbbbbllllll
-obbbbbbbbbbbbbbbb
-obbbbbbbbbbbbbbbb
-obbbbbbbbbbbbbbbb
-osbbbbbbbbbbbbbbb
-.osbbbbbbbbbbbbbb
-..ossbbbbbbbbbbbb
-...oossssssssssss
-.....oooooooooooo
 @head.4 mirror 15,15 ear=3,8 face=15,9 crest=15,1 eyes=9,0
 ...........oooo
 .......oooollll
@@ -146,29 +128,6 @@ osbbbccwwcco
 @leg.3.3 = leg.2.3
 
 // sitting up, round belly, arms resting on it
-@sit.5 mirror 14,21 tail=4,18 head=14,4
-.........ooooo
-.......oobbbbb
-......obbbcccc
-.....obbbccwww
-.....obbbcwwww
-....obbbccwwww
-....obbbcwwwww
-....obbbcwwwww
-...obbbbcwwwww
-...obbbbcwwwww
-..obbbbbccwwww
-..obbssbbcwwww
-..obso.sbbcwww
-..oso.obllocww
-..obboobllocww
-..obbbboooccww
-..osbbbcccwwww
-..osbbbccwwwww
-.oosbbbbcccccc
-obblossbbddddd
-obllbosssddddd
-.ooooooooooooo
 @sit.4 mirror 12,20 tail=4,17 head=12,4
 ........oooo
 ......oobbbb
@@ -726,3 +685,82 @@ ooo....
 oblboo.
 osbsbbb
 .ooooss
+
+// ---------- the critter's adult back and legs, as they were when the critter grew its own ----------
+
+// ---------- growing up: the adult sits taller, with freckles ----------
+@head.5 mirror 17,16 ear=3,9 face=17,10 crest=17,1 eyes=10,0
+.............oooo
+........ooooollll
+.....ooollllllhhh
+...oolllllllshhhh
+..oblllllsllhhhhh
+.obblllllllllllhh
+.obbblsllllllllll
+obbbbbbllllllllll
+obbbbbbbbbbllllll
+obsbbbbbbbbbbbbbb
+obbbbbbbbbbbbbbbb
+obbsbbbbbbbbbbbbb
+osbbbsbbbbbbbbbbb
+.osbbbbbbbbbbbbbb
+..ossbbbbbbbbbbbb
+...oossssssssssss
+.....oooooooooooo
+@sit.5 mirror 14,25 tail=4,22 head=14,4
+.........ooooo
+.......oobbbbb
+......obbbcccc
+.....obbbccwww
+.....obbbcwwww
+....obbbccwwww
+....obbbcwwwww
+....obbbcwwwww
+...obbbbcwwwww
+...obbbbcwwwww
+...obbbbcwwwww
+...obbbbcwwwww
+..obbbbbccwwww
+..obbssbbcwwww
+..obso.sbbcwww
+..oso.obllocww
+..obboobllocww
+..obbbboooccww
+..osbbbcccwwww
+..osbbbcccwwww
+..osbbbccwwwww
+..osbbbccwwwww
+.oosbbbbcccccc
+obblossbbddddd
+obllbosssddddd
+.ooooooooooooo
+@back.5 14,28 tail=14,27 head=15,5
+..........oooooooo..........
+........oobbbbbbbbo.........
+.......obbbbbbbbbbbo........
+......obbbbbbbbbbbbbo.......
+......obbbllllllbbbbo.......
+.....obbbllllllllbbbbo......
+.....obbllllllllllbbbo......
+.....obblllllllllllbbo......
+....obbblllllllllllbbbo.....
+....obbblllllllllllbbbo.....
+....obbbblllllllllbbbbo.....
+...obbbbbbllllllbbbbbbbo....
+...obbbbbbbbbbbbbbbbbbbo....
+...obbbbbbbbbbbbbbbbbbbo....
+...obbbbbbbbbbbbbbbbbbbo....
+...obbbbbbbbbbbbbbbbbbbo....
+..obbbbbbbbbbbbbbbbbbbbbo...
+..obbbbbbbbbbbbbbbbbbbbbo...
+..obbbbbbbbbbbbbbbbbbbbbo...
+..obbbbbbbbbbbbbbbbbbbbbo...
+..osbbbbbbbbbbbbbbbbbbbso...
+..osbbbbbbbbbbbbbbbbbbbso...
+..osbbbbbbbbbbbbbbbbbbbso...
+..osbbbbbbbbbbbbbbbbbbbso...
+..osbbbbbbbbbbbbbbbbbbbso...
+..ossbbbbbbbbbbbbbbbbbsso...
+...ossbbbbbbbbbbbbbbbsso....
+..oblssssbbbbbbbbbsssslbo...
+..oooooooooooooooooooooooo..

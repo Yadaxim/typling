@@ -110,7 +110,7 @@ const ACT = {
   shake(t, a) {
     if (t > .9) return null;
     const s = per([-2, 0, 2, 0], step(t));
-    return { body: 'stand', headDx: s, face: -s, eye: 'closed', earDy: step(t) % 2, tail: step(t) % 2, noBlink: 1, fx: a.dusty && step(t) % 2 ? 'dust' : null };
+    return { body: 'stand', headDx: s, face: Math.sign(s), eye: 'closed', earDy: step(t) % 2, tail: step(t) % 2, noBlink: 1, fx: a.dusty && step(t) % 2 ? 'dust' : null };
   },
   tailchase(t, a) {
     if (t > 3) return t < 4 ? { body: 'sit', eye: 'wide', mouth: 'wobble', headDx: per([-1, 0, 1, 0], step(t)) } : null;
@@ -139,6 +139,12 @@ const ACT = {
     if (u < 1.4) { const f = Math.floor(u * 8); return { body: 'sit', eye: 'happy', mouth: 'open', blush: 1, headDx: per([-2, 0, 2, 0], f), face: per([-1, 0, 1, 0], f), headDy: f % 2 ? -1 : 0, earDy: f % 2, tail: f % 2, fx: f % 3 === 0 && step(u) % 4 === 0 ? 'note' : null }; }
     return null;
   },
+  // tug of war: braced and leaning back on the rope; a.pulse > 0 = a hard pull just now (a word landed)
+  pull(t, a, o) {
+    if (t > (o.for ?? 99)) return null;
+    const f = step(t), hard = a.pulse > 0; if (hard) a.pulse -= .34;
+    return { body: 'stand', crouch: hard ? 3 : 1, legs: per([[3, 0, 0, 3], [2, 1, 1, 2]], Math.floor(f / 4)), headDy: hard ? 2 : 1, face: 2, mouth: hard ? 'open' : o.strain ? 'sad' : 'calm', eye: hard ? 'closed' : 'open', tail: f % 4 < 2 ? 0 : 1, noBlink: hard };
+  },
   // sits close and follows your typing. o.prog() = 0..1 through the line, a.pulse = a key was just hit
   watch(t, a, o) {
     const f = step(t), g = o.prog ? o.prog() : .5, tap = a.pulse > 0; if (tap) a.pulse -= 1;
@@ -166,7 +172,7 @@ export class Actor {
     this.pal = palette(dna.palette); this.white = Object.fromEntries(Object.keys(this.pal).map(k => [k, [255, 252, 235]]));
     this.setStage(stage); this.cache = new Map(); this.blinkAt = 2; this.clock = 0; this.start(stage ? 'sit' : 'egg', {}); this.lastFx = -1;
   }
-  setStage(s) { this.stage = s; const m = measure(this.dna.species, s); this.top = m.top; this.reach = m.reach; }
+  setStage(s) { this.stage = s; const m = measure(this.dna.species, s); this.top = m.top; this.reach = m.reach; this.neck = m.neck ?? 0; }
   start(name, o = {}, done) { const was = this.done; this.done = null; was?.(false); this.sid = (this.sid || 0) + 1; this.act = name; this.o = o; this.t = 0; this.done = done; this.lastFx = -1; }
   // add to the queue; resolves when the action has finished (or was interrupted)
   do(name, o = {}) { return new Promise(r => this.queue.push([name, o, r])); }

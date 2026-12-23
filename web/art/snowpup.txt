@@ -1,0 +1,500 @@
+// Snowpup: a snowy-hill fox pup. A cream ruff fluffs out round its cheeks and chin; pointed ears with white tufts.
+// Bodies, legs, faces and markings come from the critter.
+
+@head.5 mirror 18,21 ear=8,4 face=18,12 crest=18,0 eyes=7,0
+.............ooooo
+..........ooolllll
+........oolllllhhh
+.......ollllllhhhh
+......obllllllhhhh
+.....obbllllllllhh
+.....obbblllllllll
+....obbbbbllllllll
+....obbbbbbbllllll
+....obbbbbbbbbllll
+...obbbbbbbbbbbbbb
+...obbbbbbbbbbbbbb
+..owobbbbbbbbbbbbb
+.owwcobbbbbbbbbbbb
+owwwcwbbbbbbbbbbbb
+.owwwwcbbbbbbbbbbb
+owwwwcwwbbbbbbbbbb
+.owwwwwwcbbbbbbbbb
+..owwcwwwwcbbbbbbb
+.owwwwwwwwwwcccccc
+..owwowwwowwwowwww
+...oo.ooo.ooo.oooo
+
+@head.4 mirror 15,17 ear=6,3 face=15,10 crest=15,0 eyes=6,0
+...........oooo
+........ooollll
+......oolllllhh
+.....ollllllhhh
+....obllllllhhh
+...obbblllllllh
+...obbbbbllllll
+...obbbbbbbblll
+..obbbbbbbbbbbb
+..obbbbbbbbbbbb
+.owobbbbbbbbbbb
+owwcobbbbbbbbbb
+.owwwcbbbbbbbbb
+owwwwwcbbbbbbbb
+.owwwwwwwwccccc
+..owwowwwowwwww
+...oo.ooo.ooooo
+
+@head.3 mirror 15,17 ear=6,3 face=15,10 crest=15,0 eyes=6,0
+...........oooo
+........ooollll
+......oolllllhh
+.....ollllllhhh
+....obllllllhhh
+...obbblllllllh
+...obbbbbllllll
+...obbbbbbbblll
+..obbbbbbbbbbbb
+..obbbbbbbbbbbb
+.owobbbbbbbbbbb
+owwcobbbbbbbbbb
+.owwwcbbbbbbbbb
+owwwwwcbbbbbbbb
+.owwwwwwwwccccc
+..owwowwwowwwww
+...oo.ooo.ooooo
+
+@head.2 mirror 13,14 ear=5,2 face=13,8 crest=13,0 eyes=6,0
+.........oooo
+.......oollll
+.....olllllhh
+....obllllhhh
+...obbblllllh
+...obbbbbblll
+..obbbbbbbbbb
+..obbbbbbbbbb
+.owobbbbbbbbb
+owwcobbbbbbbb
+.owwwcbbbbbbb
+owwwwwcbbbbbb
+.owwwwwwwcccc
+..owwowwowwww
+...oo.oo.oooo
+
+@head.1 mirror 11,11 ear=4,2 face=11,6 crest=11,0 eyes=5,0
+........ooo
+......oolll
+....ollllhh
+...obblllll
+..obbbbbbll
+..obbbbbbbb
+.owobbbbbbb
+owwcobbbbbb
+.owwwcbbbbb
+owwwwwwcccc
+.owwowwowww
+..oo.oo.ooo
+
+// ---------- ears: pointed with a white tuft inside, or round and furry ----------
+@ear.peak.L 6,11
+o........
+oo.......
+obo......
+obbo.....
+obwbo....
+obwwbo...
+obwwwbo..
+obwwwbbo.
+obwwwwbbo
+osbwwwbbb
+.osbwwbbb
+..osbbbbb
+@ear.peak.M 5,8
+o......
+oo.....
+obo....
+obwo...
+obwbo..
+obwwbo.
+obwwwbo
+osbwwbb
+.osbbbb
+@ear.peak.S 4,6
+o....
+oo...
+obo..
+owbo.
+owwbo
+osbbb
+.osbb
+@ear.peak.T 2,3
+o..
+oo.
+owo
+osb
+@ear.muff.L 7,8
+..o.o.o...
+.owowowo..
+owwwwwwwo.
+obwwwwwbbo
+obbwwwbbbo
+obbbbbbbbb
+osbbbbbbbb
+.osbbbbbbb
+..osbbbbbb
+@ear.muff.M 6,6
+.o.o.o..
+owowowo.
+owwwwwbo
+obwwwbbo
+obbbbbbb
+osbbbbbb
+.osbbbbb
+@ear.muff.S 4,4
+.o.o..
+owowo.
+owwwbo
+obbbbb
+.osbbb
+@ear.muff.T 3,2
+.oo.
+owwo
+obbb
+
+// ---------- crest: a snowflake ----------
+@crest.frost.2 1,3
+.i.
+iWi
+.i.
+.o.
+@crest.frost.1 1,2
+.i.
+iWi
+.i.
+
+// ---------- a collar under the chin, front (sitting) and side (standing, lying) ----------
+@collar.front.5 11,1
+..ccwwwwwwwwwwwwwwcc..
+.cwwwwwwwwwwwwwwwwwwc.
+cwwwwcwwwwwwwwwwcwwwwc
+.cwcwwwcwwwwwwcwwwcwc.
+..cwc.cwcwwwwcwc.cwc..
+.......cwcwwcwc.......
+@collar.front.4 9,1
+..ccwwwwwwwwwwcc..
+.cwwwwwwwwwwwwwwc.
+cwwcwwwwwwwwwwcwwc
+.cwc.cwcwwcwc.cwc.
+......cwccwc......
+@collar.front.2 7,1
+.ccwwwwwwwwcc.
+cwwcwwwwwwcwwc
+.cwc.cwwc.cwc.
+......cc......
+@collar.front.1 5,1
+.ccwwwwcc.
+cwwcwwcwwc
+.c.cwwc.c.
+@collar.side.5 4,1
+.owwwwwwwwo.
+owwwwwwwwwwo
+owwcwwwwcwwo
+.owwwcwwwwo.
+..owo.owcwo.
+..o...owo...
+......o.....
+@collar.side.4 4,1
+.owwwwwwo.
+owwwwwwwwo
+owcwwwwcwo
+.owwcwwwo.
+..owo.owo.
+...o...o..
+@collar.side.2 3,1
+.owwwwo.
+owwwwwwo
+owcwwcwo
+.owo.owo
+..o...o.
+@collar.side.1 2,1
+.owwo.
+owwwwo
+.o.oo.
+
+// ---------- its own build: a round, thick-coated fox pup; a cream chest down to its front paws, a fringe of long fur
+// under the belly, short legs (snowbody.txt) ----------
+@sit.5 mirror 13,21 tail=3,18 head=13,4
+......ooooooo
+....oollllwww
+...ollllwwwww
+..olllbwwwwww
+.olllbbwwwwww
+olbbbbbwwwwww
+.obbbbbcwwwww
+obbbbbbcwwwww
+olbbbbbbcwwww
+.obbbbbbcwwww
+obbbbbbbbcwww
+olbbbbbbbcwww
+.obbbbbbbbcww
+obbbbbbbbbcww
+osbbbbbbbbbcc
+.osbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbsbbbbbb
+.osbbbsobbbbb
+..osbbsowwwow
+..oooooowwwow
+........ooooo
+@sit.4 mirror 11,17 tail=3,15 head=11,4
+.....oooooo
+...oolllwww
+..olllwwwww
+.ollbbwwwww
+olbbbbwwwww
+.obbbbbcwww
+obbbbbbcwww
+olbbbbbbcww
+.obbbbbbcww
+obbbbbbbbcw
+osbbbbbbbbc
+.osbbbbbbbb
+osbbbbbbbbb
+.osbbsobbbb
+..osbsowwow
+..ooooowwow
+.......oooo
+@sit.2 mirror 9,12 tail=2,10 head=9,3
+....ooooo
+..oolllww
+.ollbwwww
+olbbbwwww
+.obbbbcww
+obbbbbcww
+olbbbbbcw
+.osbbbbbc
+osbbbbbbb
+.osbsobbb
+..osowwow
+..oooowow
+......ooo
+@stand.5 14,12 tail=2,5 head=23,2 near=22,11;8,11 far=19,11;11,11
+.......o.oo.o.oo.o.o..........
+.....oolollollollolloo........
+...oollllllllllllllllloo......
+..olllllllllllllllllllllooo...
+.obbbbbbbllllllllllllbbbbwwo..
+obbbbbbbbbbbbbbbbbbbbbbbcwwwo.
+.obbbbbbbbbbbbbbbbbbbbbbcwwwwo
+obbbbbbbbbbbbbbbbbbbbbbbcwwwwo
+.osbbbbbbbbbbbbbbbbbbbbbcwwwo.
+osbbbbbbbbbbbbbbbbbbbbbbccwwo.
+.osbbbbcccwwwwwwwwwcccbbbbco..
+..ossbbcwowowowowowcbbsso.....
+...ooooo.o.o.o.o.o.oooooo.....
+@stand.4 12,10 tail=2,4 head=19,2 near=18,9;6,9 far=15,9;9,9
+......o.oo.o.oo.o.......
+....oolollollolloo......
+..oollllllllllllllooo...
+.obbbbbblllllllbbbbwwo..
+obbbbbbbbbbbbbbbbbbcwwwo
+.obbbbbbbbbbbbbbbbbcwwwo
+obbbbbbbbbbbbbbbbbbcwwo.
+.osbbbbbbbbbbbbbbbbccwo.
+..osbbcccwwwwwwcccbbbo..
+...ossbcwowowowocbsso...
+....oooo.o.o.o.ooooo....
+@stand.2 9,7 tail=2,3 head=14,2 near=13,6;4,6 far=11,6;6,6
+....o.oo.o.o......
+..oolollollloo....
+.obbbbllllllbbwo..
+obbbbbbbbbbbbcwwo.
+.obbbbbbbbbbbcwwo.
+osbbbbbbbbbbbccwo.
+.ossbbcwwwwcbbso..
+..oooo.o.o.oooo...
+// short legs: a size smaller than the critter's
+@leg.5.0 = leg.3.0
+@leg.5.1 = leg.3.1
+@leg.5.2 = leg.3.2
+@leg.5.3 = leg.3.3
+@leg.4.0 = leg.2.0
+@leg.4.1 = leg.2.1
+@leg.4.2 = leg.2.2
+@leg.4.3 = leg.2.3
+@leg.3.0 = leg.2.0
+@leg.3.1 = leg.2.1
+@leg.3.2 = leg.2.2
+@leg.3.3 = leg.2.3
+@sit.3 mirror 11,17 tail=3,15 head=11,4
+.....oooooo
+...oolllwww
+..olllwwwww
+.ollbbwwwww
+olbbbbwwwww
+.obbbbbcwww
+obbbbbbcwww
+olbbbbbbcww
+.obbbbbbcww
+obbbbbbbbcw
+osbbbbbbbbc
+.osbbbbbbbb
+osbbbbbbbbb
+.osbbsobbbb
+..osbsowwow
+..ooooowwow
+.......oooo
+@stand.3 12,10 tail=2,4 head=19,2 near=18,9;6,9 far=15,9;9,9
+......o.oo.o.oo.o.......
+....oolollollolloo......
+..oollllllllllllllooo...
+.obbbbbblllllllbbbbwwo..
+obbbbbbbbbbbbbbbbbbcwwwo
+.obbbbbbbbbbbbbbbbbcwwwo
+obbbbbbbbbbbbbbbbbbcwwo.
+.osbbbbbbbbbbbbbbbbccwo.
+..osbbcccwwwwwwcccbbbo..
+...ossbcwowowowocbsso...
+....oooo.o.o.o.ooooo....
+@loaf.5 14,12 tail=2,5 head=23,4
+.......o.oo.o.oo.o.o..........
+.....oolollollollolloo........
+...oollllllllllllllllloo......
+..olllllllllllllllllllllooo...
+.obbbbbbbllllllllllllbbbbwwo..
+obbbbbbbbbbbbbbbbbbbbbbbcwwwo.
+.obbbbbbbbbbbbbbbbbbbbbbcwwwwo
+obbbbbbbbbbbbbbbbbbbbbbbcwwwwo
+.osbbbbbbbbbbbbbbbbbbbbbcwwwo.
+osbbbbbbbbbbbbbbbbbbbbbbccwwo.
+.osbbbbcccwwwwwwwwwcccbbbbco..
+..ossbbcwowowowowowcbbsso.....
+...oooooooooooooooooooooo.....
+@back.5 mirror 13,21 tail=13,17 head=13,4
+......ooooooo
+....oollllbbb
+...ollllbbbbb
+..olllbbbbbbb
+.olllbbbbbbbb
+olbbbbbbbbbbb
+.obbbbbbbbbbb
+obbbbbbbbbbbb
+olbbbbbbbbbbb
+.obbbbbbbbbbb
+obbbbbbbbbbbb
+olbbbbbbbbbbb
+.obbbbbbbbbbb
+obbbbbbbbbbbb
+osbbbbbbbbbbb
+.osbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbsbbbbbb
+.osbbbsobbbbb
+..osbbsobbbob
+..oooooobbbob
+........ooooo
+@loaf.4 12,10 tail=2,4 head=19,4
+......o.oo.o.oo.o.......
+....oolollollolloo......
+..oollllllllllllllooo...
+.obbbbbblllllllbbbbwwo..
+obbbbbbbbbbbbbbbbbbcwwwo
+.obbbbbbbbbbbbbbbbbcwwwo
+obbbbbbbbbbbbbbbbbbcwwo.
+.osbbbbbbbbbbbbbbbbccwo.
+..osbbcccwwwwwwcccbbbo..
+...ossbcwowowowocbsso...
+....oooooooooooooooo....
+@back.4 mirror 11,17 tail=11,13 head=11,4
+.....oooooo
+...oolllbbb
+..olllbbbbb
+.ollbbbbbbb
+olbbbbbbbbb
+.obbbbbbbbb
+obbbbbbbbbb
+olbbbbbbbbb
+.obbbbbbbbb
+obbbbbbbbbb
+osbbbbbbbbb
+.osbbbbbbbb
+osbbbbbbbbb
+.osbbsobbbb
+..osbsobbob
+..ooooobbob
+.......oooo
+@loaf.3 12,10 tail=2,4 head=19,4
+......o.oo.o.oo.o.......
+....oolollollolloo......
+..oollllllllllllllooo...
+.obbbbbblllllllbbbbwwo..
+obbbbbbbbbbbbbbbbbbcwwwo
+.obbbbbbbbbbbbbbbbbcwwwo
+obbbbbbbbbbbbbbbbbbcwwo.
+.osbbbbbbbbbbbbbbbbccwo.
+..osbbcccwwwwwwcccbbbo..
+...ossbcwowowowocbsso...
+....oooooooooooooooo....
+@back.3 mirror 11,17 tail=11,13 head=11,4
+.....oooooo
+...oolllbbb
+..olllbbbbb
+.ollbbbbbbb
+olbbbbbbbbb
+.obbbbbbbbb
+obbbbbbbbbb
+olbbbbbbbbb
+.obbbbbbbbb
+obbbbbbbbbb
+osbbbbbbbbb
+.osbbbbbbbb
+osbbbbbbbbb
+.osbbsobbbb
+..osbsobbob
+..ooooobbob
+.......oooo
+@loaf.2 9,7 tail=2,3 head=14,4
+....o.oo.o.o......
+..oolollollloo....
+.obbbbllllllbbwo..
+obbbbbbbbbbbbcwwo.
+.obbbbbbbbbbbcwwo.
+osbbbbbbbbbbbccwo.
+.ossbbcwwwwcbbso..
+..ooooooooooooo...
+@back.2 mirror 9,12 tail=9,8 head=9,3
+....ooooo
+..oolllbb
+.ollbbbbb
+olbbbbbbb
+.obbbbbbb
+obbbbbbbb
+olbbbbbbb
+.osbbbbbb
+osbbbbbbb
+.osbsobbb
+..osobbob
+..oooobob
+......ooo
+
+// ---------- growing up: the frost grows a flake at a time ----------
+@crest.frost.3 1,3
+.i.
+iWi
+.i.
+.o.
+@crest.frost.4 2,5
+..i..
+i.i.i
+.iWi.
+i.i.i
+..i..
+..o..
+@crest.frost.5 7,7
+.......i.......
+.....i.i.i.....
+......iWi......
+.i..iiWWWii..i.
+iWi...iWi...iWi
+.i...i.i.i...i.
+.......i.......
+.......o.......

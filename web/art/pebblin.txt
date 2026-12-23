@@ -1,0 +1,764 @@
+// Pebblin: a ledge pebble-creature. A cut-stone head with flat facets and a crack or two, crystal shards for ears.
+// Bodies, legs, faces and markings come from the critter.
+
+
+@head.4 mirror 13,16 ear=4,3 face=13,10 crest=13,0 eyes=6,0
+......ooooooo
+.....ohllllll
+....ohlllllll
+...obhlllllll
+..obblhllllll
+.obbbbbbbllll
+obbbbbbbbbbbb
+obsbbbbbbbbbb
+obbsbbbbbbbbb
+obbsbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+.osbbbbbbbbbb
+..osbbbbbbbbb
+...ossbbbbbbb
+....ooossssss
+.......oooooo
+
+@head.3 mirror 13,16 ear=4,3 face=13,10 crest=13,0 eyes=6,0
+......ooooooo
+.....ohllllll
+....ohlllllll
+...obhlllllll
+..obblhllllll
+.obbbbbbbllll
+obbbbbbbbbbbb
+obsbbbbbbbbbb
+obbsbbbbbbbbb
+obbsbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+.osbbbbbbbbbb
+..osbbbbbbbbb
+...ossbbbbbbb
+....ooossssss
+.......oooooo
+
+@head.2 mirror 12,14 ear=4,2 face=12,9 crest=12,0 eyes=6,0
+.....ooooooo
+....ohllllll
+...ohlllllll
+..obhlllllll
+.obbbbllllll
+obbbbbbbbbll
+obsbbbbbbbbb
+obbsbbbbbbbb
+osbbbbbbbbbb
+osbbbbbbbbbb
+.osbbbbbbbbb
+..osbbbbbbbb
+...ossbbbbbb
+....ooosssss
+.......ooooo
+
+@head.1 mirror 10,11 ear=3,2 face=10,7 crest=10,0 eyes=5,0
+....oooooo
+...ohlllll
+..ohllllll
+.obbllllll
+obbbbbbbll
+obsbbbbbbb
+obbbbbbbbb
+osbbbbbbbb
+.osbbbbbbb
+..osbbbbbb
+...ooossss
+......oooo
+
+// ---------- tail: two pebbles ----------
+@tail.pebbles.L.0 10,7
+.oooo.......
+obllbo......
+obbbbso.....
+osbbsooooo..
+.ossoblllbo.
+...obbbbbbo.
+...osbbbbsb.
+....ossssoo.
+@tail.pebbles.M.0 7,5
+.ooo.....
+obllo....
+osbbsoooo
+.ooobllbo
+...obbbbo
+...ossso.
+@tail.pebbles.S.0 5,4
+.oo....
+oblo...
+osbooo.
+.oobbo.
+..ossoo
+@tail.pebbles.T.0 3,2
+oo..
+obo.
+.oso
+
+// ---------- crystal shards where the ears would be: one drawing, three colourings ----------
+@ear.rose.L 5,11
+o......
+oWo....
+opWo...
+opppo..
+oqppWo.
+oqqppo.
+.oqqppo
+.oqqqpo
+..oqqpo
+..oqqqo
+...oqqo
+...oooo
+@ear.rose.M 4,8
+o.....
+oWo...
+opWo..
+oqppo.
+oqqpo.
+.oqpo.
+.oqqpo
+..oqqo
+..oooo
+@ear.rose.S 3,6
+o....
+oWo..
+oppo.
+oqpo.
+.oqpo
+.oqqo
+..ooo
+@ear.rose.T 2,5
+o...
+oWo.
+opWo
+oqpo
+oqqo
+.ooo
+@ear.mint.L 5,11
+o......
+oWo....
+oGWo...
+oGGGo..
+ogGGWo.
+oggGGo.
+.oggGGo
+.ogggGo
+..oggGo
+..ogggo
+...oggo
+...oooo
+@ear.mint.M 4,8
+o.....
+oWo...
+oGWo..
+ogGGo.
+oggGo.
+.ogGo.
+.oggGo
+..oggo
+..oooo
+@ear.mint.S 3,6
+o....
+oWo..
+oGGo.
+ogGo.
+.ogGo
+.oggo
+..ooo
+@ear.mint.T 2,5
+o...
+oWo.
+oGWo
+ogGo
+oggo
+.ooo
+@ear.amber.L 5,11
+o......
+oWo....
+oXWo...
+oXXXo..
+oxXXWo.
+oxxXXo.
+.oxxXXo
+.oxxxXo
+..oxxXo
+..oxxxo
+...oxxo
+...oooo
+@ear.amber.M 4,8
+o.....
+oWo...
+oXWo..
+oxXXo.
+oxxXo.
+.oxXo.
+.oxxXo
+..oxxo
+..oooo
+@ear.amber.S 3,6
+o....
+oWo..
+oXXo.
+oxXo.
+.oxXo
+.oxxo
+..ooo
+@ear.amber.T 2,5
+o...
+oWo.
+oXWo
+oxXo
+oxxo
+.ooo
+
+// ---------- crest: a little geode ----------
+@crest.geode.5 4,7
+....o....
+...oWo...
+.o.opo.o.
+oWoopooWo
+opoqpqopo
+oqopqpoqo
+.oqqqqqo.
+..ooooo..
+@crest.geode.2 2,4
+..o..
+.oWo.
+oopqo
+.oqo.
+..o..
+@crest.geode.1 1,2
+.o.
+oWo
+.o.
+
+// ---------- its own head and body: cut stone (stone.py) ----------
+@head.4 mirror 13,18 ear=4,5 face=13,11 crest=13,1 eyes=6,0
+.....oooooooo
+....ohhhhhhhh
+...ohhhhhhhhh
+..ollllllllll
+.olllllllllll
+ollllllllllll
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbubbbbbbbbb
+ossssssssssss
+.osssssssssss
+..ossssssssss
+...ouuuuuuuuu
+....ooooooooo
+@head.3 mirror 13,18 ear=4,5 face=13,11 crest=13,1 eyes=6,0
+.....oooooooo
+....ohhhhhhhh
+...ohhhhhhhhh
+..ollllllllll
+.olllllllllll
+ollllllllllll
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbubbbbbbbbb
+ossssssssssss
+.osssssssssss
+..ossssssssss
+...ouuuuuuuuu
+....ooooooooo
+@head.2 mirror 12,16 ear=4,3 face=12,10 crest=12,1 eyes=6,0
+.....ooooooo
+....ohhhhhhh
+...ohhhhhhhh
+..olllllllll
+.ollllllllll
+olllllllllll
+osbbbbbbbbbb
+osbbbbbbbbbb
+osbbbbbbbbbb
+osbbbbbbbbbb
+osbbbbbbbbbb
+osbubbbbbbbb
+osssssssssss
+.ossssssssss
+..osssssssss
+...ouuuuuuuu
+....oooooooo
+@head.1 mirror 10,13 ear=3,3 face=10,8 crest=10,1 eyes=5,0
+....oooooo
+...ohhhhhh
+..ohhhhhhh
+.ollllllll
+olllllllll
+osbbbbbbbb
+osbbbbbbbb
+osbbbbbbbb
+osbubbbbbb
+osbbbbbbbb
+osssssssss
+.ossssssss
+..ouuuuuuu
+...ooooooo
+@sit.5 mirror 13,19 tail=2,15 head=13,4
+....ooooooooo
+...ohhhhhhhhh
+...olllllllll
+..ollllllllll
+..ollllllllll
+.osbbbbllllll
+.osbbbbblllll
+osbbbbbblllll
+osbbbbbbbllll
+osbbbbbbbllll
+osbbbbbbbblll
+osbbbbbbbblll
+osbbbbbbbbbll
+osbbbbbbbbbll
+osbbbbbbbbbbl
+osbbbubbbbbbl
+osbbbbbbbbbbb
+ossssssssssss
+.ouuuuuuuuuuu
+..ooooooooooo
+@back.5 mirror 13,19 tail=16,16 head=13,4
+....ooooooooo
+...ohhhhhhhhh
+...olllllllll
+..ollllllllll
+..ollllllllll
+.osbbbbbbbbbb
+.osbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbubbbbbb
+osbbbbbbbbbbb
+osbbubbbbbbbb
+ossssssssssss
+.ouuuuuuuuuuu
+..ooooooooooo
+@sit.4 mirror 11,16 tail=2,12 head=11,4
+....ooooooo
+...ohhhhhhh
+..ollllllll
+..ollllllll
+.olllllllll
+.osbbbbllll
+osbbbbbllll
+osbbbbbblll
+osbbbbbblll
+osbbbbbbbll
+osbbbbbbbll
+osbbbbbbbbl
+osbbbubbbbl
+osbbbbbbbbb
+ossssssssss
+.ouuuuuuuuu
+..ooooooooo
+@back.4 mirror 11,16 tail=14,13 head=11,4
+....ooooooo
+...ohhhhhhh
+..ollllllll
+..ollllllll
+.olllllllll
+.osbbbbbbbb
+osbbbbbbbbb
+osbbbbbbbbb
+osbbbbbbbbb
+osbbbbbbbbb
+osbbbbbbbbb
+osbbbbubbbb
+osbbbbbbbbb
+osbbubbbbbb
+ossssssssss
+.ouuuuuuuuu
+..ooooooooo
+@sit.3 mirror 11,16 tail=2,12 head=11,4
+....ooooooo
+...ohhhhhhh
+..ollllllll
+..ollllllll
+.olllllllll
+.osbbbbllll
+osbbbbbllll
+osbbbbbblll
+osbbbbbblll
+osbbbbbbbll
+osbbbbbbbll
+osbbbbbbbbl
+osbbbubbbbl
+osbbbbbbbbb
+ossssssssss
+.ouuuuuuuuu
+..ooooooooo
+@back.3 mirror 11,16 tail=14,13 head=11,4
+....ooooooo
+...ohhhhhhh
+..ollllllll
+..ollllllll
+.olllllllll
+.osbbbbbbbb
+osbbbbbbbbb
+osbbbbbbbbb
+osbbbbbbbbb
+osbbbbbbbbb
+osbbbbbbbbb
+osbbbbubbbb
+osbbbbbbbbb
+osbbubbbbbb
+ossssssssss
+.ouuuuuuuuu
+..ooooooooo
+@sit.2 mirror 9,12 tail=2,10 head=9,3
+...oooooo
+..ohhhhhh
+..ollllll
+.olllllll
+.osbbblll
+osbbbbbll
+osbbbbbll
+osbbbbbbl
+osbbbubbl
+osbbbbbbb
+ossssssss
+.ouuuuuuu
+..ooooooo
+@back.2 mirror 9,12 tail=12,9 head=9,3
+...oooooo
+..ohhhhhh
+..ollllll
+.olllllll
+.osbbbbbb
+osbbbbbbb
+osbbbbbbb
+osbbbbubb
+osbbbbbbb
+osbbubbbb
+ossssssss
+.ouuuuuuu
+..ooooooo
+@sit.1 mirror 7,7 tail=1,5 head=7,1
+..ooooo
+.ohhhhh
+.olllll
+osbbbul
+osbbbbb
+ossssss
+.ouuuuu
+..ooooo
+@back.1 mirror 7,7 tail=9,4 head=7,1
+..ooooo
+.ohhhhh
+.olllll
+osbbbbb
+osbbubb
+ossssss
+.ouuuuu
+..ooooo
+@stand.5 14,14 tail=2,6 head=22,2 near=21,13;8,13 far=18,13;11,13
+....oooooooooooooooooooo....
+...ohhhhhhhhhhhhhhhhhhhho...
+..ohhhhhhhhhhhhhhhhhhhhhho..
+.ollllllllllllllllllllllllo.
+ollllllllllllllllllllllllllo
+osbbbbbbbsbbbbbbbbbbbbbbbbso
+osbbbbbbbsbbbbbbbbbbbbubbbso
+osbbbbbbbbsbbbbbbbbbbbbbbbso
+osbbbbbbbbbbbbbbbbbbbbbbbbso
+osbbbbbbbbbbbbbbbbbbbbbbbbso
+osbbbbbbbbbbbbbbbbbbbbbbbbso
+osbbbbbbbbbbbbbbubbbbbbbbbso
+osbbbbbbbbbbbbbbbbbbbbbbbbso
+ouuuuuuuuuuuuuuuuuuuuuuuuuuo
+.oooooooooooooooooooooooooo.
+@loaf.5 14,14 tail=2,6 head=22,4
+....oooooooooooooooooooo....
+...ohhhhhhhhhhhhhhhhhhhho...
+..ohhhhhhhhhhhhhhhhhhhhhho..
+.ollllllllllllllllllllllllo.
+ollllllllllllllllllllllllllo
+osbbbbbbbsbbbbbbbbbbbbbbbbso
+osbbbbbbbsbbbbbbbbbbbbubbbso
+osbbbbbbbbsbbbbbbbbbbbbbbbso
+osbbbbbbbbbbbbbbbbbbbbbbbbso
+osbbbbbbbbbbbbbbbbbbbbbbbbso
+osbbbbbbbbbbbbbbbbbbbbbbbbso
+osbbbbbbbbbbbbbbubbbbbbbbbso
+osbbbbbbbbbbbbbbbbbbbbbbbbso
+ouuuuuuuuuuuuuuuuuuuuuuuuuuo
+.oooooooooooooooooooooooooo.
+@stand.4 12,11 tail=2,5 head=18,2 near=18,10;7,10 far=15,10;10,10
+...oooooooooooooooooo...
+..ohhhhhhhhhhhhhhhhhho..
+.ollllllllllllllllllllo.
+ollllllllllllllllllllllo
+osbbbbbbsbbbbbbbbbbbbbso
+osbbbbbbsbbbbbbbbbubbbso
+osbbbbbbbsbbbbbbbbbbbbso
+osbbbbbbbbbbbbbbbbbbbbso
+osbbbbbbbbbbbbubbbbbbbso
+osbbbbbbbbbbbbbbbbbbbbso
+ouuuuuuuuuuuuuuuuuuuuuuo
+.oooooooooooooooooooooo.
+@loaf.4 12,11 tail=2,5 head=18,4
+...oooooooooooooooooo...
+..ohhhhhhhhhhhhhhhhhho..
+.ollllllllllllllllllllo.
+ollllllllllllllllllllllo
+osbbbbbbsbbbbbbbbbbbbbso
+osbbbbbbsbbbbbbbbbubbbso
+osbbbbbbbsbbbbbbbbbbbbso
+osbbbbbbbbbbbbbbbbbbbbso
+osbbbbbbbbbbbbubbbbbbbso
+osbbbbbbbbbbbbbbbbbbbbso
+ouuuuuuuuuuuuuuuuuuuuuuo
+.oooooooooooooooooooooo.
+@stand.3 12,11 tail=2,5 head=18,2 near=18,10;7,10 far=15,10;10,10
+...oooooooooooooooooo...
+..ohhhhhhhhhhhhhhhhhho..
+.ollllllllllllllllllllo.
+ollllllllllllllllllllllo
+osbbbbbbsbbbbbbbbbbbbbso
+osbbbbbbsbbbbbbbbbubbbso
+osbbbbbbbsbbbbbbbbbbbbso
+osbbbbbbbbbbbbbbbbbbbbso
+osbbbbbbbbbbbbubbbbbbbso
+osbbbbbbbbbbbbbbbbbbbbso
+ouuuuuuuuuuuuuuuuuuuuuuo
+.oooooooooooooooooooooo.
+@loaf.3 12,11 tail=2,5 head=18,4
+...oooooooooooooooooo...
+..ohhhhhhhhhhhhhhhhhho..
+.ollllllllllllllllllllo.
+ollllllllllllllllllllllo
+osbbbbbbsbbbbbbbbbbbbbso
+osbbbbbbsbbbbbbbbbubbbso
+osbbbbbbbsbbbbbbbbbbbbso
+osbbbbbbbbbbbbbbbbbbbbso
+osbbbbbbbbbbbbubbbbbbbso
+osbbbbbbbbbbbbbbbbbbbbso
+ouuuuuuuuuuuuuuuuuuuuuuo
+.oooooooooooooooooooooo.
+@stand.2 9,8 tail=2,4 head=13,2 near=13,7;5,7 far=11,7;7,7
+...oooooooooooo...
+..ohhhhhhhhhhhho..
+.ollllllllllllllo.
+ollllllllllllllllo
+osbbbbsbbbbbbbbbso
+osbbbbsbbbbuubbbso
+osbbbbbsbbbbbbbbso
+ouuuuuuuuuuuuuuuuo
+.oooooooooooooooo.
+@loaf.2 9,8 tail=2,4 head=13,4
+...oooooooooooo...
+..ohhhhhhhhhhhho..
+.ollllllllllllllo.
+ollllllllllllllllo
+osbbbbsbbbbbbbbbso
+osbbbbsbbbbuubbbso
+osbbbbbsbbbbbbbbso
+ouuuuuuuuuuuuuuuuo
+.oooooooooooooooo.
+@stand.1 6,5 tail=1,3 head=9,1 near=9,5;3,5 far=8,5;4,5
+..ooooooooo..
+.ohhhhhhhhho.
+olllllllllllo
+osbbbbbbbbbso
+ouuuuuuuuuuuo
+.ooooooooooo.
+@loaf.1 6,5 tail=1,3 head=9,3
+..ooooooooo..
+.ohhhhhhhhho.
+olllllllllllo
+osbbbbbbbbbso
+ouuuuuuuuuuuo
+.ooooooooooo.
+// stubby stone legs
+@leg.5.0 3,1
+.bbbbb.
+obbbbbo
+olbbbso
+olbbbso
+olbbbso
+ouuuuuo
+.ooooo.
+@leg.5.1 3,1
+.bbbbb..
+obbbbbo.
+.olbbbso
+.olbbbso
+.olbbbso
+.ouuuuuo
+..ooooo.
+@leg.5.2 3,1
+..bbbbb.
+.obbbbbo
+olbbbso.
+olbbbso.
+olbbbso.
+ouuuuuo.
+.ooooo..
+@leg.5.3 3,1
+.bbbbb.
+obbbbbo
+olbbbso
+olbbbso
+ouuuuuo
+.ooooo.
+.......
+@leg.4.0 2,1
+.bbbb.
+obbbbo
+olbbso
+olbbso
+ouuuuo
+.oooo.
+@leg.4.1 2,1
+.bbbb..
+obbbbo.
+.olbbso
+.olbbso
+.ouuuuo
+..oooo.
+@leg.4.2 2,1
+..bbbb.
+.obbbbo
+olbbso.
+olbbso.
+ouuuuo.
+.oooo..
+@leg.4.3 2,1
+.bbbb.
+obbbbo
+olbbso
+ouuuuo
+.oooo.
+......
+@leg.3.0 2,1
+.bbbb.
+obbbbo
+olbbso
+olbbso
+ouuuuo
+.oooo.
+@leg.3.1 2,1
+.bbbb..
+obbbbo.
+.olbbso
+.olbbso
+.ouuuuo
+..oooo.
+@leg.3.2 2,1
+..bbbb.
+.obbbbo
+olbbso.
+olbbso.
+ouuuuo.
+.oooo..
+@leg.3.3 2,1
+.bbbb.
+obbbbo
+olbbso
+ouuuuo
+.oooo.
+......
+@leg.2.0 2,1
+.bbb.
+olbso
+ouuuo
+.ooo.
+@leg.2.1 2,1
+.bbb..
+.olbso
+.ouuuo
+..ooo.
+@leg.2.2 2,1
+..bbb.
+olbso.
+ouuuo.
+.ooo..
+@leg.2.3 2,1
+.bbb.
+ouuuo
+.ooo.
+.....
+@leg.1.0 1,0
+obo
+ooo
+@leg.1.1 1,0
+obo.
+.ooo
+@leg.1.2 1,0
+.obo
+ooo.
+@leg.1.3 1,0
+obo
+...
+@muzzle.L mirror 8,5
+....hhhh
+..hhllll
+.hllllll
+hhllllll
+hlllllll
+bhllllll
+bbhhllll
+..bbbhhh
+@muzzle.S mirror 6,3
+...hhh
+.hhlll
+hlllll
+hlllll
+bhllll
+.bbhhh
+
+// ---------- growing up: more crystals each stage, moss on the adult stone ----------
+@crest.geode.3 2,4
+..o..
+.oWo.
+.opo.
+oqpqo
+.ooo.
+@crest.geode.4 3,5
+...o...
+.o.oWo.
+oWoopo.
+oqopqpo
+.oqqqo.
+..ooo..
+@head.5 mirror 15,20 ear=5,5 face=15,12 crest=15,1 eyes=7,0
+......ooooooooo
+.....ogGgGGgGgG
+....ofgGgfgGgGg
+...ohfghhfghhhf
+..ollfllllllfll
+.olllllllllllll
+ollllllllllllll
+osbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+osbubbbbbbbbbbb
+ossssssssssssss
+.osssssssssssss
+..ossssssssssss
+...ouuuuuuuuuuu
+....ooooooooooo

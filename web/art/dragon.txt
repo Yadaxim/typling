@@ -391,13 +391,13 @@ opqqqppqqb
 .oooppqqbb
 ..opqqqqbb
 ...oooosbb
-@ear.ram.S 4,4
-.oooo..
-oTTTTo.
-oTootTo
-otTo.TT
-.oToott
-..oo.oo
+@ear.ram.S 4,5
+.ooo...
+oTTTo..
+.ootTo.
+...otTo
+...oTto
+..oTttT
 @ear.spike.S 3,7
 oo....
 oTo...
@@ -423,26 +423,34 @@ oppqoo.
 oppqqqb
 .oopqbb
 ...oobb
-@ear.ram.T 2,2
-oo..
-TTo.
-otTT
-.oot
-@ear.spike.T 2,3
-o...
-To..
-oTo.
-.oTT
-@ear.prong.T 2,3
-.o..
-oTo.
-.oTo
-.oTT
-@ear.fin.T 3,2
-.oo..
-opqo.
-.oqqb
-..oob
+@ear.ram.T 3,5
+.oo...
+oTTo..
+.ooTo.
+...oTo
+..oTto
+..ottT
+@ear.spike.T 3,5
+o.....
+oTo...
+.oTo..
+.otTo.
+..otTo
+..ottT
+@ear.prong.T 3,5
+o.o...
+oToTo.
+.oTTo.
+.otTo.
+..otTo
+..ottT
+@ear.fin.T 4,5
+.oo....
+opqoo..
+opqqqo.
+.opqqbo
+..oqqbb
+...oobb
 
 // ---------- TAILS ----------
 @tail.spade.L.0 18,18
@@ -969,24 +977,6 @@ ofgggo
 .oooo.
 
 // ---------- a ridge of spikes on the crown ----------
-@crest.ridge.5 4,8
-...oo...
-..oqqo..
-..oqpo..
-.oqqppo.
-.oqqppo.
-oqqqpppo
-oqqqpppo
-ooqqppoo
-..oooo..
-@crest.ridge.4 3,6
-..oo..
-.oqqo.
-.oqpo.
-oqqppo
-oqqppo
-ooqpoo
-..oo..
 @crest.ridge.3 3,5
 ..oo..
 .oqpo.
@@ -1002,3 +992,101 @@ oqpo
 oo
 qp
 oo
+
+// ---------- the critter's adult back and legs, as they were when the critter grew its own ----------
+@back.5 14,24 tail=14,23 head=15,5
+..........oooooooo..........
+........oobbbbbbbbo.........
+.......obbbbbbbbbbbo........
+......obbbbbbbbbbbbbo.......
+......obbbllllllbbbbo.......
+.....obbbllllllllbbbbo......
+.....obbllllllllllbbbo......
+.....obblllllllllllbbo......
+....obbblllllllllllbbbo.....
+....obbblllllllllllbbbo.....
+....obbbblllllllllbbbbo.....
+...obbbbbbllllllbbbbbbbo....
+...obbbbbbbbbbbbbbbbbbbo....
+...obbbbbbbbbbbbbbbbbbbo....
+..obbbbbbbbbbbbbbbbbbbbbo...
+..obbbbbbbbbbbbbbbbbbbbbo...
+..obbbbbbbbbbbbbbbbbbbbbo...
+..osbbbbbbbbbbbbbbbbbbbso...
+..osbbbbbbbbbbbbbbbbbbbso...
+..osbbbbbbbbbbbbbbbbbbbso...
+..osbbbbbbbbbbbbbbbbbbbso...
+..ossbbbbbbbbbbbbbbbbbsso...
+...ossbbbbbbbbbbbbbbbsso....
+..oblssssbbbbbbbbbsssslbo...
+..oooooooooooooooooooooooo..
+@leg.5.0 3,2
+.bbbb..
+.bbbb..
+obbbbo.
+osbbbo.
+osbbbo.
+osbbbo.
+.osbbo.
+.osbbo.
+.osbbbo
+osbbblo
+osbuluo
+.oooooo
+@leg.5.1 3,2
+.bbbb....
+.bbbbo...
+obbbbbo..
+osbbbbo..
+.osbbbbo.
+.osbbbbo.
+..osbbbo.
+...osbbbo
+...osbbbo
+...osbblo
+....osulo
+.....ooo.
+@leg.5.2 4,2
+..bbbb.
+..bbbb.
+.obbbbo
+.osbbbo
+osbbbo.
+osbbbo.
+osbbo..
+osbbo..
+osbbo..
+osbblo.
+.osuluo
+..ooooo
+@leg.5.3 3,2
+.bbbb..
+.bbbbo.
+obbbbbo
+osbbbbo
+.osbbbo
+.osbbbo
+.osbbo.
+.osbblo
+.osulo.
+..ooo..
+
+// ---------- growing up: the ridge takes a new form at each stage ----------
+@crest.ridge.4 mirror 6,6
+.....o
+....oq
+.o..oq
+oqo.oq
+oqqooq
+oqqoqp
+.ooooo
+@crest.ridge.5 mirror 9,8
+........o
+.......oq
+....o..oq
+...oqo.oq
+o..oqo.oq
+oqooqqooq
+oqqoqqpoq
+oqqoqqpqp
+.oooooooo
