@@ -152,11 +152,13 @@ oqpo.
 .oqpo
 .oqqo
 ..ooo
-@ear.rose.T 2,3
-o..
-oWo
-oqo
-.oo
+@ear.rose.T 2,5
+o...
+oWo.
+opWo
+oqpo
+oqqo
+.ooo
 @ear.mint.L 5,11
 o......
 oWo....
@@ -188,11 +190,13 @@ ogGo.
 .ogGo
 .oggo
 ..ooo
-@ear.mint.T 2,3
-o..
-oWo
-ogo
-.oo
+@ear.mint.T 2,5
+o...
+oWo.
+oGWo
+ogGo
+oggo
+.ooo
 @ear.amber.L 5,11
 o......
 oWo....
@@ -224,11 +228,13 @@ oxXo.
 .oxXo
 .oxxo
 ..ooo
-@ear.amber.T 2,3
-o..
-oWo
-oxo
-.oo
+@ear.amber.T 2,5
+o...
+oWo.
+oXWo
+oxXo
+oxxo
+.ooo
 
 // ---------- crest: a little geode ----------
 @crest.geode.5 4,7
@@ -328,7 +334,7 @@ ossssssssssss
 ..ossssssssss
 ...ouuuuuuuuu
 ....ooooooooo
-@head.2 mirror 12,16 ear=4,5 face=12,10 crest=12,1 eyes=6,0
+@head.2 mirror 12,16 ear=4,3 face=12,10 crest=12,1 eyes=6,0
 .....ooooooo
 ....ohhhhhhh
 ...ohhhhhhhh
@@ -346,7 +352,7 @@ osssssssssss
 ..osssssssss
 ...ouuuuuuuu
 ....oooooooo
-@head.1 mirror 10,13 ear=4,4 face=10,8 crest=10,1 eyes=5,0
+@head.1 mirror 10,13 ear=3,3 face=10,8 crest=10,1 eyes=5,0
 ....oooooo
 ...ohhhhhh
 ..ohhhhhhh
@@ -382,7 +388,7 @@ osbbbbbbbbbbb
 ossssssssssss
 .ouuuuuuuuuuu
 ..ooooooooooo
-@back.5 mirror 13,19 tail=13,16 head=13,4
+@back.5 mirror 13,19 tail=16,16 head=13,4
 ....ooooooooo
 ...ohhhhhhhhh
 ...olllllllll
@@ -421,7 +427,7 @@ osbbbbbbbbb
 ossssssssss
 .ouuuuuuuuu
 ..ooooooooo
-@back.4 mirror 11,16 tail=11,13 head=11,4
+@back.4 mirror 11,16 tail=14,13 head=11,4
 ....ooooooo
 ...ohhhhhhh
 ..ollllllll
@@ -457,7 +463,7 @@ osbbbbbbbbb
 ossssssssss
 .ouuuuuuuuu
 ..ooooooooo
-@back.3 mirror 11,16 tail=11,13 head=11,4
+@back.3 mirror 11,16 tail=14,13 head=11,4
 ....ooooooo
 ...ohhhhhhh
 ..ollllllll
@@ -489,7 +495,7 @@ osbbbbbbb
 ossssssss
 .ouuuuuuu
 ..ooooooo
-@back.2 mirror 9,12 tail=9,9 head=9,3
+@back.2 mirror 9,12 tail=12,9 head=9,3
 ...oooooo
 ..ohhhhhh
 ..ollllll
@@ -512,7 +518,7 @@ osbbbbb
 ossssss
 .ouuuuu
 ..ooooo
-@back.1 mirror 7,7 tail=7,4 head=7,1
+@back.1 mirror 7,7 tail=9,4 head=7,1
 ..ooooo
 .ohhhhh
 .olllll
@@ -639,6 +645,127 @@ olllllllllllo
 osbbbbbbbbbso
 ouuuuuuuuuuuo
 .ooooooooooo.
+// stubby stone legs
+@leg.5.0 3,1
+.bbbbb.
+obbbbbo
+olbbbso
+olbbbso
+olbbbso
+ouuuuuo
+.ooooo.
+@leg.5.1 3,1
+.bbbbb..
+obbbbbo.
+.olbbbso
+.olbbbso
+.olbbbso
+.ouuuuuo
+..ooooo.
+@leg.5.2 3,1
+..bbbbb.
+.obbbbbo
+olbbbso.
+olbbbso.
+olbbbso.
+ouuuuuo.
+.ooooo..
+@leg.5.3 3,1
+.bbbbb.
+obbbbbo
+olbbbso
+olbbbso
+ouuuuuo
+.ooooo.
+.......
+@leg.4.0 2,1
+.bbbb.
+obbbbo
+olbbso
+olbbso
+ouuuuo
+.oooo.
+@leg.4.1 2,1
+.bbbb..
+obbbbo.
+.olbbso
+.olbbso
+.ouuuuo
+..oooo.
+@leg.4.2 2,1
+..bbbb.
+.obbbbo
+olbbso.
+olbbso.
+ouuuuo.
+.oooo..
+@leg.4.3 2,1
+.bbbb.
+obbbbo
+olbbso
+ouuuuo
+.oooo.
+......
+@leg.3.0 2,1
+.bbbb.
+obbbbo
+olbbso
+olbbso
+ouuuuo
+.oooo.
+@leg.3.1 2,1
+.bbbb..
+obbbbo.
+.olbbso
+.olbbso
+.ouuuuo
+..oooo.
+@leg.3.2 2,1
+..bbbb.
+.obbbbo
+olbbso.
+olbbso.
+ouuuuo.
+.oooo..
+@leg.3.3 2,1
+.bbbb.
+obbbbo
+olbbso
+ouuuuo
+.oooo.
+......
+@leg.2.0 2,1
+.bbb.
+olbso
+ouuuo
+.ooo.
+@leg.2.1 2,1
+.bbb..
+.olbso
+.ouuuo
+..ooo.
+@leg.2.2 2,1
+..bbb.
+olbso.
+ouuuo.
+.ooo..
+@leg.2.3 2,1
+.bbb.
+ouuuo
+.ooo.
+.....
+@leg.1.0 1,0
+obo
+ooo
+@leg.1.1 1,0
+obo.
+.ooo
+@leg.1.2 1,0
+.obo
+ooo.
+@leg.1.3 1,0
+obo
+...
 @muzzle.L mirror 8,5
 ....hhhh
 ..hhllll

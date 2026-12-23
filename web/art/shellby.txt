@@ -1,5 +1,5 @@
 // Shellby: a pond snail. A wide, smooth, low head; eyes on stalks where ears would be; a spiral shell for a tail.
-// Bodies, legs, faces and markings come from the critter.
+// Its own bodies, legless, and a snail's face; markings come from the critter.
 
 @head.5 mirror 16,18 ear=8,2 face=16,11 crest=16,0 eyes=8,0
 ..........oooooo
@@ -210,14 +210,16 @@ ocwdwddwcco
 .ocwwddcco.
 ..occccco..
 ...ooooo...
-@tail.cream.T.0 6,6
-..oooo..
-.owwwwo.
-owdddwco
-owdwdwco
-ocwddcco
-.occcco.
-..oooo..
+@tail.cream.T.0 8,7
+..oooooo..
+.owwwwwwo.
+owWddddwco
+owdwwwwdco
+owdwddwdco
+ocdwwdwdco
+ocwdddwcco
+.occcccco.
+..oooooo..
 @tail.marked.L.0 15,19
 .......ooooooo.......
 .....ooMMMMMMMoo.....
@@ -265,14 +267,16 @@ omMnMnnMmmo
 .omMMnnmmo.
 ..ommmmmo..
 ...ooooo...
-@tail.marked.T.0 6,6
-..oooo..
-.oMMMMo.
-oMnnnMmo
-oMnMnMmo
-omMnnmmo
-.ommmmo.
-..oooo..
+@tail.marked.T.0 8,7
+..oooooo..
+.oMMMMMMo.
+oMMnnnnMmo
+oMnMMMMnmo
+oMnMnnMnmo
+omnMMnMnmo
+omMnnnMmmo
+.ommmmmmo.
+..oooooo..
 @tail.amber.L.0 15,19
 .......ooooooo.......
 .....ooXXXXXXXoo.....
@@ -320,14 +324,16 @@ oxXTXTTXxxo
 .oxXXTTxxo.
 ..oxxxxxo..
 ...ooooo...
-@tail.amber.T.0 6,6
-..oooo..
-.oXXXXo.
-oXTTTXxo
-oXTXTXxo
-oxXTTxxo
-.oxxxxo.
-..oooo..
+@tail.amber.T.0 8,7
+..oooooo..
+.oXXXXXXo.
+oXXTTTTXxo
+oXTXXXXTxo
+oXTXTTXTxo
+oxTXXTXTxo
+oxXTTTXxxo
+.oxxxxxxo.
+..oooooo..
 
 // ---------- its own body: a snail's foot, no legs. Seen from the side it glides; from the front a low mound ----------
 @stand.5 20,9 tail=14,6 head=30,2 near=30,9;10,9 far=26,9;14,9
@@ -527,7 +533,7 @@ ossssssssssssssssssso.
 .oolllllllloo.
 obbbbbbbbbbbbo
 .oooooooooooo.
-@back.1 7,3 tail=9,3 head=7,1
+@back.1 7,3 tail=10,2 head=7,1
 ...oooooooo...
 .oolllllllloo.
 obbbbbbbbbbbbo
