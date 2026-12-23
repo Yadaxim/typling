@@ -110,7 +110,7 @@ const ACT = {
   shake(t, a) {
     if (t > .9) return null;
     const s = per([-2, 0, 2, 0], step(t));
-    return { body: 'stand', headDx: s, face: -s, eye: 'closed', earDy: step(t) % 2, tail: step(t) % 2, noBlink: 1, fx: a.dusty && step(t) % 2 ? 'dust' : null };
+    return { body: 'stand', headDx: s, face: Math.sign(s), eye: 'closed', earDy: step(t) % 2, tail: step(t) % 2, noBlink: 1, fx: a.dusty && step(t) % 2 ? 'dust' : null };
   },
   tailchase(t, a) {
     if (t > 3) return t < 4 ? { body: 'sit', eye: 'wide', mouth: 'wobble', headDx: per([-1, 0, 1, 0], step(t)) } : null;

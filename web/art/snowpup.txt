@@ -161,29 +161,6 @@ owwo
 obbb
 
 // ---------- crest: a snowflake ----------
-@crest.frost.5 3,7
-...i...
-.i.i.i.
-..iWi..
-iiWWWii
-..iWi..
-.i.i.i.
-...i...
-...o...
-@crest.frost.4 2,5
-..i..
-i.i.i
-.iWi.
-i.i.i
-..i..
-..o..
-@crest.frost.3 2,5
-..i..
-i.i.i
-.iWi.
-i.i.i
-..i..
-..o..
 @crest.frost.2 1,3
 .i.
 iWi
@@ -208,12 +185,6 @@ cwwwwcwwwwwwwwwwcwwwwc
 cwwcwwwwwwwwwwcwwc
 .cwc.cwcwwcwc.cwc.
 ......cwccwc......
-@collar.front.3 9,1
-..ccwwwwwwwwwwcc..
-.cwwwwwwwwwwwwwwc.
-cwwcwwwwwwwwwwcwwc
-.cwc.cwcwwcwc.cwc.
-......cwccwc......
 @collar.front.2 7,1
 .ccwwwwwwwwcc.
 cwwcwwwwwwcwwc
@@ -232,13 +203,6 @@ owwcwwwwcwwo
 ..o...owo...
 ......o.....
 @collar.side.4 4,1
-.owwwwwwo.
-owwwwwwwwo
-owcwwwwcwo
-.owwcwwwo.
-..owo.owo.
-...o...o..
-@collar.side.3 4,1
 .owwwwwwo.
 owwwwwwwwo
 owcwwwwcwo
@@ -511,3 +475,26 @@ osbbbbbbb
 ..osobbob
 ..oooobob
 ......ooo
+
+// ---------- growing up: the frost grows a flake at a time ----------
+@crest.frost.3 1,3
+.i.
+iWi
+.i.
+.o.
+@crest.frost.4 2,5
+..i..
+i.i.i
+.iWi.
+i.i.i
+..i..
+..o..
+@crest.frost.5 7,7
+.......i.......
+.....i.i.i.....
+......iWi......
+.i..iiWWWii..i.
+iWi...iWi...iWi
+.i...i.i.i...i.
+.......i.......
+.......o.......

@@ -27,7 +27,7 @@ arms and thick legs; Snowpup a round, thick-coated body, short legs and a soft r
 under the chin). Faces are the critter's, except Shellby's (a snail's), Pebblin's (smooth stone) and Yetling's (a bare
 face patch). A new egg never pairs petals or shards with a coat they would vanish against (`avoid` in `SPECIES`).
 
-Growing up should change more than size. The Bramblet (the critter) shows the pattern: the youngster is round and plain with a button mushroom or velvet nubs; the teen is lanky with scruffy cheek tufts; the adult sits taller, with a ruff round its face, cream fluff on its chest, and a crest in full form (a second mushroom, branched antlers, leaves with berries). `sheets/critter-growing-up.png` shows before and after. The other nine kinds still grow mostly by size.
+Growing up changes more than size. The Bramblet sets the pattern: a plain round youngster with a button mushroom or velvet nubs, a lanky teen with scruffy cheek tufts, and a taller adult with a ruff round its face and cream fluff on its chest. Every crest takes a new form at each stage (a button, an open cap, a cap with a baby mushroom; nubs, spikes, branched antlers; one leaf, a pair, a pair with berries; a green bud, a pink bud, an open flower; a yellow dandelion, a closed seed head, a clock with seeds drifting off; one crystal, two, a cluster; a speck of ice, a flake, three flakes; a seedling, a little pine, a pine with a cone; Cindling's ridge from a nub to a crown of five spikes). Gills, petals, shells, shards and horns come in a stage late (`grow: { ear: { 3: 'S' } }` in the species entry), so a youngster still looks young. Adults add their own thing: Gillow sits taller and freckled, Duskwing grows a fuzzy collar, Shellby's shell grows moss, Pebblin's stone a moss cap, Puffkin a fluffy bib, Yetling a beard. Before and after: `sheets/critter-growing-up.png`, `sheets/growing-up-the-other-nine.png`.
 
 `viewer.html` (same address) shows all six stages of a random creature and plays every animation. `sheets/` holds the same as images.
 
@@ -91,7 +91,7 @@ A flow also fails on any page or console error. New features add their tests her
 
 ## Adding a species
 
-1. Create `web/art/<name>.txt`: `head`, `stand` and `sit` for stages 1 to 5, its ears and tails in sizes T S M L, and wings if it has them. Whatever is missing is borrowed from `critter.txt`. Optional: `collar.front.N` and `collar.side.N`, a layer under the chin; a collar is never borrowed from the critter. In the species entry: `shell: true` draws the tail over the head when seen from behind, `biped: true` draws one near and one far leg, `legless: true` says its legs are empty on purpose, `avoid: { part: [palettes] }` keeps new eggs off those pairs.
+1. Create `web/art/<name>.txt`: `head`, `stand` and `sit` for stages 1 to 5, its ears and tails in sizes T S M L, and wings if it has them. Whatever is missing is borrowed from `critter.txt`. Optional: `collar.front.N` and `collar.side.N`, a layer under the chin; a collar is never borrowed from the critter. In the species entry: `shell: true` draws the tail over the head when seen from behind, `biped: true` draws one near and one far leg, `legless: true` says its legs are empty on purpose, `avoid: { part: [palettes] }` keeps new eggs off those pairs, `grow: { ear: { 3: 'S' }, tail: { 3: 'S' } }` keeps ears or tail a size smaller at a stage.
 2. Register it in `SPECIES` in `web/js/creature.js`.
 3. Open `check.html`, then `viewer.html`.
 

@@ -1,27 +1,6 @@
 // Pebblin: a ledge pebble-creature. A cut-stone head with flat facets and a crack or two, crystal shards for ears.
 // Bodies, legs, faces and markings come from the critter.
 
-@head.5 mirror 15,19 ear=5,3 face=15,12 crest=15,0 eyes=7,0
-.......oooooooo
-......ohllllllh
-.....ohlllllllh
-....obhllllllll
-...obblhlllllll
-..obbbbllllllll
-.obbbbbbbllllll
-obbbbbbbbbbblll
-obbbbbbbbbbbbbb
-obbsbbbbbbbbbbb
-obbbsbbbbbbbbbb
-obbbsbbbbbbbbbb
-osbbbbbbbbbbbbb
-osbbbbbbbbbbbbb
-osbbbbbbbbbbbbb
-.osbbbbbbbbbbbb
-..osbbbbbbbbbbb
-...ossbbbbbbbbb
-....ooossssssss
-.......oooooooo
 
 @head.4 mirror 13,16 ear=4,3 face=13,10 crest=13,0 eyes=6,0
 ......ooooooo
@@ -246,20 +225,6 @@ opoqpqopo
 oqopqpoqo
 .oqqqqqo.
 ..ooooo..
-@crest.geode.4 3,5
-...o...
-.o.oWo.
-oWoopo.
-oqopqpo
-.oqqqo.
-..ooo..
-@crest.geode.3 3,5
-...o...
-.o.oWo.
-oWoopo.
-oqopqpo
-.oqqqo.
-..ooo..
 @crest.geode.2 2,4
 ..o..
 .oWo.
@@ -272,28 +237,6 @@ oWo
 .o.
 
 // ---------- its own head and body: cut stone (stone.py) ----------
-@head.5 mirror 15,20 ear=5,5 face=15,12 crest=15,1 eyes=7,0
-......ooooooooo
-.....ohhhhhhhhh
-....ohhhhhhhhhh
-...ohhhhhhhhhhh
-..ollllllllllll
-.olllllllllllll
-ollllllllllllll
-osbbbbbbbbbbbbb
-osbbbbbbbbbbbbb
-osbbbbbbbbbbbbb
-osbbbbbbbbbbbbb
-osbbbbbbbbbbbbb
-osbbbbbbbbbbbbb
-osbbbbbbbbbbbbb
-osbbbbbbbbbbbbb
-osbubbbbbbbbbbb
-ossssssssssssss
-.osssssssssssss
-..ossssssssssss
-...ouuuuuuuuuuu
-....ooooooooooo
 @head.4 mirror 13,18 ear=4,5 face=13,11 crest=13,1 eyes=6,0
 .....oooooooo
 ....ohhhhhhhh
@@ -782,3 +725,40 @@ hlllll
 hlllll
 bhllll
 .bbhhh
+
+// ---------- growing up: more crystals each stage, moss on the adult stone ----------
+@crest.geode.3 2,4
+..o..
+.oWo.
+.opo.
+oqpqo
+.ooo.
+@crest.geode.4 3,5
+...o...
+.o.oWo.
+oWoopo.
+oqopqpo
+.oqqqo.
+..ooo..
+@head.5 mirror 15,20 ear=5,5 face=15,12 crest=15,1 eyes=7,0
+......ooooooooo
+.....ogGgGGgGgG
+....ofgGgfgGgGg
+...ohfghhfghhhf
+..ollfllllllfll
+.olllllllllllll
+ollllllllllllll
+osbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+osbbbbbbbbbbbbb
+osbubbbbbbbbbbb
+ossssssssssssss
+.osssssssssssss
+..ossssssssssss
+...ouuuuuuuuuuu
+....ooooooooooo

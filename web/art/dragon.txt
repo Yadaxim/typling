@@ -977,24 +977,6 @@ ofgggo
 .oooo.
 
 // ---------- a ridge of spikes on the crown ----------
-@crest.ridge.5 4,8
-...oo...
-..oqqo..
-..oqpo..
-.oqqppo.
-.oqqppo.
-oqqqpppo
-oqqqpppo
-ooqqppoo
-..oooo..
-@crest.ridge.4 3,6
-..oo..
-.oqqo.
-.oqpo.
-oqqppo
-oqqppo
-ooqpoo
-..oo..
 @crest.ridge.3 3,5
 ..oo..
 .oqpo.
@@ -1088,3 +1070,23 @@ osbbbbo
 .osbblo
 .osulo.
 ..ooo..
+
+// ---------- growing up: the ridge takes a new form at each stage ----------
+@crest.ridge.4 mirror 6,6
+.....o
+....oq
+.o..oq
+oqo.oq
+oqqooq
+oqqoqp
+.ooooo
+@crest.ridge.5 mirror 9,8
+........o
+.......oq
+....o..oq
+...oqo.oq
+o..oqo.oq
+oqooqqooq
+oqqoqqpoq
+oqqoqqpqp
+.oooooooo

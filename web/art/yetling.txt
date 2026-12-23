@@ -147,32 +147,6 @@ o.
 oT
 
 // ---------- crest: a pine sprig ----------
-@crest.pine.5 3,8
-...G...
-..GgG..
-.GgfgG.
-...g...
-.GGgGG.
-GgggggG
-...f...
-...f...
-...f...
-@crest.pine.4 2,6
-..G..
-.GgG.
-GgfgG
-..g..
-GGgGG
-..f..
-..f..
-@crest.pine.3 2,6
-..G..
-.GgG.
-GgfgG
-..g..
-GGgGG
-..f..
-..f..
 @crest.pine.2 2,4
 ..G..
 .GgG.
@@ -643,3 +617,50 @@ osbbbsbbbbll
 ..obbbbbbbbs
 ..ouuuuuuuuo
 ...oooooooo.
+
+// ---------- growing up: seedling to pine with a cone, a chin tuft and then a beard ----------
+@crest.pine.3 2,3
+G...G
+.G.G.
+..g..
+..f..
+@crest.pine.4 2,6
+..G..
+.GgG.
+GgfgG
+..g..
+GGgGG
+..f..
+..f..
+@crest.pine.5 3,8
+...G......
+..GgG.....
+.GgfgG....
+...g......
+.GGgGG.oo.
+GgggggoTto
+...f..otTo
+...f..oTto
+...f...oo.
+@collar.front.5 mirror 6,1
+.cwwww
+cwwcww
+cwcwwc
+.cwcwc
+.cwcwc
+..c.cw
+....c.
+@collar.side.5 3,1
+.cwwc.
+cwcwwc
+cwcwc.
+.cwc..
+..c...
+@collar.front.4 mirror 3,1
+.cw
+cwc
+.c.
+@collar.side.4 2,1
+.cw.
+cwc.
+.c..

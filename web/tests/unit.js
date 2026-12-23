@@ -106,8 +106,17 @@ test('a two-legged walker draws one near and one far leg, a four-legged one two 
   const second = sp => { const a = draw(dna(sp), 5, { body: 'stand' }).px, b = draw(dna(sp), 5, { body: 'stand', legDy: [0, -20, 0, -20] }).px; return a.some((c, i) => c !== b[i]); };   // moving the second pair changes the picture
   for (const sp in SPECIES) if (!SPECIES[sp].legless) eq(second(sp), !SPECIES[sp].biped, `${sp} second pair of legs`);
 });
-test('a mane or a ruff is never borrowed: only a kind that draws its own wears one', async () => {
-  for (const sp in SPECIES) { const A = await loadArt(sp, '../art/'), own = ['critter', 'snowpup'].includes(sp); eq(Object.keys(A).some(k => k.startsWith('collar.')), own, `${sp} collar`); }
+test('a mane or a ruff is never borrowed: a kind wears only the collars it draws itself', async () => {
+  const { parseArt } = await import('../js/sprite.js');
+  for (const sp in SPECIES) { const A = await loadArt(sp, '../art/'), own = parseArt(await (await fetch(`../art/${sp}.txt`)).text()), keys = o => Object.keys(o).filter(k => k.startsWith('collar.')).sort().join(' ');
+    eq(keys(A), keys(own), `${sp} collars`); }
+});
+test('growing up changes more than size: every kind gets something new between youngster and adult', async () => {
+  // a part held back a stage, a collar that appears, or a crest that changes form, not only grows
+  for (const sp in SPECIES) { const A = await loadArt(sp, '../art/'), G = SPECIES[sp].grow || {};
+    const late = Object.values(G).some(m => m[3]), collar = !A['collar.front.3'] && (A['collar.front.4'] || A['collar.front.5']);
+    const crestNew = SPECIES[sp].parts.crest.filter(c => c !== 'none').some(c => { const a = A[`crest.${c}.3`], b = A[`crest.${c}.5`]; return a && b && a.rows.join() !== b.rows.join(); });
+    ok(late || collar || crestNew, `${sp}: nothing new while growing up`); }
 });
 test('growing up, the critter\'s body outgrows its head: the adult is more body than the youngster', async () => {
   const A = await loadArt('critter', '../art/'), r = st => A[`sit.${st}`].h / A[`head.${st}`].h;
