@@ -97,7 +97,7 @@ test('new eggs never pair a part with a coat it vanishes against, and every part
     for (const e of SPECIES[sp].parts.ear) ok(seen.has(e), `${sp}: ${e} never comes up`); }
 });
 test('lying down, no creature has gaps under its body where the legs were', async () => {
-  for (const sp in SPECIES) { const A = await loadArt(sp); for (let st = 1; st < 6; st++) { const g = A[`loaf.${st}`], last = g.rows[g.rows.length - 1], a = last.search(/[^.]/), b = last.length - [...last].reverse().join('').search(/[^.]/);
+  for (const sp in SPECIES) { const A = await loadArt(sp, '../art/'); for (let st = 1; st < 6; st++) { const g = A[`loaf.${st}`], last = g.rows[g.rows.length - 1], a = last.search(/[^.]/), b = last.length - [...last].reverse().join('').search(/[^.]/);
     for (let x = a; x < b; x++) { if (last[x] !== '.') continue;   // a gap is fine under an outline (between tucked paws), not under fur
       let y = g.rows.length - 1; while (y > 0 && g.rows[y][x] === '.') y--; ok(g.rows[y][x] === 'o', `${sp} loaf.${st} open underneath at x ${x}: ${last}`); } } }
 });
@@ -105,6 +105,13 @@ test('a two-legged walker draws one near and one far leg, a four-legged one two 
   const dna = sp => { const d = { species: sp }; for (const k in SPECIES[sp].parts) d[k] = SPECIES[sp].parts[k][0]; d.palette = 'ember'; return d; };
   const second = sp => { const a = draw(dna(sp), 5, { body: 'stand' }).px, b = draw(dna(sp), 5, { body: 'stand', legDy: [0, -20, 0, -20] }).px; return a.some((c, i) => c !== b[i]); };   // moving the second pair changes the picture
   for (const sp in SPECIES) if (!SPECIES[sp].legless) eq(second(sp), !SPECIES[sp].biped, `${sp} second pair of legs`);
+});
+test('a mane or a ruff is never borrowed: only a kind that draws its own wears one', async () => {
+  for (const sp in SPECIES) { const A = await loadArt(sp, '../art/'), own = ['critter', 'snowpup'].includes(sp); eq(Object.keys(A).some(k => k.startsWith('collar.')), own, `${sp} collar`); }
+});
+test('growing up, the critter\'s body outgrows its head: the adult is more body than the youngster', async () => {
+  const A = await loadArt('critter', '../art/'), r = st => A[`sit.${st}`].h / A[`head.${st}`].h;
+  ok(r(5) > r(3) + .1, `youngster ${r(3).toFixed(2)}, adult ${r(5).toFixed(2)}`);
 });
 test('bigger creatures get bigger stepping stones, further apart', async () => {
   const G = await import('../js/games.js'); const s = [1, 2, 3, 4, 5].map(G.stonesFor);

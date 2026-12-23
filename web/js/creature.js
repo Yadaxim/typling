@@ -56,6 +56,8 @@ export async function loadArt(species, base = 'art/') {
   const own = parseArt(await (await fetch(`${base}${species}.txt`)).text()), all = { ...art.critter, ...own };
   // aliases point at the base set, so a species can borrow a smaller pair of legs
   for (const k in own) if (own[k].alias) all[k] = (art.critter || own)[own[k].alias] || own[own[k].alias];
+  // a collar (a ruff, a mane) belongs to the kind that draws one, and is never borrowed from the critter
+  if (species !== 'critter') for (const k in all) if (k.startsWith('collar.') && !own[k]) delete all[k];
   return (art[species] = all);
 }
 

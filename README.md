@@ -27,6 +27,8 @@ arms and thick legs; Snowpup a round, thick-coated body, short legs and a soft r
 under the chin). Faces are the critter's, except Shellby's (a snail's), Pebblin's (smooth stone) and Yetling's (a bare
 face patch). A new egg never pairs petals or shards with a coat they would vanish against (`avoid` in `SPECIES`).
 
+Growing up should change more than size. The Bramblet (the critter) shows the pattern: the youngster is round and plain with a button mushroom or velvet nubs; the teen is lanky with scruffy cheek tufts; the adult sits taller, with a ruff round its face, cream fluff on its chest, and a crest in full form (a second mushroom, branched antlers, leaves with berries). `sheets/critter-growing-up.png` shows before and after. The other nine kinds still grow mostly by size.
+
 `viewer.html` (same address) shows all six stages of a random creature and plays every animation. `sheets/` holds the same as images.
 
 Plain JavaScript modules and a canvas: no build step, no dependencies. Nothing leaves the computer. Progress is kept in the browser's localStorage (`typling.v1`) for that address, so another port or browser starts empty, and clearing site data erases it.
@@ -89,7 +91,7 @@ A flow also fails on any page or console error. New features add their tests her
 
 ## Adding a species
 
-1. Create `web/art/<name>.txt`: `head`, `stand` and `sit` for stages 1 to 5, its ears and tails in sizes T S M L, and wings if it has them. Whatever is missing is borrowed from `critter.txt`. Optional: `collar.front.N` and `collar.side.N`, a layer under the chin. In the species entry: `shell: true` draws the tail over the head when seen from behind, `biped: true` draws one near and one far leg, `legless: true` says its legs are empty on purpose, `avoid: { part: [palettes] }` keeps new eggs off those pairs.
+1. Create `web/art/<name>.txt`: `head`, `stand` and `sit` for stages 1 to 5, its ears and tails in sizes T S M L, and wings if it has them. Whatever is missing is borrowed from `critter.txt`. Optional: `collar.front.N` and `collar.side.N`, a layer under the chin; a collar is never borrowed from the critter. In the species entry: `shell: true` draws the tail over the head when seen from behind, `biped: true` draws one near and one far leg, `legless: true` says its legs are empty on purpose, `avoid: { part: [palettes] }` keeps new eggs off those pairs.
 2. Register it in `SPECIES` in `web/js/creature.js`.
 3. Open `check.html`, then `viewer.html`.
 
