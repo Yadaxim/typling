@@ -183,3 +183,464 @@ GgggG
 .G.
 GgG
 .f.
+
+// ---------- its own body: stocky and shaggy, long arms down its sides, a ragged hem of long hair ----------
+@sit.5 mirror 14,23 tail=3,19 head=14,4
+......oooooooo
+....oollllllll
+...olllllllhll
+..olllhllllllh
+.olllllllhllll
+oblllhllllllll
+obbbbbbbblbbbb
+obbbbbbbbbbbbb
+oobbbbbbbbsbbb
+.obbbsbbbbsbbb
+oobbbsobbbbbbb
+.obbbsobbbblbb
+oobbsbobbbbsbb
+.obbsbobbbbbbb
+oobbsbobbbbbbb
+.obbsbobbbbbbb
+oobbbbobbsbbbb
+.obbblobbsbbbb
+.ollllobbsbbbb
+..oooobbbbbbsb
+..osbbsbbsbbsb
+..obsbsbsbsbsb
+..osososbsosbs
+...o.o.o.o.o.o
+@sit.4 mirror 12,19 tail=3,16 head=12,4
+.....ooooooo
+...oolllllll
+..ollllhllll
+.ollhllllllh
+obllllllhlll
+obbbbbbbblbb
+oobbsbbbbsbb
+.obbsobbbbbb
+oobbsobbbbbb
+.obsbobbbsbb
+oobsbobbbsbb
+.obsbobbbbbb
+oobsbobbsbbb
+.obblobbsbbb
+.olllobbsblb
+..ooobbbsbsb
+..osbsbbsbsb
+..obsbsbsbsb
+..osososbsos
+...o.o.o.o.o
+@sit.2 mirror 9,14 tail=2,11 head=9,3
+...oooooo
+..ollllll
+.ollhllll
+obllllhll
+obbbbbbbb
+oobsobbsb
+.obsobbsb
+oobbobbbb
+.obbobbbb
+.ollobbsb
+..ooobbbb
+..osbsbsb
+..obsbsbs
+..osososo
+...o.o.o.
+@sit.1 mirror 7,8 tail=1,6 head=7,2
+..ooooo
+.olllll
+obllhll
+obbbbbb
+obbobsb
+obsobbb
+ollobsb
+.oososo
+...o.o.
+@stand.5 14,15 tail=3,5 head=24,3 near=24,12;7,12 far=20,12;11,12
+.....o.o.oo.o.oo.o.o............
+...ooolllllllllllllooooo........
+..obblllhlllllllhllllllooo......
+.obbbbllllllllllllllllllbblo....
+.obbbbbbbllllllllllbbbbbblllo...
+obbbbbbbbsbbbbbbbsbbbbbbblllo...
+obbbbbbbbbsbbbbbbbsbbbbblllllo..
+obbbbbbbbbsbbbbbbbsbbbbblllllo..
+obbbbbbbsbbbbbbbbbbsbbbblllllo..
+osbbbbbbbsbbbbbbbbbsbbbbbllllo..
+osbbbbbbbsbbbbbbbbbbbbbbbbllo...
+osbbbbbbbsbbbbbbbbbbbsbbbbbo....
+.osbbbbbbsbsbbsbsbbsbbbbbbo.....
+.osbbbbbsbsbsbsbsbsbsbbbbso.....
+..osbbbbsosbsosbsosbsbbbbso.....
+...ossbso.o.o..o.o...ossbso.....
+@stand.4 11,11 tail=2,4 head=20,2 near=20,10;5,10 far=17,10;8,10
+....o.o.oo.o.oo.o.o.....
+..oobllllllllllllllboo..
+.obbllllhllllllhllbbblo.
+.obbbbblllllllllbbbbllo.
+obbbbbbbbbbbbbbbbbbbllo.
+obbbbbbsbbbbbbbsbbbbllo.
+obbbbbsbbbbbbbbbsbbblllo
+osbbbbbsbbbbbbbbbbbbbllo
+osbbbbbsbbbbbbbbbsbbbbo.
+.osbbbbsbsbsbsbsbbbbbso.
+.osbbbsosbsosbsoosbbbso.
+..ossso.o.o..o...osssoo.
+@stand.2 8,8 tail=2,3 head=13,2 near=13,7;4,7 far=11,7;6,7
+...o.o.oo.o.o....
+.oobllllllllbbo..
+.obbllhllllbblo..
+obbbbbbbbbbbbllo.
+obbbbsbbbbbsblllo
+obbbbbsbbbbbblllo
+osbbbbsbbbbbbllo.
+osbbbsbsbsbbbbo..
+.ossso.o.oossso..
+@stand.1 6,4 tail=1,2 head=7,1 near=9,4;3,4 far=8,4;4,4
+.o.o.oo.o.o.
+obbbbbbbbbbo
+obsbbbbsbllo
+osbbbbbbblho
+.osososssso.
+@sit.3 mirror 12,19 tail=3,16 head=12,4
+.....ooooooo
+...oolllllll
+..ollllhllll
+.ollhllllllh
+obllllllhlll
+obbbbbbbblbb
+oobbsbbbbsbb
+.obbsobbbbbb
+oobbsobbbbbb
+.obsbobbbsbb
+oobsbobbbsbb
+.obsbobbbbbb
+oobsbobbsbbb
+.obblobbsbbb
+.olllobbsblb
+..ooobbbsbsb
+..osbsbbsbsb
+..obsbsbsbsb
+..osososbsos
+...o.o.o.o.o
+@stand.3 11,11 tail=2,4 head=20,2 near=20,10;5,10 far=17,10;8,10
+....o.o.oo.o.oo.o.o.....
+..oobllllllllllllllboo..
+.obbllllhllllllhllbbblo.
+.obbbbblllllllllbbbbllo.
+obbbbbbbbbbbbbbbbbbbllo.
+obbbbbbsbbbbbbbsbbbbllo.
+obbbbbsbbbbbbbbbsbbblllo
+osbbbbbsbbbbbbbbbbbbbllo
+osbbbbbsbbbbbbbbbsbbbbo.
+.osbbbbsbsbsbsbsbbbbbso.
+.osbbbsosbsosbsoosbbbso.
+..ossso.o.o..o...osssoo.
+@loaf.5 14,15 tail=3,5 head=24,5
+.....o.o.oo.o.oo.o.o............
+...ooolllllllllllllooooo........
+..obblllhlllllllhllllllooo......
+.obbbbllllllllllllllllllbblo....
+.obbbbbbbllllllllllbbbbbblllo...
+obbbbbbbbsbbbbbbbsbbbbbbblllo...
+obbbbbbbbbsbbbbbbbsbbbbblllllo..
+obbbbbbbbbsbbbbbbbsbbbbblllllo..
+obbbbbbbsbbbbbbbbbbsbbbblllllo..
+osbbbbbbbsbbbbbbbbbsbbbbbllllo..
+osbbbbbbbsbbbbbbbbbbbbbbbbllo...
+osbbbbbbbsbbbbbbbbbbbsbbbbbo....
+.osbbbbbbsbsbbsbsbbsbbbbbbo.....
+.osbbbbbsbsbsbsbsbsbsbbbbso.....
+..osbbbbsosbsosbsosbsbbbbso.....
+...ossbso.o.o..o.o...ossbso.....
+@loaf.4 11,11 tail=2,4 head=20,4
+....o.o.oo.o.oo.o.o.....
+..oobllllllllllllllboo..
+.obbllllhllllllhllbbblo.
+.obbbbblllllllllbbbbllo.
+obbbbbbbbbbbbbbbbbbbllo.
+obbbbbbsbbbbbbbsbbbbllo.
+obbbbbsbbbbbbbbbsbbblllo
+osbbbbbsbbbbbbbbbbbbbllo
+osbbbbbsbbbbbbbbbsbbbbo.
+.osbbbbsbsbsbsbsbbbbbso.
+.osbbbsosbsosbsoosbbbso.
+..ossso.o.o..o...osssoo.
+@loaf.2 8,8 tail=2,3 head=13,4
+...o.o.oo.o.o....
+.oobllllllllbbo..
+.obbllhllllbblo..
+obbbbbbbbbbbbllo.
+obbbbsbbbbbsblllo
+obbbbbsbbbbbblllo
+osbbbbsbbbbbbllo.
+osbbbsbsbsbbbbo..
+.ossso.o.oossso..
+@loaf.1 6,4 tail=1,2 head=7,3
+.o.o.oo.o.o.
+obbbbbbbbbbo
+obsbbbbsbllo
+osbbbbbbblho
+.osososssso.
+@loaf.3 11,11 tail=2,4 head=20,4
+....o.o.oo.o.oo.o.o.....
+..oobllllllllllllllboo..
+.obbllllhllllllhllbbblo.
+.obbbbblllllllllbbbbllo.
+obbbbbbbbbbbbbbbbbbbllo.
+obbbbbbsbbbbbbbsbbbbllo.
+obbbbbsbbbbbbbbbsbbblllo
+osbbbbbsbbbbbbbbbbbbbllo
+osbbbbbsbbbbbbbbbsbbbbo.
+.osbbbbsbsbsbsbsbbbbbso.
+.osbbbsosbsosbsoosbbbso.
+..ossso.o.o..o...osssoo.
+@back.5 mirror 14,23 tail=14,20 head=14,4
+......oooooooo
+....oollllllll
+...olllllllhll
+..olllhllllllh
+.olllllllhllll
+oblllhllllllll
+obbbbbbbblbbbb
+obbbbbbbbbbbbb
+oobbbbbbbbsbbb
+.obbbsbbbbsbbb
+oobbbsobbbbbbb
+.obbbsobbbblbb
+oobbsbobbbbsbb
+.obbsbobbbbbbb
+oobbsbobbbbbbb
+.obbsbobbbbbbb
+oobbbbobbsbbbb
+.obbblobbsbbbb
+.ollllobbsbbbb
+..oooobbbbbbsb
+..osbbsbbsbbsb
+..obsbsbsbsbsb
+..osososbsosbs
+...o.o.o.o.o.o
+@back.4 mirror 12,19 tail=12,16 head=12,4
+.....ooooooo
+...oolllllll
+..ollllhllll
+.ollhllllllh
+obllllllhlll
+obbbbbbbblbb
+oobbsbbbbsbb
+.obbsobbbbbb
+oobbsobbbbbb
+.obsbobbbsbb
+oobsbobbbsbb
+.obsbobbbbbb
+oobsbobbsbbb
+.obblobbsbbb
+.olllobbsblb
+..ooobbbsbsb
+..osbsbbsbsb
+..obsbsbsbsb
+..osososbsos
+...o.o.o.o.o
+@back.2 mirror 9,14 tail=9,11 head=9,3
+...oooooo
+..ollllll
+.ollhllll
+obllllhll
+obbbbbbbb
+oobsobbsb
+.obsobbsb
+oobbobbbb
+.obbobbbb
+.ollobbsb
+..ooobbbb
+..osbsbsb
+..obsbsbs
+..osososo
+...o.o.o.
+@back.1 mirror 7,8 tail=7,5 head=7,2
+..ooooo
+.olllll
+obllhll
+obbbbbb
+obbobsb
+obsobbb
+ollobsb
+.oososo
+...o.o.
+@back.3 mirror 12,19 tail=12,16 head=12,4
+.....ooooooo
+...oolllllll
+..ollllhllll
+.ollhllllllh
+obllllllhlll
+obbbbbbbblbb
+oobbsbbbbsbb
+.obbsobbbbbb
+oobbsobbbbbb
+.obsbobbbsbb
+oobsbobbbsbb
+.obsbobbbbbb
+oobsbobbsbbb
+.obblobbsbbb
+.olllobbsblb
+..ooobbbsbsb
+..osbsbbsbsb
+..obsbsbsbsb
+..osososbsos
+...o.o.o.o.o
+
+// ---------- its face: bare and pale under the fringe ----------
+@muzzle.L mirror 11,5
+....ccccccc
+..ccwwwwwww
+.cwwwwwwwww
+cwwwwwwwwww
+cwwwwwwwwww
+cwwwwwwwwww
+dcwwwwwwwww
+.dcwwwwwwww
+..ddcwwwwww
+....dddcccc
+@muzzle.S mirror 8,4
+...ccccc
+.ccwwwww
+cwwwwwww
+cwwwwwww
+dcwwwwww
+.ddcwwww
+...ddccc
+
+// ---------- short thick legs: a yeti stomps ----------
+@leg.5.0 3,1
+.bbbbb.
+obbbbbo
+osbbbbo
+osbbbbo
+osbbbbo
+osbbblo
+osuluuo
+.ooooo.
+@leg.5.1 3,1
+.bbbbb..
+obbbbbo.
+osbbbbo.
+.osbbbbo
+.osbbbbo
+.osbbblo
+.osuluuo
+..ooooo.
+@leg.5.2 4,1
+..bbbbb.
+.obbbbbo
+.osbbbbo
+osbbbbo.
+osbbbbo.
+osbbblo.
+osuluuo.
+.ooooo..
+@leg.5.3 3,1
+.bbbbb.
+obbbbbo
+osbbbbo
+osbbbbo
+osbblo.
+osuluo.
+.oooo..
+@leg.4.0 2,1
+.bbbb.
+obbbbo
+osbbbo
+osbbbo
+osbblo
+osuluo
+.oooo.
+@leg.4.1 2,1
+.bbbb..
+obbbbo.
+osbbbo.
+.osbbbo
+.osbblo
+.osuluo
+..oooo.
+@leg.4.2 3,1
+..bbbb.
+.obbbbo
+.osbbbo
+osbbbo.
+osbblo.
+osuluo.
+.oooo..
+@leg.4.3 2,1
+.bbbb.
+obbbbo
+osbbbo
+osbblo
+osulo.
+.ooo..
+@leg.2.0 2,1
+.bbb.
+obbbo
+osblo
+osulo
+.ooo.
+@leg.2.1 2,1
+.bbb..
+obbbo.
+.osblo
+.osulo
+..ooo.
+@leg.2.2 2,1
+.bbb.
+obbbo
+osblo
+oulo.
+.oo..
+@leg.2.3 2,1
+.bbb.
+obbbo
+osulo
+.ooo.
+@leg.1.0 1,0
+obo
+ooo
+@leg.1.1 1,0
+obo.
+.ooo
+@leg.1.2 2,0
+.obo
+ooo.
+@leg.1.3 1,0
+obo
+...
+@leg.3.0 2,1
+.bbbb.
+obbbbo
+osbbbo
+osbbbo
+osbblo
+osuluo
+.oooo.
+@leg.3.1 2,1
+.bbbb..
+obbbbo.
+osbbbo.
+.osbbbo
+.osbblo
+.osuluo
+..oooo.
+@leg.3.2 3,1
+..bbbb.
+.obbbbo
+.osbbbo
+osbbbo.
+osbblo.
+osuluo.
+.oooo..
+@leg.3.3 2,1
+.bbbb.
+obbbbo
+osbbbo
+osbblo
+osulo.
+.ooo..

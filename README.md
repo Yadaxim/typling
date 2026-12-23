@@ -9,18 +9,22 @@ Ten kinds of creature, two to each home. The egg decides which:
 
 | Home | Creatures (and what they eat) |
 |---|---|
-| forest clearing | Bramblet, a fox-eared critter (berries); Bloomlet, a bud-headed flower-sprite with petal fans (dewdrops) |
-| pond | Gillow, an axolotl (shrimp); Shellby, a snail with eye stalks and a spiral shell (lettuce leaves) |
-| flower meadow | Duskwing, a moth (blossoms); Puffkin, a fluff-bunny with lop ears and a dandelion clock (clover) |
-| rocky ledge | Cindling, a little dragon (chilies); Pebblin, a cut-stone creature with crystal shards (gem candy) |
-| snowy hill | Snowpup, a fox pup with a cream ruff (snowberries); Yetling, a shaggy little yeti with horns (pinecones) |
+| forest clearing | Bramblet, a fox-eared critter (berries); Bloomlet, a bud-headed flower-sprite, its face the middle of a daisy (dewdrops) |
+| pond | Gillow, an axolotl (shrimp); Shellby, a snail on a long foot, with eye stalks and a spiral shell (lettuce leaves) |
+| flower meadow | Duskwing, a moth (blossoms); Puffkin, a round puffball bunny with lop ears and a dandelion clock (clover) |
+| rocky ledge | Cindling, a little dragon (chilies); Pebblin, a creature of cut stone, flat-topped and chamfered, with crystal shards (gem candy) |
+| snowy hill | Snowpup, a fox pup with a cream ruff (snowberries); Yetling, a stocky shaggy yeti with horns, a bare pale face and short thick legs (pinecones) |
 
 Every creature's home is its own: the creature's id seeds where things go. The bed and the bowl stand on one side or the
 other, the framing trees, reeds, flowers, rocks and pines shift, and each home may have none, one or two extras:
 forest a fallen log or a ring of toadstools; pond a jetty or a frog on a stone; meadow a fence or a beehive; ledge a
 crystal cluster or a stone pillar; snowy hill a frozen pond, an ice arch or a cluster of small pines.
 
-The new six (2026-12-22) have their own heads, ears, tails and crests and borrow the critter's bodies and faces.
+The new six (2026-12-22) have their own heads, ears, tails and crests. Five of them also have their own build: Shellby a
+snail's foot (no legs, the shell over its head from behind), Puffkin a round body on stubby legs, Pebblin a stone head
+and body, Yetling a shaggy body and thick legs, Snowpup a cream ruff (`collar.*` in its art file: a layer under the chin).
+Bloomlet keeps the critter's body. Faces are the critter's, except Shellby's (a snail's), Pebblin's (smooth stone) and
+Yetling's (a bare face patch).
 
 `viewer.html` (same address) shows all six stages of a random creature and plays every animation. `sheets/` holds the same as images.
 
@@ -35,7 +39,7 @@ Plain JavaScript modules and a canvas: no build step, no dependencies. Nothing l
   - *Ball toss*: type the word before the ball lands; three drops end it; returned out of returned + dropped.
   - *Tug of war*: every right key pulls the rope, a finished word pulls hard, a friend of the same kind pulls back a little harder every second. At your usual speed you win in about half a minute. A win is 100%; otherwise how close the flag came to your line.
   - *Bubbles*: single letters float up; pop them before they reach the top; popped out of popped + lost. Only keys, no words, so it suits the youngest.
-  - *Stepping stones*: type the word on the next stone to hop across a river of 20; a stone sinks a few seconds after you land; three splashes end it.
+  - *Stepping stones*: type the word on the next stone to hop across a river of 20; a stone sinks a few seconds after you land; three splashes end it. Bigger creatures get bigger stones.
   - *Tower*: each word typed without a slip adds a block, a slip knocks the top one off; clean words out of all words.
 - **Lessons** start at four letters (or where the placement text puts you), unlock groups as speed and accuracy allow, and pick words that contain your slowest and most-missed letters and pairs.
 - Errors are marked with an underline and honey colour, never with red against green.
@@ -84,7 +88,7 @@ A flow also fails on any page or console error. New features add their tests her
 
 ## Adding a species
 
-1. Create `web/art/<name>.txt`: `head`, `stand` and `sit` for stages 1 to 5, its ears and tails in sizes T S M L, and wings if it has them. Whatever is missing is borrowed from `critter.txt`.
+1. Create `web/art/<name>.txt`: `head`, `stand` and `sit` for stages 1 to 5, its ears and tails in sizes T S M L, and wings if it has them. Whatever is missing is borrowed from `critter.txt`. Optional: `collar.front.N` and `collar.side.N`, a layer under the chin; `shell: true` in the species entry draws the tail over the head when seen from behind.
 2. Register it in `SPECIES` in `web/js/creature.js`.
 3. Open `check.html`, then `viewer.html`.
 

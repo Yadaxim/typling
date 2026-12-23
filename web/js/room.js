@@ -15,7 +15,7 @@ const TIMES = {
 };
 const PROPS = 'o:#e9805f O:#ffc09a p:#b06ad0 P:#eab3f5 b:#7a5a34 B:#a9824a Y:#d8b56a k:#2a1a24 q:#4a3040 Q:#35212c z:#2a1a24 T:#7fa8c9 t:#56789c r:#c23b52 R:#f0707a W:#ffffff y:#f0a23c S:#9a93a6 s:#6d677c G:#5f9a3c g:#376b3a';
 const BALL = { k: '#2a1a24', Y: '#ffe08a', y: '#f2b23e', r: '#3f7fb5', R: '#7fbfe0', W: '#ffffff' };
-const FX = 'k:#2a1a24 R:#f2607c r:#b8345a W:#ffffff Y:#ffe27a C:#9fdcf5 P:#a3cf5a O:#5f9a3c S:#b9b3a6 J:#4a3a2e';
+const FX = 'k:#2a1a24 R:#f2607c r:#b8345a W:#ffffff Y:#ffe27a C:#9fdcf5 B:#3f7fb4 P:#a3cf5a O:#5f9a3c S:#b9b3a6 J:#4a3a2e';
 const parse = s => Object.fromEntries(s.split(' ').map(e => [e[0], hex(e.slice(2))]));
 const obj = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, hex(v)]));
 

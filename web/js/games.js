@@ -132,11 +132,11 @@ export function playBubbles({ room, actor, labels, keys, letters, sound, record 
 
 // stepping stones: a river; type the word on the next stone and the creature hops onto it. A stone sinks a while
 // after it is landed on (a little sooner each time), so a steady pace matters more than bursts. Three splashes and
-// the game is over; twenty stones reach the far bank.
+// the game is over; twenty stones reach the far bank. Bigger creatures get bigger stones, further apart.
 export function playStones({ room, actor, labels, keys, words, sound, record }) {
   return new Promise(done => {
     let list = words(40), i = 0, crossed = 0, splashes = 0, ended = false, last = 0, t = 0, busy = true, scroll = 0, target = 0;
-    const GAP = 34, GOAL = 20, stones = [], hud = document.createElement('span'); hud.className = 'hud'; labels.append(hud);
+    const big = actor.stage >= 4 ? 2 : actor.stage >= 3 ? 1 : 0, STONE = ['stone', 'stone.mid', 'stone.big'][big], GAP = [34, 40, 46][big], GOAL = 20, stones = [], hud = document.createElement('span'); hud.className = 'hud'; labels.append(hud);
     const s = document.createElement('span'); s.className = 'on'; labels.append(s);
     const word = () => { if (list.length < 5) list = words(40); return list.shift(); };
     for (let k = 0; k <= GOAL; k++) stones.push({ x: 66 + k * GAP, w: k ? word() : '', sink: 0, timer: 0, down: false });
@@ -162,7 +162,7 @@ export function playStones({ room, actor, labels, keys, words, sound, record }) 
       c.fillStyle = '#3f8a96'; c.fillRect(46, 94, RW - 46, 21); c.fillStyle = '#5fb0b5'; c.fillRect(46, 94, RW - 46, 2);
       c.fillStyle = '#c4ece2'; for (let k = 0; k < 11; k++) { const x = (k * 37 + t * 14) % (RW - 50) + 48; c.fillRect(Math.round(x), 99 + (k * 5) % 13, 3, 1); }
       c.fillStyle = '#7b5847'; c.fillRect(45, 94, 2, 21);
-      for (const st of stones) { const x = st.x - scroll; if (x < 40 || x > RW + 10 || st.down) continue; room.img(propTile('stone'), x, 103 + Math.round(st.sink)); }
+      for (const st of stones) { const x = st.x - scroll; if (x < 40 || x > RW + 10 || st.down) continue; room.img(propTile(STONE), x, 103 + Math.round(st.sink)); }
     };
     keys(e => {
       if (e.key === 'Escape') return end(); const n = nextStone(); if (ended || busy || !n || e.key.length !== 1 || e.repeat) return; e.preventDefault();

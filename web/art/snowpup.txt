@@ -193,3 +193,65 @@ iWi
 .i.
 iWi
 .i.
+
+// ---------- a collar under the chin, front (sitting) and side (standing, lying) ----------
+@collar.front.5 11,1
+..oowwwwwwwwwwwwwwoo..
+.owwwwwwwwwwwwwwwwwwo.
+owwwwcwwwwwwwwwwcwwwwo
+.owcwwwcwwwwwwcwwwcwo.
+..owo.owcwwwwcwo.owo..
+.......owowwowo.......
+@collar.front.4 9,1
+..oowwwwwwwwwwoo..
+.owwwwwwwwwwwwwwo.
+owwcwwwwwwwwwwcwwo
+.owo.owcwwcwo.owo.
+......owoowo......
+@collar.front.3 9,1
+..oowwwwwwwwwwoo..
+.owwwwwwwwwwwwwwo.
+owwcwwwwwwwwwwcwwo
+.owo.owcwwcwo.owo.
+......owoowo......
+@collar.front.2 7,1
+.oowwwwwwwwoo.
+owwcwwwwwwcwwo
+.owo.owwo.owo.
+......oo......
+@collar.front.1 5,1
+.oowwwwoo.
+owwcwwcwwo
+.o.owwo.o.
+@collar.side.5 4,1
+.owwwwwwwwo.
+owwwwwwwwwwo
+owwcwwwwcwwo
+.owwwcwwwwo.
+..owo.owcwo.
+..o...owo...
+......o.....
+@collar.side.4 4,1
+.owwwwwwo.
+owwwwwwwwo
+owcwwwwcwo
+.owwcwwwo.
+..owo.owo.
+...o...o..
+@collar.side.3 4,1
+.owwwwwwo.
+owwwwwwwwo
+owcwwwwcwo
+.owwcwwwo.
+..owo.owo.
+...o...o..
+@collar.side.2 3,1
+.owwwwo.
+owwwwwwo
+owcwwcwo
+.owo.owo
+..o...o.
+@collar.side.1 2,1
+.owwo.
+owwwwo
+.o.oo.

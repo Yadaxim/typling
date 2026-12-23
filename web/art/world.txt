@@ -585,20 +585,20 @@ Y
 // thought bubble, and what it wants
 // game pieces (games.js): a bubble with a letter in it, a stepping stone, a tower block, the tug flag
 @fx.bubble 7,7
-....CCCCCC.....
-..CC......CC...
-.C..WW......C..
-.C.WW........C.
-C..W..........C
-C.W...........C
-C.............C
-C.............C
-C.............C
-C.............C
-.C...........C.
-.C..........WC.
-..CC......CC...
-....CCCCCC.....
+....BBBBBB.....
+..BBCCCCCCBB...
+.BCCWW....CCB..
+.BCWW......CB..
+BCCW........CB.
+BCW.........CB.
+BC..........CB.
+BC..........CB.
+BC..........CB.
+BCC........CCB.
+.BC........WCB.
+.BCC......WCB..
+..BBCCCCCCBB...
+....BBBBBB.....
 @fx.flag 1,8
 kk...
 kRRk.
@@ -617,6 +617,28 @@ ksSSSSSSSSsssssssssssk
 .kssssssssssssssssskk.
 ..kkkkssssssssskkkk...
 ......kkkkkkkkk.......
+// bigger stones for bigger creatures (stepping stones picks one by stage)
+@stone.mid 14,5
+.......kkkkkkkkkkkkkk.......
+...kkkkSSSSSSSSSSSSSSkkkk...
+.kkSSSSSWWSSSSSSSSSSSSsssk..
+kSSSSSSWSSSSSSSSSSSSSssssskk
+kSSSSSSSSSSSSSSSSSSsssssssk.
+ksSSSSSSSSSSSssssssssssssssk
+.kssssssssssssssssssssssskk.
+..kkkkssssssssssssssskkkk...
+......kkkkkkkkkkkkkkk.......
+@stone.big 17,5
+.........kkkkkkkkkkkkkkkkk........
+....kkkkkSSSSSSSSSSSSSSSSSkkkkk...
+..kkSSSSSSSWWSSSSSSSSSSSSSSSssskk.
+.kSSSSSSSSWSSSSSSSSSSSSSSSSsssssk.
+kSSSSSSSSSSSSSSSSSSSSSSSSssssssssk
+kSSSSSSSSSSSSSSSSSSSSSssssssssssk.
+ksSSSSSSSSSSSSSssssssssssssssssssk
+.ksssssssssssssssssssssssssssssskk
+..kkkksssssssssssssssssssssskkkk..
+......kkkkkkkkkkkkkkkkkkkkkk......
 @block 8,6
 kkkkkkkkkkkkkkkk
 kYYYYYYYYYYYYYBk
