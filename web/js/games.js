@@ -180,16 +180,23 @@ export function playStones({ room, actor, labels, keys, words, sound, record }) 
 export function playTower({ room, actor, labels, keys, words, sound, record }) {
   return new Promise(done => {
     let list = words(40), w = '', i = 0, slip = false, clean = 0, total = 0, ended = false, last = 0, t = 0;
-    const blocks = [], falling = [], TOP = 12, X = 104, LIMIT = 60, COLOURS = ['wood', 'red', 'blue', 'green'];
+    const blocks = room.blocks = [], falling = [], TOP = 12, X = 104, LIMIT = 60, COLOURS = ['wood', 'red', 'blue', 'green'];
     const hud = document.createElement('span'); hud.className = 'hud'; const s = document.createElement('span'); s.className = 'on'; labels.append(hud, s);
     const next = () => { if (list.length < 5) list = words(40); w = list.shift(); i = 0; slip = false; show(s, w, 0); };
-    const end = () => { if (ended) return; ended = true; keys(null); s.remove(); actor.now(blocks.length >= TOP ? 'cheer' : 'hop', { times: 2 }).then(() => done({ id: 'tower', score: blocks.length, unit: blocks.length >= TOP ? 'blocks, all the way up!' : 'blocks high', success: total ? clean / total : 0 })); };
+    const end = () => { if (ended) return; ended = true; keys(null); s.remove(); for (const f of falling) if (f.land !== undefined && !f.done && blocks.length < TOP) { f.y = topY(); blocks.push(f); } falling.length = 0; actor.now(blocks.length >= TOP ? 'cheer' : 'hop', { times: 2 }).then(() => done({ id: 'tower', score: blocks.length, unit: blocks.length >= TOP ? 'blocks, all the way up!' : 'blocks high', success: total ? clean / total : 0 })); };
     actor.now('walk', { to: 170, toY: 104, run: 1 }).then(ok => { if (ok && !ended) { actor.dir = -1; actor.start('sit', { for: 99 }); } });
     next();
     const topY = () => 104 - blocks.length * 7;
     room.tick = dt => {
       if (ended) return; t += dt;
-      for (const f of falling) { f.vy += 220 * dt; f.y += f.vy * dt; f.x += f.vx * dt; f.r = (f.r || 0) + dt * f.vx / 8; if (f.land !== undefined && f.y >= f.land) { f.y = f.land; f.done = true; blocks.push(f); sound.bat(); } if (f.y > 140) f.done = true; }
+      // a block on its way down aims at the first free slot above the ones already landed and the ones falling ahead of it,
+      // worked out again every frame, so quick words stack in order and a knocked-off block never leaves a gap
+      let ahead = 0;
+      for (const f of falling) {
+        f.vy += 220 * dt; f.y += f.vy * dt; f.x += f.vx * dt; f.r = (f.r || 0) + dt * f.vx / 8;
+        if (f.land !== undefined) { f.land = topY() - ahead * 7; if (f.y >= f.land && !ahead) { f.y = f.land; f.done = true; blocks.push(f); sound.bat(); } else { f.y = Math.min(f.y, f.land); ahead++; } }
+        if (f.y > 140) f.done = true;
+      }
       for (let k = falling.length - 1; k >= 0; k--) if (falling[k].done) falling.splice(k, 1);
       put(s, X, Math.max(14, topY() - 26)); hud.textContent = `${blocks.length} high   ${Math.max(0, Math.ceil(LIMIT - t))}s`;
       if (t >= LIMIT || blocks.length >= TOP) end();
@@ -202,7 +209,7 @@ export function playTower({ room, actor, labels, keys, words, sound, record }) {
       if (!ok) { if (!slip) { slip = true; actor.now('flinch').then(o => o && !ended && actor.start('sit', { for: 99 })); } return; }
       i++; show(s, w, i); if (i < w.length) return;
       total++;
-      if (!slip) { clean++; sound.word(); const land = 104 - blocks.length * 7; falling.push({ c: COLOURS[Math.floor(Math.random() * 4)], x: X, y: land - 50, vy: 0, vx: 0, land, dx: Math.round(rnd(-1.4, 1.4)) }); }
+      if (!slip) { clean++; sound.word(); const up = falling.filter(f => f.land !== undefined), land = topY() - up.length * 7; falling.push({ c: COLOURS[Math.floor(Math.random() * 4)], x: X, y: Math.min(land - 50, ...up.map(f => f.y - 7)), vy: 0, vx: 0, land, dx: Math.round(rnd(-1.4, 1.4)) }); }
       else if (blocks.length) { const b = blocks.pop(); falling.push({ ...b, x: X + b.dx, vy: -40, vx: rnd(30, 50) * (Math.random() < .5 ? -1 : 1) }); sound.oops(actor.stage); }
       next();
     });

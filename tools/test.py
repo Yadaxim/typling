@@ -78,8 +78,11 @@ FLOWS = [
       if (!(pct >= 0 && pct <= 100)) return 'results: ' + r;
       if (!(/across/.test(r))) return 'unexpected: ' + r;
       return Math.abs(typling.me.needs.fun - (30 + 8 * pct / 100)) < .7 ? 'ok' : `fun ${typling.me.needs.fun} for ${r}`;"""),
-    ('tower: it ends, gives a success share, and fun in proportion', "{stage:4,needs:{fun:30}}", r"""
-      const r = await playGame('Tower', 40, 0.04), pct = +(r.match(/(\d+)%/) || [])[1];
+    ('tower: blocks stack with no gaps even when words come fast; it ends, gives a success share, and fun in proportion', "{stage:4,needs:{fun:30}}", r"""
+      let bad = '', watch = setInterval(() => { const b = typling.room.blocks || []; b.forEach((x, k) => { if (!bad && x.y !== 104 - k * 7) bad = `block ${k} of ${b.length} at y ${x.y}, not ${104 - k * 7}`; }); }, 30);
+      let sd = 11; Math.random = () => (sd = sd * 16807 % 2147483647) / 2147483647;     // the same slips every run
+      const r = await playGame('Tower', 25, 0.08), pct = +(r.match(/(\d+)%/) || [])[1]; clearInterval(watch);
+      if (bad) return 'the stack has a gap or an overlap: ' + bad;
       if (!(pct >= 0 && pct <= 100)) return 'results: ' + r;
       if (!(pct < 100 && pct > 50)) return 'unexpected: ' + r;
       return Math.abs(typling.me.needs.fun - (30 + 8 * pct / 100)) < .7 ? 'ok' : `fun ${typling.me.needs.fun} for ${r}`;"""),
