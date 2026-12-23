@@ -11,6 +11,8 @@ export function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } 
 export function randomDna(species = rand(Object.keys(SPECIES))) {
   const s = SPECIES[species], dna = { species };
   for (const k in s.parts) dna[k] = rand(s.parts[k]);
+  // some parts vanish against some coats (yellow petals on a yellow head): pick another coat
+  for (let n = 0; n < 20 && Object.values(dna).some(v => s.avoid?.[v]?.includes(dna.palette)); n++) dna.palette = rand(s.parts.palette);
   return dna;
 }
 export function newPlayer(name, dna) {

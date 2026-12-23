@@ -304,26 +304,26 @@ osbbbbbsbbbbbbbbbsbbbbo.
 .osbbbsosbsosbsoosbbbso.
 ..osssoooooooooooosssoo.
 
-// ---------- its face: bare and pale under the fringe ----------
+// ---------- its face: bare and pale under the fringe, ringed in the coat's shade so it shows on a white coat too ----------
 @muzzle.L mirror 11,5
-....ccccccc
-..ccwwwwwww
-.cwwwwwwwww
-cwwwwwwwwww
-cwwwwwwwwww
-cwwwwwwwwww
-dcwwwwwwwww
-.dcwwwwwwww
-..ddcwwwwww
-....dddcccc
+....sssssss
+..sswwwwwww
+.swwwwwwwww
+swwwwwwwwww
+swwwwwwwwww
+swwwwwwwwww
+scwwwwwwwww
+.scwwwwwwww
+..sscwwwwww
+....sssssss
 @muzzle.S mirror 8,4
-...ccccc
-.ccwwwww
-cwwwwwww
-cwwwwwww
-dcwwwwww
-.ddcwwww
-...ddccc
+...sssss
+.sswwwww
+swwwwwww
+swwwwwww
+scwwwwww
+.sscwwww
+...sssss
 
 // ---------- short thick legs: a yeti stomps ----------
 @leg.5.0 3,1
