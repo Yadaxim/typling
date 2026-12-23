@@ -133,10 +133,12 @@ export function playBubbles({ room, actor, labels, keys, letters, sound, record 
 // stepping stones: a river; type the word on the next stone and the creature hops onto it. A stone sinks a while
 // after it is landed on (a little sooner each time), so a steady pace matters more than bursts. Three splashes and
 // the game is over; twenty stones reach the far bank. Bigger creatures get bigger stones, further apart.
+// the stone and the gap between stones for a creature of this stage: bigger creatures need more room to land
+export const stonesFor = stage => [{ name: 'stone', gap: 34 }, { name: 'stone.mid', gap: 40 }, { name: 'stone.big', gap: 46 }][stage >= 4 ? 2 : stage >= 3 ? 1 : 0];
 export function playStones({ room, actor, labels, keys, words, sound, record }) {
   return new Promise(done => {
     let list = words(40), i = 0, crossed = 0, splashes = 0, ended = false, last = 0, t = 0, busy = true, scroll = 0, target = 0;
-    const big = actor.stage >= 4 ? 2 : actor.stage >= 3 ? 1 : 0, STONE = ['stone', 'stone.mid', 'stone.big'][big], GAP = [34, 40, 46][big], GOAL = 20, stones = [], hud = document.createElement('span'); hud.className = 'hud'; labels.append(hud);
+    const { name: STONE, gap: GAP } = stonesFor(actor.stage), GOAL = 20, stones = [], hud = document.createElement('span'); hud.className = 'hud'; labels.append(hud);
     const s = document.createElement('span'); s.className = 'on'; labels.append(s);
     const word = () => { if (list.length < 5) list = words(40); return list.shift(); };
     for (let k = 0; k <= GOAL; k++) stones.push({ x: 66 + k * GAP, w: k ? word() : '', sink: 0, timer: 0, down: false });

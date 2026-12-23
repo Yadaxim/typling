@@ -20,11 +20,12 @@ other, the framing trees, reeds, flowers, rocks and pines shift, and each home m
 forest a fallen log or a ring of toadstools; pond a jetty or a frog on a stone; meadow a fence or a beehive; ledge a
 crystal cluster or a stone pillar; snowy hill a frozen pond, an ice arch or a cluster of small pines.
 
-The new six (2026-12-22) have their own heads, ears, tails and crests. Five of them also have their own build: Shellby a
-snail's foot (no legs, the shell over its head from behind), Puffkin a round body on stubby legs, Pebblin a stone head
-and body, Yetling a shaggy body and thick legs, Snowpup a cream ruff (`collar.*` in its art file: a layer under the chin).
-Bloomlet keeps the critter's body. Faces are the critter's, except Shellby's (a snail's), Pebblin's (smooth stone) and
-Yetling's (a bare face patch).
+The new six (2026-12-22) have their own heads, ears, tails, crests and builds: Bloomlet a green stem with leaf arms,
+walking upright on two root legs; Shellby a snail's foot (no legs, the shell over its head from behind); Puffkin a round
+puffball on stubby legs; Pebblin a cut-stone head and body on stone legs; Yetling a pear-shaped, shaggy body with long
+arms and thick legs; Snowpup a round, thick-coated body, short legs and a soft ruff (`collar.*` in its art file: a layer
+under the chin). Faces are the critter's, except Shellby's (a snail's), Pebblin's (smooth stone) and Yetling's (a bare
+face patch). A new egg never pairs petals or shards with a coat they would vanish against (`avoid` in `SPECIES`).
 
 `viewer.html` (same address) shows all six stages of a random creature and plays every animation. `sheets/` holds the same as images.
 
@@ -88,7 +89,7 @@ A flow also fails on any page or console error. New features add their tests her
 
 ## Adding a species
 
-1. Create `web/art/<name>.txt`: `head`, `stand` and `sit` for stages 1 to 5, its ears and tails in sizes T S M L, and wings if it has them. Whatever is missing is borrowed from `critter.txt`. Optional: `collar.front.N` and `collar.side.N`, a layer under the chin; `shell: true` in the species entry draws the tail over the head when seen from behind.
+1. Create `web/art/<name>.txt`: `head`, `stand` and `sit` for stages 1 to 5, its ears and tails in sizes T S M L, and wings if it has them. Whatever is missing is borrowed from `critter.txt`. Optional: `collar.front.N` and `collar.side.N`, a layer under the chin. In the species entry: `shell: true` draws the tail over the head when seen from behind, `biped: true` draws one near and one far leg, `legless: true` says its legs are empty on purpose, `avoid: { part: [palettes] }` keeps new eggs off those pairs.
 2. Register it in `SPECIES` in `web/js/creature.js`.
 3. Open `check.html`, then `viewer.html`.
 

@@ -172,7 +172,7 @@ export class Actor {
     this.pal = palette(dna.palette); this.white = Object.fromEntries(Object.keys(this.pal).map(k => [k, [255, 252, 235]]));
     this.setStage(stage); this.cache = new Map(); this.blinkAt = 2; this.clock = 0; this.start(stage ? 'sit' : 'egg', {}); this.lastFx = -1;
   }
-  setStage(s) { this.stage = s; const m = measure(this.dna.species, s); this.top = m.top; this.reach = m.reach; }
+  setStage(s) { this.stage = s; const m = measure(this.dna.species, s); this.top = m.top; this.reach = m.reach; this.neck = m.neck ?? 0; }
   start(name, o = {}, done) { const was = this.done; this.done = null; was?.(false); this.sid = (this.sid || 0) + 1; this.act = name; this.o = o; this.t = 0; this.done = done; this.lastFx = -1; }
   // add to the queue; resolves when the action has finished (or was interrupted)
   do(name, o = {}) { return new Promise(r => this.queue.push([name, o, r])); }

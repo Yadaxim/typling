@@ -91,6 +91,26 @@ test('every palette has the colours the art uses', () => { for (const id in PALE
 test('every species has a home, a food with both sprites, and a bed', () => {
   for (const sp in SPECIES) { const h = HOME_OF[sp]; ok(HOMES[h], `${sp} has no home`); const f = SPECIES[sp].food; ok(f && tile(f.big, 'x', {}) !== null && tile(f.small, 'x', {}) !== null, `${sp} food sprites`); ok(HOMES[h].bed, `${h} bed`); }
 });
+test('new eggs never pair a part with a coat it vanishes against, and every part can still be had', () => {
+  for (const sp in SPECIES) { const A = SPECIES[sp].avoid; if (!A) continue; const seen = new Set();
+    for (let i = 0; i < 600; i++) { const d = S.randomDna(sp); for (const v of Object.values(d)) ok(!A[v]?.includes(d.palette), `${sp}: ${v} on ${d.palette}`); seen.add(d.ear); }
+    for (const e of SPECIES[sp].parts.ear) ok(seen.has(e), `${sp}: ${e} never comes up`); }
+});
+test('lying down, no creature has gaps under its body where the legs were', async () => {
+  for (const sp in SPECIES) { const A = await loadArt(sp); for (let st = 1; st < 6; st++) { const g = A[`loaf.${st}`], last = g.rows[g.rows.length - 1], a = last.search(/[^.]/), b = last.length - [...last].reverse().join('').search(/[^.]/);
+    for (let x = a; x < b; x++) { if (last[x] !== '.') continue;   // a gap is fine under an outline (between tucked paws), not under fur
+      let y = g.rows.length - 1; while (y > 0 && g.rows[y][x] === '.') y--; ok(g.rows[y][x] === 'o', `${sp} loaf.${st} open underneath at x ${x}: ${last}`); } } }
+});
+test('a two-legged walker draws one near and one far leg, a four-legged one two of each', () => {
+  const dna = sp => { const d = { species: sp }; for (const k in SPECIES[sp].parts) d[k] = SPECIES[sp].parts[k][0]; d.palette = 'ember'; return d; };
+  const second = sp => { const a = draw(dna(sp), 5, { body: 'stand' }).px, b = draw(dna(sp), 5, { body: 'stand', legDy: [0, -20, 0, -20] }).px; return a.some((c, i) => c !== b[i]); };   // moving the second pair changes the picture
+  for (const sp in SPECIES) if (!SPECIES[sp].legless) eq(second(sp), !SPECIES[sp].biped, `${sp} second pair of legs`);
+});
+test('bigger creatures get bigger stepping stones, further apart', async () => {
+  const G = await import('../js/games.js'); const s = [1, 2, 3, 4, 5].map(G.stonesFor);
+  for (let i = 1; i < s.length; i++) ok(s[i].gap >= s[i - 1].gap, `gap shrinks at stage ${i + 1}`);
+  ok(s[4].gap > s[0].gap, 'the biggest stones are the same as the smallest'); for (const x of s) ok(tile(x.name, 'prop', {}) !== null, x.name + ' missing');
+});
 const paint = (home, seed, time) => { const r = new Room(document.createElement('canvas')); r.time = time; r.setHome(home, seed); const c = r.backdrop(); return c.getContext('2d').getImageData(0, 0, c.width, c.height).data; };
 const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
 test('every home paints at every time of day', () => { for (const h in HOMES) for (const t of ['day', 'dawn', 'dusk', 'night']) ok(paint(h, 'a', t).some(v => v), `${h} at ${t}`); });

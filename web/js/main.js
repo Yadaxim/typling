@@ -233,7 +233,8 @@ async function after(res, fresh, forgave, kind, r, got, was) {
   busy = true; results(res, fresh, r, was); actor.dusty = me.trust < 3 || forgave;
   if (kind === 'food') {
     const pl = me.plate || 0;
-    if (got === 'ate') { room.plate = pl + 1; const bs = room.bowlX < 128 ? 1 : -1; room.add('fx.starS', room.bowlX, 88, { vy: -8, life: .5 }); await actor.now('walk', { to: room.bowlX + bs * [0, 14, 18, 22, 29, 30][me.stage], toY: 101, run: 1 }); actor.dir = -bs; room.onBite = () => sound.munch(); await actor.now('eat', { bites: 4 }); room.onBite = null; room.plate = pl; }
+    // eating: stand so the head, wherever it sits on the body (a snail's far forward, a flower's on top), comes down over the bowl
+    if (got === 'ate') { room.plate = pl + 1; const bs = room.bowlX < 128 ? 1 : -1; room.add('fx.starS', room.bowlX, 88, { vy: -8, life: .5 }); await actor.now('walk', { to: room.bowlX + bs * (actor.neck + [0, 13, 13, 15, 20, 20][me.stage]), toY: 101, run: 1 }); actor.dir = -bs; room.onBite = () => sound.munch(); await actor.now('eat', { bites: 4 }); room.onBite = null; room.plate = pl; }
     else if (got === 'plate') { room.plate = pl; room.add('fx.starS', room.bowlX, 88, { vy: -8, life: .5 }); say(`${name()} is full. The ${food()} goes on the plate (${pl} of ${PLATE}).`, 5000); await actor.now('hop', { times: 1 }); }
     else if (got === 'full') say(`${name()} is stuffed and the plate is full. No ${food()} needed.`, 5000);
     else say(`No ${food()} this time: a ${food()} needs ${BERRY_ACC * 100}% clean keys.`, 5000);
