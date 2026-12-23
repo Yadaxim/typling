@@ -196,33 +196,33 @@ iWi
 
 // ---------- a collar under the chin, front (sitting) and side (standing, lying) ----------
 @collar.front.5 11,1
-..oowwwwwwwwwwwwwwoo..
-.owwwwwwwwwwwwwwwwwwo.
-owwwwcwwwwwwwwwwcwwwwo
-.owcwwwcwwwwwwcwwwcwo.
-..owo.owcwwwwcwo.owo..
-.......owowwowo.......
+..ccwwwwwwwwwwwwwwcc..
+.cwwwwwwwwwwwwwwwwwwc.
+cwwwwcwwwwwwwwwwcwwwwc
+.cwcwwwcwwwwwwcwwwcwc.
+..cwc.cwcwwwwcwc.cwc..
+.......cwcwwcwc.......
 @collar.front.4 9,1
-..oowwwwwwwwwwoo..
-.owwwwwwwwwwwwwwo.
-owwcwwwwwwwwwwcwwo
-.owo.owcwwcwo.owo.
-......owoowo......
+..ccwwwwwwwwwwcc..
+.cwwwwwwwwwwwwwwc.
+cwwcwwwwwwwwwwcwwc
+.cwc.cwcwwcwc.cwc.
+......cwccwc......
 @collar.front.3 9,1
-..oowwwwwwwwwwoo..
-.owwwwwwwwwwwwwwo.
-owwcwwwwwwwwwwcwwo
-.owo.owcwwcwo.owo.
-......owoowo......
+..ccwwwwwwwwwwcc..
+.cwwwwwwwwwwwwwwc.
+cwwcwwwwwwwwwwcwwc
+.cwc.cwcwwcwc.cwc.
+......cwccwc......
 @collar.front.2 7,1
-.oowwwwwwwwoo.
-owwcwwwwwwcwwo
-.owo.owwo.owo.
-......oo......
+.ccwwwwwwwwcc.
+cwwcwwwwwwcwwc
+.cwc.cwwc.cwc.
+......cc......
 @collar.front.1 5,1
-.oowwwwoo.
-owwcwwcwwo
-.o.owwo.o.
+.ccwwwwcc.
+cwwcwwcwwc
+.c.cwwc.c.
 @collar.side.5 4,1
 .owwwwwwwwo.
 owwwwwwwwwwo
@@ -255,3 +255,259 @@ owcwwcwo
 .owwo.
 owwwwo
 .o.oo.
+
+// ---------- its own build: a round, thick-coated fox pup; a cream chest down to its front paws, a fringe of long fur
+// under the belly, short legs (snowbody.txt) ----------
+@sit.5 mirror 13,21 tail=3,18 head=13,4
+......ooooooo
+....oollllwww
+...ollllwwwww
+..olllbwwwwww
+.olllbbwwwwww
+olbbbbbwwwwww
+.obbbbbcwwwww
+obbbbbbcwwwww
+olbbbbbbcwwww
+.obbbbbbcwwww
+obbbbbbbbcwww
+olbbbbbbbcwww
+.obbbbbbbbcww
+obbbbbbbbbcww
+osbbbbbbbbbcc
+.osbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbsbbbbbb
+.osbbbsobbbbb
+..osbbsowwwow
+..oooooowwwow
+........ooooo
+@sit.4 mirror 11,17 tail=3,15 head=11,4
+.....oooooo
+...oolllwww
+..olllwwwww
+.ollbbwwwww
+olbbbbwwwww
+.obbbbbcwww
+obbbbbbcwww
+olbbbbbbcww
+.obbbbbbcww
+obbbbbbbbcw
+osbbbbbbbbc
+.osbbbbbbbb
+osbbbbbbbbb
+.osbbsobbbb
+..osbsowwow
+..ooooowwow
+.......oooo
+@sit.2 mirror 9,12 tail=2,10 head=9,3
+....ooooo
+..oolllww
+.ollbwwww
+olbbbwwww
+.obbbbcww
+obbbbbcww
+olbbbbbcw
+.osbbbbbc
+osbbbbbbb
+.osbsobbb
+..osowwow
+..oooowow
+......ooo
+@stand.5 14,12 tail=2,5 head=23,2 near=22,11;8,11 far=19,11;11,11
+.......o.oo.o.oo.o.o..........
+.....oolollollollolloo........
+...oollllllllllllllllloo......
+..olllllllllllllllllllllooo...
+.obbbbbbbllllllllllllbbbbwwo..
+obbbbbbbbbbbbbbbbbbbbbbbcwwwo.
+.obbbbbbbbbbbbbbbbbbbbbbcwwwwo
+obbbbbbbbbbbbbbbbbbbbbbbcwwwwo
+.osbbbbbbbbbbbbbbbbbbbbbcwwwo.
+osbbbbbbbbbbbbbbbbbbbbbbccwwo.
+.osbbbbcccwwwwwwwwwcccbbbbco..
+..ossbbcwowowowowowcbbsso.....
+...ooooo.o.o.o.o.o.oooooo.....
+@stand.4 12,10 tail=2,4 head=19,2 near=18,9;6,9 far=15,9;9,9
+......o.oo.o.oo.o.......
+....oolollollolloo......
+..oollllllllllllllooo...
+.obbbbbblllllllbbbbwwo..
+obbbbbbbbbbbbbbbbbbcwwwo
+.obbbbbbbbbbbbbbbbbcwwwo
+obbbbbbbbbbbbbbbbbbcwwo.
+.osbbbbbbbbbbbbbbbbccwo.
+..osbbcccwwwwwwcccbbbo..
+...ossbcwowowowocbsso...
+....oooo.o.o.o.ooooo....
+@stand.2 9,7 tail=2,3 head=14,2 near=13,6;4,6 far=11,6;6,6
+....o.oo.o.o......
+..oolollollloo....
+.obbbbllllllbbwo..
+obbbbbbbbbbbbcwwo.
+.obbbbbbbbbbbcwwo.
+osbbbbbbbbbbbccwo.
+.ossbbcwwwwcbbso..
+..oooo.o.o.oooo...
+// short legs: a size smaller than the critter's
+@leg.5.0 = leg.3.0
+@leg.5.1 = leg.3.1
+@leg.5.2 = leg.3.2
+@leg.5.3 = leg.3.3
+@leg.4.0 = leg.2.0
+@leg.4.1 = leg.2.1
+@leg.4.2 = leg.2.2
+@leg.4.3 = leg.2.3
+@leg.3.0 = leg.2.0
+@leg.3.1 = leg.2.1
+@leg.3.2 = leg.2.2
+@leg.3.3 = leg.2.3
+@sit.3 mirror 11,17 tail=3,15 head=11,4
+.....oooooo
+...oolllwww
+..olllwwwww
+.ollbbwwwww
+olbbbbwwwww
+.obbbbbcwww
+obbbbbbcwww
+olbbbbbbcww
+.obbbbbbcww
+obbbbbbbbcw
+osbbbbbbbbc
+.osbbbbbbbb
+osbbbbbbbbb
+.osbbsobbbb
+..osbsowwow
+..ooooowwow
+.......oooo
+@stand.3 12,10 tail=2,4 head=19,2 near=18,9;6,9 far=15,9;9,9
+......o.oo.o.oo.o.......
+....oolollollolloo......
+..oollllllllllllllooo...
+.obbbbbblllllllbbbbwwo..
+obbbbbbbbbbbbbbbbbbcwwwo
+.obbbbbbbbbbbbbbbbbcwwwo
+obbbbbbbbbbbbbbbbbbcwwo.
+.osbbbbbbbbbbbbbbbbccwo.
+..osbbcccwwwwwwcccbbbo..
+...ossbcwowowowocbsso...
+....oooo.o.o.o.ooooo....
+@loaf.5 14,12 tail=2,5 head=23,4
+.......o.oo.o.oo.o.o..........
+.....oolollollollolloo........
+...oollllllllllllllllloo......
+..olllllllllllllllllllllooo...
+.obbbbbbbllllllllllllbbbbwwo..
+obbbbbbbbbbbbbbbbbbbbbbbcwwwo.
+.obbbbbbbbbbbbbbbbbbbbbbcwwwwo
+obbbbbbbbbbbbbbbbbbbbbbbcwwwwo
+.osbbbbbbbbbbbbbbbbbbbbbcwwwo.
+osbbbbbbbbbbbbbbbbbbbbbbccwwo.
+.osbbbbcccwwwwwwwwwcccbbbbco..
+..ossbbcwowowowowowcbbsso.....
+...oooooooooooooooooooooo.....
+@back.5 mirror 13,21 tail=13,17 head=13,4
+......ooooooo
+....oollllbbb
+...ollllbbbbb
+..olllbbbbbbb
+.olllbbbbbbbb
+olbbbbbbbbbbb
+.obbbbbbbbbbb
+obbbbbbbbbbbb
+olbbbbbbbbbbb
+.obbbbbbbbbbb
+obbbbbbbbbbbb
+olbbbbbbbbbbb
+.obbbbbbbbbbb
+obbbbbbbbbbbb
+osbbbbbbbbbbb
+.osbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbsbbbbbb
+.osbbbsobbbbb
+..osbbsobbbob
+..oooooobbbob
+........ooooo
+@loaf.4 12,10 tail=2,4 head=19,4
+......o.oo.o.oo.o.......
+....oolollollolloo......
+..oollllllllllllllooo...
+.obbbbbblllllllbbbbwwo..
+obbbbbbbbbbbbbbbbbbcwwwo
+.obbbbbbbbbbbbbbbbbcwwwo
+obbbbbbbbbbbbbbbbbbcwwo.
+.osbbbbbbbbbbbbbbbbccwo.
+..osbbcccwwwwwwcccbbbo..
+...ossbcwowowowocbsso...
+....oooooooooooooooo....
+@back.4 mirror 11,17 tail=11,13 head=11,4
+.....oooooo
+...oolllbbb
+..olllbbbbb
+.ollbbbbbbb
+olbbbbbbbbb
+.obbbbbbbbb
+obbbbbbbbbb
+olbbbbbbbbb
+.obbbbbbbbb
+obbbbbbbbbb
+osbbbbbbbbb
+.osbbbbbbbb
+osbbbbbbbbb
+.osbbsobbbb
+..osbsobbob
+..ooooobbob
+.......oooo
+@loaf.3 12,10 tail=2,4 head=19,4
+......o.oo.o.oo.o.......
+....oolollollolloo......
+..oollllllllllllllooo...
+.obbbbbblllllllbbbbwwo..
+obbbbbbbbbbbbbbbbbbcwwwo
+.obbbbbbbbbbbbbbbbbcwwwo
+obbbbbbbbbbbbbbbbbbcwwo.
+.osbbbbbbbbbbbbbbbbccwo.
+..osbbcccwwwwwwcccbbbo..
+...ossbcwowowowocbsso...
+....oooooooooooooooo....
+@back.3 mirror 11,17 tail=11,13 head=11,4
+.....oooooo
+...oolllbbb
+..olllbbbbb
+.ollbbbbbbb
+olbbbbbbbbb
+.obbbbbbbbb
+obbbbbbbbbb
+olbbbbbbbbb
+.obbbbbbbbb
+obbbbbbbbbb
+osbbbbbbbbb
+.osbbbbbbbb
+osbbbbbbbbb
+.osbbsobbbb
+..osbsobbob
+..ooooobbob
+.......oooo
+@loaf.2 9,7 tail=2,3 head=14,4
+....o.oo.o.o......
+..oolollollloo....
+.obbbbllllllbbwo..
+obbbbbbbbbbbbcwwo.
+.obbbbbbbbbbbcwwo.
+osbbbbbbbbbbbccwo.
+.ossbbcwwwwcbbso..
+..ooooooooooooo...
+@back.2 mirror 9,12 tail=9,8 head=9,3
+....ooooo
+..oolllbb
+.ollbbbbb
+olbbbbbbb
+.obbbbbbb
+obbbbbbbb
+olbbbbbbb
+.osbbbbbb
+osbbbbbbb
+.osbsobbb
+..osobbob
+..oooobob
+......ooo
