@@ -11,7 +11,7 @@ Ten kinds of creature, two to each home. The egg decides which:
 |---|---|
 | forest clearing | Bramblet, a fox-eared critter (berries); Bloomlet, a bud-headed flower-sprite, its face the middle of a daisy (dewdrops) |
 | pond | Gillow, an axolotl (shrimp); Shellby, a snail on a long foot, with eye stalks and a spiral shell (lettuce leaves) |
-| flower meadow | Duskwing, a moth (blossoms); Puffkin, a round puffball bunny with lop ears and a dandelion clock (clover) |
+| flower meadow | Duskwing, a moth (blossoms); Wisplet, a round puffball bunny with lop ears and a dandelion clock (clover) |
 | rocky ledge | Cindling, a little dragon (chilies); Pebblin, a creature of cut stone, flat-topped and chamfered, with crystal shards (gem candy) |
 | snowy hill | Snowpup, a fox pup with a cream ruff (snowberries); Yetling, a stocky shaggy yeti with horns, a bare pale face and short thick legs (pinecones) |
 
@@ -21,7 +21,7 @@ forest a fallen log or a ring of toadstools; pond a jetty or a frog on a stone; 
 crystal cluster or a stone pillar; snowy hill a frozen pond, an ice arch or a cluster of small pines.
 
 The new six (2026-12-22) have their own heads, ears, tails, crests and builds: Bloomlet a green stem with leaf arms,
-walking upright on two root legs; Shellby a snail's foot (no legs, the shell over its head from behind); Puffkin a round
+walking upright on two root legs; Shellby a snail's foot (no legs, the shell over its head from behind); Wisplet a round
 puffball on stubby legs; Pebblin a cut-stone head and body on stone legs; Yetling a pear-shaped, shaggy body with long
 arms and thick legs; Snowpup a round, thick-coated body, short legs and a soft ruff (`collar.*` in its art file: a layer
 under the chin). Faces are the critter's, except Shellby's (a snail's), Pebblin's (smooth stone) and Yetling's (a bare
@@ -37,7 +37,7 @@ Growing up changes more than size: each form from youngster to adult brings some
 | Cindling | small wings | spiky cheek frills | bigger frills, an ember glowing in its chest |
 | Bloomlet | a dewdrop on its head | the first little flowers open on its leaf dress | a double bloom, more flowers on its dress |
 | Shellby | a banded shell | a spiky conch, two little feelers | a garden on its shell, longer feelers |
-| Puffkin | a ring of dandelion leaves | the leaves gone, seed puffs on its cheeks | a puff bib, bigger puffs, taller |
+| Wisplet | a ring of dandelion leaves | the leaves gone, seed puffs on its cheeks | a puff bib, bigger puffs, taller |
 | Pebblin | a crack across its head | the cracks glow gold, gold veins in its body | a moss cap, moss creeping up round its foot |
 | Snowpup | frost on its ear tips | an icy tail tip, frost in its cheek fluff, the first ruff | a tail shimmering like the northern lights, the big ruff |
 | Yetling | a cowlick | frost on its horns, a fringe of icicles under its chin | a long white beard with icicles in it, bushy brows |

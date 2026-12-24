@@ -1,4 +1,4 @@
-// Puffkin: a meadow fluff-bunny. A scalloped, cloud-soft head, long ears hanging at its sides, a dandelion clock on top.
+// Wisplet (key puffkin, kept so saves still load): a meadow fluff-bunny. A scalloped, cloud-soft head, long ears hanging at its sides, a dandelion clock on top.
 // Bodies, legs, faces and markings come from the critter.
 
 

@@ -326,7 +326,7 @@ kGgGk
 kGgGk
 .kgk.
 ..k..
-// Puffkin's food: a four-leaf clover
+// Wisplet's food: a four-leaf clover
 @clover 3,8
 .kk.kk.
 kGGkGGk
