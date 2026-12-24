@@ -27,7 +27,22 @@ arms and thick legs; Snowpup a round, thick-coated body, short legs and a soft r
 under the chin). Faces are the critter's, except Shellby's (a snail's), Pebblin's (smooth stone) and Yetling's (a bare
 face patch). A new egg never pairs petals or shards with a coat they would vanish against (`avoid` in `SPECIES`).
 
-Growing up changes more than size. The Bramblet sets the pattern: a plain round youngster with a button mushroom or velvet nubs, a lanky teen with scruffy cheek tufts, and a taller adult with a ruff round its face and cream fluff on its chest. Every crest takes a new form at each stage (a button, an open cap, a cap with a baby mushroom; nubs, spikes, branched antlers; one leaf, a pair, a pair with berries; a green bud, a pink bud, an open flower; a yellow dandelion, a closed seed head, a clock with seeds drifting off; one crystal, two, a cluster; a speck of ice, a flake, three flakes; a seedling, a little pine, a pine with a cone; Cindling's ridge from a nub to a crown of five spikes). Gills, petals, shells, shards and horns come in a stage late (`grow: { ear: { 3: 'S' } }` in the species entry), so a youngster still looks young. Adults add their own thing: Gillow sits taller and freckled, Duskwing grows a fuzzy collar, Shellby's shell grows moss, Pebblin's stone a moss cap, Puffkin a fluffy bib, Yetling a beard. Before and after: `sheets/critter-growing-up.png`, `sheets/growing-up-the-other-nine.png`.
+Growing up changes more than size: each form from youngster to adult brings something new, the way an evolution would, and none of it depends on the crest (most kinds can hatch without one). Crests still take a new form at each stage on top of that.
+
+| Kind | Youngster | Teen | Adult |
+|---|---|---|---|
+| Bramblet | plain and round | scruffy cheek tufts | a ruff round its face, cream chest fluff, taller |
+| Gillow | one pair of short gills | full gills with glowing tips, a second little pair, glowing spots on its tail | big gills glowing at every tip, the second pair grown, glowing spots down its sides, freckles, taller |
+| Duskwing | wing buds, a wisp of fuzz | real wings, a fuzzy collar | big wings with pale dusted rims, a full ruff |
+| Cindling | small wings | spiky cheek frills | bigger frills, an ember glowing in its chest |
+| Bloomlet | a dewdrop on its head | the first little flowers open on its leaf dress | a double bloom, more flowers on its dress |
+| Shellby | a banded shell | a spiky conch, two little feelers | a garden on its shell, longer feelers |
+| Puffkin | a ring of dandelion leaves | the leaves gone, seed puffs on its cheeks | a puff bib, bigger puffs, taller |
+| Pebblin | a crack across its head | the cracks glow gold, gold veins in its body | a moss cap, moss creeping up round its foot |
+| Snowpup | frost on its ear tips | an icy tail tip, frost in its cheek fluff, the first ruff | a tail shimmering like the northern lights, the big ruff |
+| Yetling | a cowlick | frost on its horns, a fringe of icicles under its chin | a long white beard with icicles in it, bushy brows |
+
+The tools for it, in the species entry: `grow: { ear: { 3: 'S' }, tail: { 4: 'K' } }` picks which set of ears or tail a stage wears (a size held back, or a set drawn for that stage, like Shellby's conch `K`), and `ear2: { 5: 'S' }` adds a second, smaller pair at the head's `ear2` anchor. Collars (`collar.front.N`, `collar.side.N`) appear, change or go by stage. `I J K` are three ice colours for frost. Before and after: `sheets/critter-growing-up.png`, `sheets/growing-up-the-other-nine.png` (the first pass) and `sheets/evolving.png` (this one).
 
 `viewer.html` (same address) shows all six stages of a random creature and plays every animation. `sheets/` holds the same as images.
 
@@ -91,7 +106,7 @@ A flow also fails on any page or console error. New features add their tests her
 
 ## Adding a species
 
-1. Create `web/art/<name>.txt`: `head`, `stand` and `sit` for stages 1 to 5, its ears and tails in sizes T S M L, and wings if it has them. Whatever is missing is borrowed from `critter.txt`. Optional: `collar.front.N` and `collar.side.N`, a layer under the chin; a collar is never borrowed from the critter. In the species entry: `shell: true` draws the tail over the head when seen from behind, `biped: true` draws one near and one far leg, `legless: true` says its legs are empty on purpose, `avoid: { part: [palettes] }` keeps new eggs off those pairs, `grow: { ear: { 3: 'S' }, tail: { 3: 'S' } }` keeps ears or tail a size smaller at a stage.
+1. Create `web/art/<name>.txt`: `head`, `stand` and `sit` for stages 1 to 5, its ears and tails in sizes T S M L, and wings if it has them. Whatever is missing is borrowed from `critter.txt`. Optional: `collar.front.N` and `collar.side.N`, a layer under the chin; a collar is never borrowed from the critter. In the species entry: `shell: true` draws the tail over the head when seen from behind, `biped: true` draws one near and one far leg, `legless: true` says its legs are empty on purpose, `avoid: { part: [palettes] }` keeps new eggs off those pairs, `grow` picks the ears or tail a stage wears and `ear2` adds a second pair (see above).
 2. Register it in `SPECIES` in `web/js/creature.js`.
 3. Open `check.html`, then `viewer.html`.
 
