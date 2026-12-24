@@ -35,7 +35,7 @@ Growing up changes more than size: each form from youngster to adult brings some
 | Gillow | one pair of short gills | full gills with glowing tips, a second little pair, glowing spots on its tail | big gills glowing at every tip, the second pair grown, glowing spots down its sides, freckles, taller |
 | Duskwing | wing buds, a wisp of fuzz | real wings, a fuzzy collar | big wings with pale dusted rims, a full ruff |
 | Cindling | small wings | spiky cheek frills | bigger frills, an ember glowing in its chest |
-| Bloomlet | a dewdrop on its head | a bumblebee resting on its head | a double bloom, blossoms on its leaf dress |
+| Bloomlet | a dewdrop on its head | the first little flowers open on its leaf dress | a double bloom, more flowers on its dress |
 | Shellby | a banded shell | a spiky conch, two little feelers | a garden on its shell, longer feelers |
 | Puffkin | a ring of dandelion leaves | the leaves gone, seed puffs on its cheeks | a puff bib, bigger puffs, taller |
 | Pebblin | a crack across its head | the cracks glow gold, gold veins in its body | a moss cap, moss creeping up round its foot |

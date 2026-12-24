@@ -2,6 +2,27 @@
 // Bodies, legs, faces and markings come from the critter.
 
 
+@head.4 mirror 13,19 ear=13,12 face=13,12 crest=13,0 eyes=6,0
+............o
+..........ool
+........oollh
+......oolllhh
+.....ollllllh
+...oobllllllh
+..obbblllllll
+.obbbbbblllll
+.obbbbbbbbbll
+obbbbbbbbbbbb
+obbbbbbbbbbbb
+obbbbbbbbbbbb
+obbbbbbbbbbbb
+osbbbbbbbbbbb
+osbbbbbbbbbbb
+.osbbbbbbbbbb
+..ossbbbbbbbb
+...oossbbbbbb
+.....ooosssss
+........ooooo
 
 
 @head.2 mirror 12,17 ear=12,11 face=12,11 crest=12,0 eyes=6,0
@@ -695,82 +716,6 @@ ofggo
 otTto
 .ooo.
 .....
-@sit.4 mirror 12,19 tail=3,16 head=12,4
-.....ooooooo
-....oGGGGGGG
-...oGGgggggg
-...oGggggggg
-...oGggggggg
-...oGggggggg
-...oGggggggg
-...oGggggggg
-..oooggggggg
-.oGGGogggggg
-oGggGogggggg
-oGggfogggggg
-.offfogggggg
-..ooGggggggg
-..oGgggggggg
-..ofgggggggg
-...offffffff
-....otTtoooo
-....ooooo...
-@back.4 mirror 12,19 tail=12,15 head=12,4
-.....ooooooo
-....oGGGGGGG
-...oGGgggggg
-...oGggggggg
-...oGggggggg
-...oGggggggg
-...oGggggggg
-...oGggggggg
-..oooggggggg
-.oGGGogggggg
-oGggGogggggg
-oGggfogggggg
-.offfogggggg
-..ooGggggggg
-..oGgggggggg
-..ofgggggggg
-...offffffff
-....otTtoooo
-....ooooo...
-@stand.4 6,14 tail=2,7 head=7,2 near=7,14;7,14 far=4,14;4,14
-....ooooo....
-...oGGGGGo...
-..oGgggggGo..
-..oGggggggo..
-.oGgggggggo..
-.oGgggggggo..
-.oGggoooggo..
-.oGgoGGGogo..
-.oGoGggGfoo..
-.ogoGgggfoo..
-.ogfoGgfoog..
-.offooffofo..
-..offooooo...
-...offfffo...
-....ooooo....
-@loaf.4 mirror 12,19 tail=3,16 head=12,7
-.....ooooooo
-....oGGGGGGG
-...oGGgggggg
-...oGggggggg
-...oGggggggg
-...oGggggggg
-...oGggggggg
-...oGggggggg
-..oooggggggg
-.oGGGogggggg
-oGggGogggggg
-oGggfogggggg
-.offfogggggg
-..ooGggggggg
-..oGgggggggg
-..ofgggggggg
-...offffffff
-....otTtoooo
-....ooooo...
 @leg.4.0 2,1
 .ggg.
 ofggo
@@ -1227,30 +1172,6 @@ osbbbbbbbbbbbbbbbbbbbbbbso
 ...oossbbbbbbbbbbbbssoo...
 .....ooossssssssssooo.....
 ........oooooooooo........
-@head.4 13,22 ear=13,15 face=13,15 crest=13,3 eyes=6,3
-...................oo.oo..
-..................oWWoWWo.
-.................oooWoWo..
-............oo..oxxkxxkxo.
-..........oolloookxkxxkxo.
-........oollhhlloxxkxxkko.
-......oolllhhhhllooooooo..
-.....ollllllhhllllllo.....
-...oobllllllhhllllllboo...
-..obbbllllllllllllllbbbo..
-.obbbbbbllllllllllbbbbbbo.
-.obbbbbbbbbllllbbbbbbbbbo.
-obbbbbbbbbbbbbbbbbbbbbbbbo
-obbbbbbbbbbbbbbbbbbbbbbbbo
-obbbbbbbbbbbbbbbbbbbbbbbbo
-obbbbbbbbbbbbbbbbbbbbbbbbo
-osbbbbbbbbbbbbbbbbbbbbbbso
-osbbbbbbbbbbbbbbbbbbbbbbso
-.osbbbbbbbbbbbbbbbbbbbbso.
-..ossbbbbbbbbbbbbbbbbsso..
-...oossbbbbbbbbbbbbssoo...
-.....ooossssssssssooo.....
-........oooooooooo........
 @head.5 15,21 ear=15,13 face=15,13 crest=15,0 eyes=7,0 ear2=15,13
 ..............oo..............
 ............oolloo............
@@ -1274,6 +1195,82 @@ osbbbbbXbbbbbbbbbbbbbbXbbbbbso
 ..oossbbbbbbbbbbbbbbbbbbssoo..
 ....ooossssssssssssssssooo....
 .......oooooooooooooooo.......
+@sit.4 12,19 tail=3,16 head=12,4
+.....oooooooooooooo.....
+....oGGGGGGGGGGGGGGo....
+...oGGggggggggggggGGo...
+...oGggggggggggggggGo...
+...oGggggggggggggggGo...
+...oGggggggggggggggGo...
+...oGggggggggggggggGo...
+...oGggggggggggggggGo...
+..oooggggggggggggggooo..
+.oGGGoggggggggggggoGGGo.
+oGggGoggggggggggggoGggGo
+oGggfoggggggggggggofggGo
+.offfoggggggggggggofffo.
+..ooGgggWggggggggggGoo..
+..oGgggWxWggggggWgggGo..
+..ofggggWggggggWxWggfo..
+...offffffffffffWfffo...
+....otTtooooooootTto....
+....ooooo......ooooo....
+@loaf.4 12,19 tail=3,16 head=12,7
+.....oooooooooooooo.....
+....oGGGGGGGGGGGGGGo....
+...oGGggggggggggggGGo...
+...oGggggggggggggggGo...
+...oGggggggggggggggGo...
+...oGggggggggggggggGo...
+...oGggggggggggggggGo...
+...oGggggggggggggggGo...
+..oooggggggggggggggooo..
+.oGGGoggggggggggggoGGGo.
+oGggGoggggggggggggoGggGo
+oGggfoggggggggggggofggGo
+.offfoggggggggggggofffo.
+..ooGgggWggggggggggGoo..
+..oGgggWxWggggggWgggGo..
+..ofggggWggggggWxWggfo..
+...offffffffffffWfffo...
+....otTtooooooootTto....
+....ooooo......ooooo....
+@back.4 12,19 tail=12,15 head=12,4
+.....oooooooooooooo.....
+....oGGGGGGGGGGGGGGo....
+...oGGggggggggggggGGo...
+...oGggggggggggggggGo...
+...oGggggggggggggggGo...
+...oGggggggggggggggGo...
+...oGggggggggggggggGo...
+...oGggggggggggggggGo...
+..oooggggggggggggggooo..
+.oGGGoggggggggggggoGGGo.
+oGggGoggggggggggggoGggGo
+oGggfoggggggggggggofggGo
+.offfoggggggggggggofffo.
+..ooGgggWggggggggggGoo..
+..oGgggWxWggggggWgggGo..
+..ofggggWggggggWxWggfo..
+...offffffffffffWfffo...
+....otTtooooooootTto....
+....ooooo......ooooo....
+@stand.4 6,14 tail=2,7 head=7,2 near=7,14;7,14 far=4,14;4,14
+....ooooo....
+...oGGGGGo...
+..oGgggggGo..
+..oGggggggo..
+.oGgggggggo..
+.oGgggggggo..
+.oGggoooggo..
+.oGgoGGGogo..
+.oGoGggGfoo..
+.ogoGWggfoo..
+.ogfWxWfoog..
+.offoWffofo..
+..offooooo...
+...offfffo...
+....ooooo....
 @sit.5 14,23 tail=3,20 head=14,4
 ......oooooooooooooooo......
 .....oGGGGGGGGGGGGGGGGo.....
@@ -1292,9 +1289,9 @@ oGGggGoggggggggggggggoGggGGo
 oGgggfogggWggggggggggofgggGo
 .ogggfoggWxWgggggggggofgggo.
 ..offfogggWggggggggggWfffo..
-..ooGgggggggggggggggWxWGoo..
-..oGgggggggggggggggggWggGo..
-..oGggggggggggggggggggggGo..
+..ooGgggggggggWgggggWxWGoo..
+..oGgggggggggWxWgggggWggGo..
+..oGggggggggggWgggggggggGo..
 ..ofggggggggggggggggggggfo..
 ...offffffffffffffffffffo...
 ....otTTtooooooooootTTto....
@@ -1317,9 +1314,9 @@ oGGggGoggggggggggggggoGggGGo
 oGgggfogggWggggggggggofgggGo
 .ogggfoggWxWgggggggggofgggo.
 ..offfogggWggggggggggWfffo..
-..ooGgggggggggggggggWxWGoo..
-..oGgggggggggggggggggWggGo..
-..oGggggggggggggggggggggGo..
+..ooGgggggggggWgggggWxWGoo..
+..oGgggggggggWxWgggggWggGo..
+..oGggggggggggWgggggggggGo..
 ..ofggggggggggggggggggggfo..
 ...offffffffffffffffffffo...
 ....otTTtooooooooootTTto....
@@ -1342,9 +1339,9 @@ oGGggGoggggggggggggggoGggGGo
 oGgggfogggWggggggggggofgggGo
 .ogggfoggWxWgggggggggofgggo.
 ..offfogggWggggggggggWfffo..
-..ooGgggggggggggggggWxWGoo..
-..oGgggggggggggggggggWggGo..
-..oGggggggggggggggggggggGo..
+..ooGgggggggggWgggggWxWGoo..
+..oGgggggggggWxWgggggWggGo..
+..oGggggggggggWgggggggggGo..
 ..ofggggggggggggggggggggfo..
 ...offffffffffffffffffffo...
 ....otTTtooooooooootTTto....
@@ -1360,9 +1357,9 @@ oGgggfogggWggggggggggofgggGo
 ..oGggggggWggo..
 ..oGgggggggggo..
 ..oGggoooggggo..
-..oGgoGGGogggo..
-..oGoGggGfoggo..
-..ogoGgggfoggo..
+..oGgWGGGogggo..
+..oGWxWgGfoggo..
+..ogoWgggfoggo..
 ..ogoGggffoggo..
 ..ogfoGgfoogfo..
 ..offooffofffo..
