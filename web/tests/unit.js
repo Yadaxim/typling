@@ -118,6 +118,23 @@ test('growing up changes more than size: every kind gets something new between y
     const crestNew = SPECIES[sp].parts.crest.filter(c => c !== 'none').some(c => { const a = A[`crest.${c}.3`], b = A[`crest.${c}.5`]; return a && b && a.rows.join() !== b.rows.join(); });
     ok(late || collar || crestNew, `${sp}: nothing new while growing up`); }
 });
+test('evolving: every kind brings something new at each stage from youngster to adult, even with no crest', async () => {
+  // new colours in the drawing, a collar that appears, changes or goes, a part drawn in its own form for that stage, an extra pair, or a head whose outline grows something
+  const plain = new Set(['T', 'S', 'M', 'L']);
+  for (const sp in SPECIES) { const A = await loadArt(sp, '../art/'), P = SPECIES[sp].parts, G = SPECIES[sp].grow || {};
+    const dna = { species: sp, ear: P.ear[0], tail: P.tail[0], wing: P.wing?.[0], crest: P.crest.includes('none') ? 'none' : P.crest[0], mark: 'none', eye: 'round', palette: P.palette[0] };
+    const cols = st => new Set(['sit', 'stand'].flatMap(b => [...draw(dna, st, { body: b }).px].filter(c => c !== '.')));
+    const rows = k => A[k]?.rows.join('/') || '';
+    for (const st of [4, 5]) {
+      const was = cols(st - 1), now = cols(st), newColour = [...now].some(c => !was.has(c));
+      const collar = rows(`collar.front.${st}`) !== rows(`collar.front.${st - 1}`);          // one that appears, changes or goes
+      const own = ['ear', 'tail'].some(k => G[k]?.[st] && !plain.has(G[k][st])) || G.ear2?.[st];
+      const bumps = k => { const xs = (A[k]?.rows || []).map(r => r.search(/[^.]/)).filter(x => x >= 0); let n = 0; for (let i = 1; i < xs.length - 1; i++) if (xs[i] < xs[i - 1] && xs[i] <= xs[i + 1]) n++; return n; };
+      const outline = bumps(`head.${st}`) > bumps(`head.${st - 1}`);                        // a frill, tufts or feelers sticking out
+      ok(newColour || collar || own || outline, `${sp} ${st}: nothing new since stage ${st - 1}`);
+    }
+  }
+});
 test('growing up, the critter\'s body outgrows its head: the adult is more body than the youngster', async () => {
   const A = await loadArt('critter', '../art/'), r = st => A[`sit.${st}`].h / A[`head.${st}`].h;
   ok(r(5) > r(3) + .1, `youngster ${r(3).toFixed(2)}, adult ${r(5).toFixed(2)}`);

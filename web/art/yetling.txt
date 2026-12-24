@@ -1,71 +1,8 @@
 // Yetling: a small snowy-hill yeti. A tall head under a shaggy fringe, two cowlicks on top, little horns.
 // Bodies, legs, faces and markings come from the critter.
 
-@head.5 mirror 14,21 ear=3,6 face=14,13 crest=14,0 eyes=6,0
-...........o.o
-..........olol
-.......ooolllh
-.....oollllllh
-....olllllhlll
-...ollhllhllhl
-..olhllhllhllh
-..olhlhllhlhll
-.olhlhllhlhllh
-.oslhlslhlslhl
-osbsbbsbbsbbsb
-obbbbbbbbbbbbb
-obbbbbbbbbbbbb
-obbbbbbbbbbbbb
-obbbbbbbbbbbbb
-osbbbbbbbbbbbb
-osbbbbbbbbbbbb
-.osbbbbbbbbbbb
-.osbbbbbbbbbbb
-..ossbbbbbbbbb
-...ooossssssss
-......oooooooo
 
-@head.4 mirror 12,18 ear=3,5 face=12,11 crest=12,0 eyes=6,0
-.........o.o
-........olol
-.....oolllll
-....ollllhll
-...ollhllhll
-..olhllhllhl
-..olhlhllhlh
-.olhlhllhlhl
-.oslhslhslhs
-osbsbbsbbsbb
-obbbbbbbbbbb
-obbbbbbbbbbb
-obbbbbbbbbbb
-osbbbbbbbbbb
-osbbbbbbbbbb
-.osbbbbbbbbb
-..ossbbbbbbb
-...ooossssss
-......oooooo
 
-@head.3 mirror 12,18 ear=3,5 face=12,11 crest=12,0 eyes=6,0
-.........o.o
-........olol
-.....oolllll
-....ollllhll
-...ollhllhll
-..olhllhllhl
-..olhlhllhlh
-.olhlhllhlhl
-.oslhslhslhs
-osbsbbsbbsbb
-obbbbbbbbbbb
-obbbbbbbbbbb
-obbbbbbbbbbb
-osbbbbbbbbbb
-osbbbbbbbbbb
-.osbbbbbbbbb
-..ossbbbbbbb
-...ooossssss
-......oooooo
 
 @head.2 mirror 11,15 ear=2,4 face=11,9 crest=11,0 eyes=5,0
 ........o.o
@@ -642,25 +579,148 @@ GgggggoTto
 ...f..otTo
 ...f..oTto
 ...f...oo.
-@collar.front.5 mirror 6,1
-.cwwww
-cwwcww
-cwcwwc
-.cwcwc
-.cwcwc
-..c.cw
-....c.
-@collar.side.5 3,1
-.cwwc.
-cwcwwc
-cwcwc.
-.cwc..
-..c...
-@collar.front.4 mirror 3,1
-.cw
-cwc
-.c.
-@collar.side.4 2,1
-.cw.
-cwc.
-.c..
+
+// ---------- evolving: cowlick, frost, icicles, beard and brows ----------
+@head.3 mirror 12,21 ear=3,8 face=12,14 crest=12,3 eyes=6,3
+..........o.
+.........olo
+........olho
+.......olhoo
+.......ollol
+.....oolllll
+....ollllhll
+...ollhllhll
+..olhllhllhl
+..olhlhllhlh
+.olhlhllhlhl
+.oslhslhslhs
+osbsbbsbbsbb
+obbbbbbbbbbb
+obbbbbbbbbbb
+obbbbbbbbbbb
+osbbbbbbbbbb
+osbbbbbbbbbb
+.osbbbbbbbbb
+..ossbbbbbbb
+...ooossssss
+......oooooo
+@head.4 mirror 12,21 ear=3,8 face=12,14 crest=12,3 eyes=6,3
+..........o.
+.........olo
+........olho
+.......olhoo
+.......ollol
+.....oollIll
+....ollllhll
+...ollIllhll
+..olhllhllhl
+..olIlhllhlh
+.olhlhllhlhl
+.oslhslhslhs
+osbsbbsbbsbb
+obbbbbbbbbbb
+obbbbbbbbbbb
+obbbbbbbbbbb
+osbbbbbbbbbb
+osbbbbbbbbbb
+.osbbbbbbbbb
+..ossbbbbbbb
+...ooossssss
+......oooooo
+@head.5 mirror 14,25 ear=3,10 face=14,17 crest=14,4 eyes=6,4
+............o.
+...........olo
+..........olho
+.........olhlo
+........ollhoo
+........olIlol
+.......ooolllh
+.....ooIlllllh
+....olllllhlIl
+...ollhllhllhl
+..olhIlhllhllh
+..olhchclhlhll
+.olhowwwwohllh
+.oslhoooolslhl
+osbsbbsbbsbbsb
+obbbbbbbbbbbbb
+obbbbbbbbbbbbb
+obbbbbbbbbbbbb
+obbbbbbbbbbbbb
+osbbbbbbbbbbbb
+osbbbbbbbbbbbb
+.osbbbbbbbbbbb
+.osbbbbbbbbbbb
+..ossbbbbbbbbb
+...ooossssssss
+......oooooooo
+@ear.horn.IM 4,5
+o....
+oIo..
+oJIo.
+.otTo
+.otTT
+..ott
+@ear.horn.IL 5,7
+o.....
+oIo...
+oJIo..
+.oJIo.
+.otTTo
+..otTo
+..otTT
+...ott
+@ear.nub.IM 3,3
+.oo.
+oIIo
+oJTT
+.ott
+@ear.nub.IL 4,4
+.oo..
+oIIo.
+oIJIo
+.otTT
+..ott
+@collar.front.4 mirror 9,1
+..ooooooo
+.oIIJIIJI
+.oIJoIJoI
+..oJ.oJ.J
+..oK.oK.J
+...o..o.K
+........o
+@collar.side.4 5,1
+.oooooooo.
+oIIJIIJIIo
+oIJoIJoIJo
+.oJ.oJ.oJ.
+.oK.oK.oK.
+..o..o..o.
+@collar.front.5 mirror 9,1
+..ooooooo
+.owwwwwww
+owwcwwwcw
+owcwwcwww
+owwwcwwcw
+.owcwwwcw
+.owwwcwww
+.oJowcwwc
+..o.owwcw
+....owcww
+.....owwc
+......owJ
+.......oJ
+........o
+@collar.side.5 6,1
+..oooooooo..
+.owwwwwwwwo.
+owwcwwwcwwwo
+owcwwcwwwcwo
+owwwcwwcwwo.
+.owcwwwcwwo.
+.oJowcwwwo..
+..o.owcwwo..
+....owwco...
+.....owJo...
+......oJ....
+.......o....

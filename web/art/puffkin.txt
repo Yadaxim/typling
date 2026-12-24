@@ -1,28 +1,6 @@
 // Puffkin: a meadow fluff-bunny. A scalloped, cloud-soft head, long ears hanging at its sides, a dandelion clock on top.
 // Bodies, legs, faces and markings come from the critter.
 
-@head.5 mirror 15,20 ear=0,4 face=15,12 crest=15,0 eyes=7,0
-.........ooo.oo
-......ooolllolh
-....oolllllllhh
-..oollllllllhhh
-.olllllllllllhh
-..obllllllllllh
-.obbbllllllllll
-obbbbblllllllll
-.obbbbbbbllllll
-obbbbbbbbbbblll
-obbbbbbbbbbbbbb
-.obbbbbbbbbbbbb
-obbbbbbbbbbbbbb
-obbbbbbbbbbbbbb
-.osbbbbbbbbbbbb
-osbbbbbbbbbbbbb
-.osbbbbbbbbbbbb
-..osbbbbbbbbbbb
-.ossbbbbbbbbbbb
-..oosssobssssss
-....ooo.ooooooo
 
 
 @head.3 mirror 13,17 ear=0,4 face=13,11 crest=13,0 eyes=6,0
@@ -126,18 +104,6 @@ oso
 .o.
 
 // ---------- crest: a dandelion clock ----------
-@crest.dandelion.2 2,5
-.o.o.
-oWWWo
-oWcWo
-.oWo.
-..g..
-..f..
-@crest.dandelion.1 1,3
-oWo
-.o.
-.g.
-.f.
 
 // ---------- its own body: a round puffball, fluffy all round, a cream belly, little paws ----------
 @stand.5 14,14 tail=2,6 head=22,2 near=21,13;8,13 far=18,13;11,13
@@ -460,25 +426,6 @@ oWoWWWoWo....
 ..o.g.o......
 ....g........
 ....f........
-@head.4 mirror 15,17 ear=2,4 face=15,11 crest=15,0 eyes=6,0
-..........ooo.o
-.......oolllolh
-.....oollllllhh
-....olllllllllh
-...obllllllllll
-....obbllllllll
-...obbbbbllllll
-..obbbbbbbbblll
-...obbbbbbbbbbb
-.oobbbbbbbbbbbb
-obbsbbbbbbbbbbb
-.oosbbbbbbbbbbb
-..obsbbbbbbbbbb
-.obssbbbbbbbbbb
-oossbbbbbbbbbbb
-...ossbbbbbbbbb
-....ooosobsssss
-.......o.oooooo
 @sit.5 mirror 13,23 tail=2,19 head=13,3
 .........o.oo
 ......oolollh
@@ -529,22 +476,6 @@ osbbbbbbbcwww
 .oossbbbbbbbb
 ..oblbossssss
 ..ooooooooooo
-@collar.front.5 mirror 9,1
-...cwwwww
-..cwwwwww
-.cwwcwwww
-cwwwwwcww
-cwcwwwwww
-.cwwcwwcw
-..c.cwc.c
-.....c...
-@collar.side.5 5,1
-..cwwwwwc..
-.cwwwwwwwc.
-cwwcwwwcwwc
-cwwwwcwwwwc
-.cwc.cwwc..
-..c...cc...
 @sit.4 mirror 11,17 tail=2,14 head=11,3
 ........o.o
 .....oololh
@@ -583,3 +514,98 @@ osbbbbbbbbb
 .oossbbbbbb
 ..oblbossss
 ..ooooooooo
+
+// ---------- evolving: the creature goes to seed with its dandelion ----------
+@crest.dandelion.1 2,3
+G...G
+.GgG.
+..f..
+..f..
+@crest.dandelion.2 2,5
+..o..
+.oGo.
+oGggo
+oggfo
+.ogo.
+..g..
+..f..
+@head.4 mirror 16,17 ear=3,4 face=16,11 crest=16,0 eyes=6,0
+...........ooo.o
+........oolllolh
+......oollllllhh
+.....olllllllllh
+....obllllllllll
+.....obbllllllll
+....obbbbbllllll
+...obbbbbbbbblll
+.o.ooobbbbbbbbbb
+oWWWWWobbbbbbbbb
+.WWcWWbbbbbbbbbb
+oWcWcWobbbbbbbbb
+.WWcWWbbbbbbbbbb
+oWWWWWobbbbbbbbb
+.o.o.osbbbbbbbbb
+....ossbbbbbbbbb
+.....ooosobsssss
+........o.oooooo
+@head.5 mirror 18,20 ear=3,4 face=18,12 crest=18,0 eyes=7,0
+............ooo.oo
+.........ooolllolh
+.......oolllllllhh
+.....oollllllllhhh
+....olllllllllllhh
+.....obllllllllllh
+....obbbllllllllll
+...obbbbblllllllll
+....obbbbbbbllllll
+..ooobobbbbbbbblll
+.oWWWWWobbbbbbbbbb
+oWWWcWWWobbbbbbbbb
+.WWcWcWWbbbbbbbbbb
+oWcWWWcWobbbbbbbbb
+.WWcWcWWbbbbbbbbbb
+oWWWcWWWobbbbbbbbb
+.oWWWWWobbbbbbbbbb
+..o.ooobbbbbbbbbbb
+....ossbbbbbbbbbbb
+.....oosssobssssss
+.......ooo.ooooooo
+@collar.front.5 mirror 11,1
+...oooo.ooo
+..oWWWWoWWW
+.oWWWcWWWWc
+oWWcWWWcWWW
+oWWWWcWWWWW
+.ocWWWWcWWc
+..occo.occo
+...oo...oo.
+@collar.side.5 6,1
+..ooo.ooo...
+.oWWWoWWWo..
+oWWcWWWcWWo.
+oWWWWcWWWWo.
+.ocWWWWcWco.
+..occo.oco..
+...oo...o...
+
+// ---------- evolving: dandelion leaves for the youngster ----------
+@collar.front.3 mirror 14,1
+..........oooo
+.o......ooGGGg
+oGo...ooGgGggg
+.oGo.oGgGgo...
+oGgGoGgGgo....
+.oGgGgGgfo....
+oGgGgfgfo.....
+.offgffo......
+..ooooo.......
+@collar.side.3 9,1
+..........oooooo..
+.o.....oooGGGGggo.
+oGo..ooGgGgggGgGo.
+.oGooGgGgo.oGgGo..
+oGgGGgGgo...oGgo..
+.oGgGgfo.....oo...
+oGgfgfo...........
+.offfo............
+..ooo.............

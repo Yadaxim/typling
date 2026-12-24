@@ -1,46 +1,6 @@
 // DRAGON: horns, small wings that grow into real ones, plated belly, a tail with a surprise at the end.
 // Missing parts come from critter.txt.
 
-@head.5 mirror 15,19 ear=6,5 face=15,11 crest=15,1 eyes=7,0
-.........oooooo
-......ooollllll
-....oolllllllhh
-...obllllllhhhh
-..obbllllllhhhh
-..obblllllllhhh
-.obbblllllllllh
-.obbbblllllllll
-.osbbbbblllllll
-obbbbbbbbbbllll
-obbbbbbbbbbbbbb
-obbbbbbbbbbbbbb
-obbbbbbbbbbbbbb
-osbbbbbbbbbbbbb
-osbbbbbbbbbbbbb
-.osbbbbbbbbbbbb
-..ossbbbbbbbbbb
-...oossbbbbbbbb
-.....oossssssss
-.......oooooooo
-@head.4 mirror 13,18 ear=5,5 face=13,10 crest=13,1 eyes=6,0
-........ooooo
-.....ooolllll
-....ollllllhh
-..oolllllhhhh
-..obblllllhhh
-.obbbllllllll
-.obbbblllllll
-.osbbbbbbllll
-obbbbbbbbbbbb
-obbbbbbbbbbbb
-obbbbbbbbbbbb
-obbbbbbbbbbbb
-osbbbbbbbbbbb
-.osbbbbbbbbbb
-..ossbbbbbbbb
-...oosbbbbbbb
-....oosssssss
-......ooooooo
 @head.3 mirror 13,17 ear=5,4 face=13,10 crest=13,1 eyes=6,0
 ........ooooo
 .....ooolllll
@@ -1090,3 +1050,53 @@ oqooqqooq
 oqqoqqpoq
 oqqoqqpqp
 .oooooooo
+
+// ---------- evolving: cheek frills and an ember ----------
+@head.4 mirror 16,18 ear=8,5 face=16,10 crest=16,1 eyes=9,0
+...........ooooo
+........ooolllll
+.......ollllllhh
+.....oolllllhhhh
+.....obblllllhhh
+....obbbllllllll
+....obbbblllllll
+....osbbbbbbllll
+...obbbbbbbbbbbb
+...oobbbbbbbbbbb
+.oolbbbbbbbbbbbb
+ollbbbbbbbbbbbbb
+.oolbbbbbbbbbbbb
+...obsbbbbbbbbbb
+.....ossbbbbbbbb
+......oosbbbbbbb
+.......oosssssss
+.........ooooooo
+@head.5 mirror 18,19 ear=9,5 face=18,11 crest=18,1 eyes=10,0
+............oooooo
+.........ooollllll
+.......oolllllllhh
+......obllllllhhhh
+.....obbllllllhhhh
+.....obblllllllhhh
+....obbblllllllllh
+....obbbblllllllll
+...oosbbbbblllllll
+.oolbbbbbbbbbbllll
+ollbbbbbbbbbbbbbbb
+.oolbbbbbbbbbbbbbb
+...oobbbbbbbbbbbbb
+.oolbbbbbbbbbbbbbb
+ollbbbbbbbbbbbbbbb
+.oolbsbbbbbbbbbbbb
+...ooossbbbbbbbbbb
+.olbo.oossbbbbbbbb
+..oo....oossssssss
+..........oooooooo
+@collar.front.5 mirror 3,-7
+..o
+.oy
+oyx
+oxX
+oyx
+.oy
+..o
