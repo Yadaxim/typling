@@ -1,9 +1,27 @@
 # Typling
 
-A typing tutor with a needy pixel creature. It grows with your speed and accuracy, and it stays happy if you keep coming back.
+A typing tutor for kids with a pixel creature to raise.
 
-    ./typling            # serves web/ at http://127.0.0.1:4646 and opens it
+**Play it at [yadax.im/typling](https://yadax.im/typling)**, or run it on your own computer (below).
+
+![Sam's Wisplet, fully grown, in its flower meadow](sheets/main-screen.png)
+
+Hatch an egg and look after what comes out. Typing lessons earn its food, a calm round earns its affection, and six typing games keep it entertained. Type faster and more accurately and it grows, from hatchling to adult, with something new at every form. Leave it for three days and it sulks; three rounds win it back. It never dies and never leaves.
+
+- Ten creatures, two in each of five homes, and every home laid out a little differently.
+- Lessons start with four letters, unlock more as you improve, and keep coming back to your weakest keys and pairs.
+- Several players on one computer, each with their own creature.
+- English only, for now.
+- Runs in the browser: nothing to install, no account, no ads. Progress is saved in the browser and never leaves the computer.
+
+## Run it yourself
+
+    ./typling            # needs Python 3; serves web/ at http://127.0.0.1:4646 and opens it
     ./typling --no-open --port 4650
+
+Any static file server works too, e.g. `python3 -m http.server -d web`. There is no build step.
+
+## The creatures
 
 Ten kinds of creature, two to each home. The egg decides which:
 
@@ -20,7 +38,7 @@ other, the framing trees, reeds, flowers, rocks and pines shift, and each home m
 forest a fallen log or a ring of toadstools; pond a jetty or a frog on a stone; meadow a fence or a beehive; ledge a
 crystal cluster or a stone pillar; snowy hill a frozen pond, an ice arch or a cluster of small pines.
 
-The new six (2026-12-22) have their own heads, ears, tails, crests and builds: Bloomlet a green stem with leaf arms,
+The six newer kinds have their own heads, ears, tails, crests and builds: Bloomlet a green stem with leaf arms,
 walking upright on two root legs; Shellby a snail's foot (no legs, the shell over its head from behind); Wisplet a round
 puffball on stubby legs; Pebblin a cut-stone head and body on stone legs; Yetling a pear-shaped, shaggy body with long
 arms and thick legs; Snowpup a round, thick-coated body, short legs and a soft ruff (`collar.*` in its art file: a layer
@@ -46,7 +64,7 @@ The tools for it, in the species entry: `grow: { ear: { 3: 'S' }, tail: { 4: 'K'
 
 `viewer.html` (same address) shows all six stages of a random creature and plays every animation. `sheets/` holds the same as images.
 
-Plain JavaScript modules and a canvas: no build step, no dependencies. Nothing leaves the computer. Progress is kept in the browser's localStorage (`typling.v1`) for that address, so another port or browser starts empty, and clearing site data erases it.
+Plain JavaScript modules and a canvas: no build step, no dependencies. Progress is kept in the browser's localStorage (`typling.v1`) for that address, so another port or browser starts empty, and clearing site data erases it.
 
 ## Rules of the game
 
@@ -112,6 +130,8 @@ A flow also fails on any page or console error. New features add their tests her
 
 Grid format: `@name ox,oy anchor=x,y`, then rows. `mirror` draws the left half only. Letters: `o` outline, `s b l h` fur from shade to highlight, `c d w` belly, `p q` inner ear, `m M n` markings, `k` eye, `i j` iris, `W` glint.
 
-## Credits
+## Licence and credits
 
-Fonts: Silkscreen and JetBrains Mono, both under the SIL Open Font License (texts in `web/fonts/`).
+Code and art: MIT (see `LICENSE`). Fonts: Silkscreen and JetBrains Mono, both under the SIL Open Font License (texts in `web/fonts/`).
+
+Made by Adair, with Claude Code.
