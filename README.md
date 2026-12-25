@@ -19,7 +19,7 @@ Hatch an egg and look after what comes out. Typing lessons earn its food, a calm
     ./typling            # needs Python 3; serves web/ at http://127.0.0.1:4646 and opens it
     ./typling --no-open --port 4650
 
-Any static file server works too, e.g. `python3 -m http.server -d web`. There is no build step.
+Any static file server works too, e.g. `python3 -m http.server -d web`. There is no build step. The online version is `web/` as it is, published by `.github/workflows/pages.yml` on every push to `main`.
 
 ## The creatures
 
