@@ -2,6 +2,8 @@
 // Each test is a function that throws when something is wrong. Results land in window.RESULTS.
 import * as S from '../js/store.js';
 import * as L from '../js/lessons.js';
+import * as G from '../js/log.js';
+import { statsView, sentence, keyStep } from '../js/stats.js';
 import { SPECIES, STAGES, PALETTES, loadArt, draw, palette } from '../js/creature.js';
 import { Room, loadWorld, tile } from '../js/room.js';
 import { HOMES, HOME_OF, seeded } from '../js/habitats.js';
@@ -14,13 +16,15 @@ const H = 3600e3;
 const pet = (o = {}) => ({ stage: 3, needs: { food: 50, love: 50, fun: 50, ...o.needs }, plate: o.plate ?? 0, trust: o.trust ?? 3, days: [], seen: Date.now(), practised: Date.now(), ...o.rest });
 
 // ---------------------------------------------------------------- care: feeding, the plate, the bars running down
-test('a lesson at 80% or more earns a berry, eaten at once when it fits', () => {
-  const p = pet({ needs: { food: 50 } }); eq(S.feed(p, .95).got, 'ate'); eq(p.needs.food, 60); eq(p.plate, 0);
+test('a lesson at 80% or more earns two berries, eaten at once when they fit', () => {
+  const p = pet({ needs: { food: 50 } }); eq(S.feed(p, .95).got, 'ate'); eq(p.needs.food, 70); eq(p.plate, 0);
   const q = pet({ needs: { food: 50 } }); eq(S.feed(q, .8).got, 'ate', 'exactly 80%');
 });
 test('under 80% clean keys earns no berry', () => { const p = pet({ needs: { food: 50 } }); eq(S.feed(p, .79).got, 'none'); eq(p.needs.food, 50); });
 test('with a full tummy the berry goes on the plate, up to 5', () => {
-  const p = pet({ needs: { food: 95 } }); eq(S.feed(p, 1).got, 'plate'); eq(p.plate, 1); eq(p.needs.food, 95);
+  const p = pet({ needs: { food: 95 } }); eq(S.feed(p, 1).got, 'plate'); eq(p.plate, 2); eq(p.needs.food, 95);
+  const f = pet({ needs: { food: 100 } }); eq([1, 2, 3, 4].map(() => S.feed(f, 1).kept), [2, 2, 1, 0], 'filling the plate'); eq(f.plate, 5);
+  const h = pet({ needs: { food: 85 } }), r = S.feed(h, 1); eq([r.got, r.ate, r.kept, h.needs.food, h.plate], ['ate', 1, 1, 95, 1], 'room for one');
   const q = pet({ needs: { food: 95 }, plate: 5 }); eq(S.feed(q, 1).got, 'full'); eq(q.plate, 5);
 });
 test('a lesson counts as coming back even without a berry', () => { const p = pet({ trust: 1 }); S.feed(p, .5); eq(p.trust, 2); });
@@ -47,6 +51,48 @@ test('a new player starts as an egg with an empty plate', () => {
   S.db.players = S.db.players.filter(x => x !== p); Object.assign(S.db, JSON.parse(before));   // leave the stored players alone
   eq(p.stage, 0); eq(p.plate, 0); ok(p.skill && p.skill.groups === 1, 'first letter group');
 });
+// ---------------------------------------------------------------- the log and the progress screen
+const typist = (o = {}) => ({ name: 'Kid', born: Date.now() - 10 * 24 * H, stage: 2, days: [], combo: 0, dna: S.randomDna('critter'), skill: { ...L.newSkill(), ...o.skill }, ...o.rest });
+const R = (wpm, days = 0, kind = 'lesson', acc = .9) => ({ wpm, acc, kind, t: Date.now() - days * 24 * H });
+test('a player from before the log gets their days back from the saved rounds, and nothing is made up', () => {
+  const p = typist({ skill: { rounds: [R(8, 3), R(12, 3), R(20, 1)] }, rest: { days: [G.dayKey(Date.now() - 5 * 24 * H)] } }); G.ensureLog(p);
+  const t = G.totals(p); eq(t.days, 3); eq(t.lessons, 3); eq(t.fastest, 20); eq(t.ms, 0); eq(p.log.notes.map(n => n.k), ['egg']);
+  ok(Date.now() - p.log.since < 5000, 'time counts from now'); const s = JSON.stringify(p.log); G.ensureLog(p); eq(JSON.stringify(p.log), s, 'done once');
+});
+test('rounds, calm rounds and games add up; a calm round never counts as speed', () => {
+  const p = typist(); G.logRound(p, R(20), 60000); G.logRound(p, R(4, 0, 'calm'), 30000); G.logGame(p, 'tower', 7, true, 30000);
+  const t = G.totals(p); eq([t.lessons, t.rounds, t.games, t.ms, t.fastest, t.days], [1, 2, 1, 120000, 20, 1]); eq(p.log.games, { tower: 1 });
+});
+test('records go in the diary: not the first ones, and one line a day', () => {
+  const p = typist(); for (const w of [10, 12, 14, 11, 13]) G.logRound(p, R(w), 1); eq(p.log.notes.length, 1, 'the first five rounds are no news');
+  G.logRound(p, R(18), 1); G.logRound(p, R(17), 1); G.logRound(p, R(21), 1); eq(p.log.notes.filter(n => n.k === 'fast').map(n => n.v), [21]);
+  G.logGame(p, 'tug', 5, true, 1); eq(p.log.notes.filter(n => n.k === 'best').length, 0); G.logGame(p, 'tug', 9, true, 1); G.logGame(p, 'tower', 3, true, 1); G.logGame(p, 'tower', 4, true, 1);
+  eq(p.log.notes.filter(n => n.k === 'best').map(n => [n.g, n.v]), [['tug', 9], ['tower', 4]]);
+});
+test('the speed line goes by round, then by day, then by week', () => {
+  const mk = ds => { const p = typist({ skill: { rounds: ds.map(d => R(20 + d % 3, d)) } }); G.ensureLog(p); return G.series(p); };
+  eq(mk([1, 1, 0]).unit, 'round'); const d = mk([9, 9, 4, 1]); eq([d.unit, d.pts.length, d.pts[0].n], ['day', 3, 2]);
+  const w = mk([...Array(120).keys()].reverse()); eq(w.unit, 'week'); ok(w.pts.length > 15 && w.pts.length < 20, w.pts.length + ' weeks'); ok(w.pts.every((x, i) => !i || x.x > w.pts[i - 1].x), 'in order');
+});
+test('the calendar ends today and starts on a Monday', () => {
+  const p = typist(); G.logRound(p, R(20), 1); const c = G.calendar(p, 16), all = c.flat(); eq(c.length, 16); eq(new Date(c[0][0].t).getDay(), 1);
+  const last = all.filter(Boolean).at(-1); eq(G.dayKey(last.t), G.dayKey(Date.now())); eq(last.d.l, 1);
+});
+test('the progress screen draws for a new player and an old one, shows no form still to come, and escapes names', () => {
+  for (const stage of [1, 3, 5]) for (const n of [0, 1, 2, 30]) {
+    const p = typist({ skill: { rounds: Array.from({ length: n }, (_, i) => R(10 + i, n - i)) }, rest: { stage, name: '<b>x' } }); const seen = [];
+    const v = statsView(p, { name: '<i>Bo', portrait: (d, s) => { seen.push(s); return document.createElement('canvas'); } });
+    eq(seen, [...Array(stage + 1).keys()]); ok(!/NaN|undefined|Infinity/.test(v.innerHTML), `stage ${stage}, ${n} rounds: ` + v.innerHTML.match(/.{30}(NaN|undefined|Infinity)/)?.[0]);
+    ok(!v.querySelector('h3 i') && v.textContent.includes('<b>x picked'), 'names are text');
+    if (n > 1) eq(v.querySelectorAll('.chart').length, 2);
+    for (const later of STAGES.slice(stage + 2)) ok(!v.textContent.includes(later), later + ' given away');
+  }
+});
+test('every kind of diary line reads as a sentence', () => {
+  for (const n of [{ k: 'egg' }, { k: 'placed', v: 9 }, { k: 'stage', v: 1 }, { k: 'stage', v: 5 }, { k: 'letters', v: 'ru' }, { k: 'letters', v: 'caps' }, { k: 'fast', v: 30 }, { k: 'best', g: 'stones', v: 4 }]) { const t = sentence(n, { name: 'A' }, 'B'); ok(t.length > 8 && !/undefined/.test(t), JSON.stringify(n) + ': ' + t); }
+  eq([12000 / 5, 12000 / 14, 12000 / 60].map(ms => keyStep({ ms })), [0, 1, 4]);
+});
+
 test('random dna always uses parts the species has', () => {
   for (const sp in SPECIES) for (let i = 0; i < 40; i++) { const d = S.randomDna(sp); for (const k in SPECIES[sp].parts) ok(SPECIES[sp].parts[k].includes(d[k]), `${sp} ${k}=${d[k]}`); }
 });
