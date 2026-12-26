@@ -10,6 +10,7 @@ Hatch an egg and look after what comes out. Typing lessons earn its food, a calm
 
 - Ten creatures, two in each of five homes, and every home laid out a little differently.
 - Lessons start with four letters, unlock more as you improve, and keep coming back to your weakest keys and pairs.
+- A progress screen: speed and accuracy over time, how each key is going, the days practised, every form so far and a diary.
 - Several players on one computer, each with their own creature.
 - English only, for now.
 - Runs in the browser: nothing to install, no account, no ads. Progress is saved in the browser and never leaves the computer.
@@ -69,7 +70,7 @@ Plain JavaScript modules and a canvas: no build step, no dependencies. Progress 
 ## Rules of the game
 
 - **Growth = skill**, on one fixed scale (`MARKS` in `web/js/lessons.js`): hatchling 5 wpm / 80 %, cub 14 / 88, youngster 25 / 91, teen 40 / 93, adult 60 / 95. Average of the last five rounds. From youngster on, only rounds with the whole alphabet count. Creatures never shrink.
-- **Care = coming back**, the same for everyone: food comes in berries (each species has its own: berry, shrimp, blossom, chili): a lesson with 80% clean keys earns one. The food bar is the tummy (10 berries, empty in 24 h); a berry is eaten at once if it fits, otherwise it goes on the plate (up to 5, 12 more hours), and the creature eats from the plate by itself as the tummy empties. Fun lasts 36 h, affection 48 h; a calm round adds 4–8 to love (by accuracy), a game 0–8 to fun in proportion to its success (see the games below). After 72 h without practice it sulks, and three rounds win it back. It never dies or leaves.
+- **Care = coming back**, the same for everyone: food comes in berries (each species has its own: berry, shrimp, blossom, chili): a lesson with 80% clean keys earns two. The food bar is the tummy (10 berries, empty in 24 h); a berry is eaten at once if it fits, otherwise it goes on the plate (up to 5, 12 more hours), and the creature eats from the plate by itself as the tummy empties. Fun lasts 36 h, affection 48 h; a calm round adds 8–16 to love (by accuracy), a game 0–16 to fun in proportion to its success (see the games below). After 72 h without practice it sulks, and three rounds win it back. It never dies or leaves.
 - **Six games**, each giving a success share that decides the fun:
   - *Fireflies*: type a word to catch its light; caught out of caught + escaped.
   - *Ball toss*: type the word before the ball lands; three drops end it; returned out of returned + dropped.
@@ -98,6 +99,8 @@ Plain JavaScript modules and a canvas: no build step, no dependencies. Progress 
 | `web/art/bloomlet.txt` … `yetling.txt` | the six newer species: heads, ears, tails, crests |
 | `web/js/lessons.js`, `words.js` | lesson engine, English word list |
 | `web/js/store.js` | players, needs, saving |
+| `web/js/log.js` | the record over time (`p.log`): one entry per day and the diary. Players from before it get their days back from the saved rounds |
+| `web/js/stats.js` | the progress screen: album, charts, keyboard map, calendar, games, diary |
 | `web/js/hands.js` | see-through hands on the helper keyboard (SVG, not pixel art): one drawn left hand (palm, thumb pad, wrist, fingers with coloured nails), mirrored for the right. The finger for the next key turns on its knuckle and stretches or shortens to reach it, filled with its key colour |
 | `web/js/games.js`, `sound.js`, `main.js` | six games, sounds, screens |
 | `web/check.html` | checks the art files for missing parts, unknown colours, uneven rows |

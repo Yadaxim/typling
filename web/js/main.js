@@ -3,9 +3,11 @@ import { HOME_OF } from './habitats.js';
 import { Buffer, MID, GROUND } from './sprite.js';
 import { Room, loadWorld, Actor, RW, RH, fxTile, timeOfDay } from './room.js';
 import { idle, stir } from './brain.js';
-import { db, save, age, care, feed, mood, newPlayer, randomDna, PLATE, BERRY_ACC } from './store.js';
+import { db, save, age, care, feed, mood, newPlayer, randomDna, PLATE, EARN, BERRY_ACC } from './store.js';
 import * as L from './lessons.js';
 import { playFireflies, playToss, playTug, playBubbles, playStones, playTower } from './games.js';
+import { ensureLog, logRound, logGame, note } from './log.js';
+import { statsView } from './stats.js';
 import { sound } from './sound.js';
 import { drawHands, FC } from './hands.js';
 
@@ -80,7 +82,7 @@ function newcomer(old) {
   more.onclick = roll; roll(); panel.append(f, box, more); if (old) f.querySelector('input').value = old.name; f.querySelector('input').focus();
 }
 function enter(p) {
-  document.body.classList.remove('lobby'); me = p; db.current = p.id; age(p); save(); stir(now()); room.setHome(HOME_OF[p.dna.species], p.id, SPECIES[p.dna.species].food); room.backdrop();
+  document.body.classList.remove('lobby'); me = p; db.current = p.id; ensureLog(p); age(p); save(); stir(now()); room.setHome(HOME_OF[p.dna.species], p.id, SPECIES[p.dna.species].food); room.backdrop();
   actor = new Actor(p.dna, p.stage, 128, 103); room.setActor(actor); brain = idle(room, () => mood(me), now); room.cine = null;
   if (p.stage && p.trust < 3) { actor.x = room.bed.x + (room.bed.x > 128 ? 4 : -4); actor.y = 97; actor.start('sulk', { for: 14 }); }
   else if (p.stage) { actor.x = 60; actor.start('walk', { to: 128, toY: 106, run: 1 }); }
@@ -89,7 +91,8 @@ function enter(p) {
 
 // ---------- home ----------
 const food = () => SPECIES[me.dna.species].food.name;   // berry, shrimp, blossom or chili
-const WANTS = { food: ['Feed', () => `A typing lesson. ${BERRY_ACC * 100}% clean keys earns a ${food()}.`], love: ['Pet', 'A calm round. No clock, only clean keys.'], fun: ['Play', 'Six games to choose from.'] };
+const foods = n => n === 1 ? food() : { shrimp: 'shrimp', chili: 'chilies', 'lettuce leaf': 'lettuce leaves' }[food()] || food().replace(/y$/, 'ie') + 's';
+const WANTS = { food: ['Feed', () => `A typing lesson. ${BERRY_ACC * 100}% clean keys earns ${EARN} ${foods(EARN)}.`], love: ['Pet', 'A calm round. No clock, only clean keys.'], fun: ['Play', 'Six games to choose from.'] };
 function refresh() {
   if (!me) return; const m = mood(me); actor.dusty = me.stage > 0 && me.trust < 3;
   room.plate = me.plate || 0;
@@ -105,11 +108,19 @@ function careRow(was = me) {
 }
 const act = k => busy ? null : k === 'food' ? startRound('lesson') : k === 'love' ? startRound('calm') : chooseGame();
 function home() {
+  document.body.classList.remove('lobby');
   round = null; room.drawExtra = room.drawUnder = null; room.tick = null; room.hideBowl = room.hideBed = false; room.ball.show = true; $('#labels').replaceChildren(); panel.replaceChildren();
   if (!me.stage) return eggHome();
-  panel.append(careRow(), growth()); refresh();
+  const pg = el('<button type="button" class="progress">Progress<kbd>4</kbd></button>'); pg.onclick = progress;
+  panel.append(careRow(), growth(), pg); refresh();
   const l = mood(me); say({ sulking: `${name()} missed you, and wants you to know it.`, hungry: `${name()} keeps looking at the bowl.`, lonely: `${name()} wants company.`, bored: `${name()} has nothing to do.`, happy: '', content: '' }[l], 5000);
-  onKey = e => { const k = { 1: 'food', 2: 'love', 3: 'fun' }[e.key]; if (k) { e.preventDefault(); act(k); } else if (e.key === 'Enter' && document.activeElement === document.body) act(Object.entries(me.needs).sort((a, b) => a[1] - b[1])[0][0]); };
+  onKey = e => { const k = { 1: 'food', 2: 'love', 3: 'fun' }[e.key]; if (k) { e.preventDefault(); act(k); } else if (e.key === '4') { e.preventDefault(); progress(); } else if (e.key === 'Enter' && document.activeElement === document.body) act(Object.entries(me.needs).sort((a, b) => a[1] - b[1])[0][0]); };
+}
+// how it has gone so far: see stats.js. The scene makes room for it, as on the player screen.
+function progress() {
+  if (busy || round || !me?.stage) return; document.body.classList.add('lobby');
+  const head = el(`<div class="statshead"><h2>${esc(me.name)}'s progress</h2></div>`), back = el('<button type="button">Back<kbd>Esc</kbd></button>'); back.onclick = home; head.append(back);
+  panel.replaceChildren(head, statsView(me, { name: name(), portrait })); scrollTo(0, 0); onKey = e => { if (e.key === 'Escape') home(); };
 }
 function growth() {
   // a small table: how you type now, what the next stage needs (each condition ticked or not), what lessons practise.
@@ -150,7 +161,7 @@ function keyboard(set, weak) {
 }
 function startRound(kind) {
   stir(now()); const s = me.skill, text = L.makeText(s, kind), calm = kind === 'calm';
-  round = { kind, text, i: 0, slips: new Set(), start: 0, last: 0, res: {}, wordSlip: false, words: 0, clean: 0, wrong: 0, flinchAt: 0 };
+  round = { kind, text, i: 0, slips: new Set(), start: 0, last: 0, ms: 0, res: {}, wordSlip: false, words: 0, clean: 0, wrong: 0, flinchAt: 0 };
   $('#say').textContent = ''; room.thought = null; panel.replaceChildren();
   const quit = el('<button type="button">Stop</button>'); quit.onclick = () => { actor.now('stand', { for: .5 }); room.tick = null; room.drawExtra = room.drawUnder = null; home(); };
   const strip = el(`<div class="strip"><span>${{ lesson: s.extra > 1 ? 'Capitals, punctuation and numbers' : s.extra ? 'Capitals and punctuation' : L.allLetters(s) ? 'All letters' : 'Letters: ' + [...L.letters(s)].join(' '), calm: 'Slowly. Every clean word is a stroke.', placement: 'Type this at your own pace.' }[kind]}</span><span id="combo"></span></div>`);
@@ -189,6 +200,7 @@ function typed(e) {
     return;
   }
   if (first && /\S/.test(want)) { L.record(me.skill, want, prev, true, round.i ? ms : 0); bump(want, 0, ms); }
+  round.ms += Math.min(ms, 5000);                        // time on the keys: a walk to the kitchen doesn't count
   round.last = t; span.className = 'd' + (first ? '' : ' e'); round.i++; actor.pulse = 2;
   if (!me.stage) { actor.o.busy = true; const g = round.i / round.text.length, cr = g > .85 ? 2 : g > .5 ? 1 : 0; if (cr > (actor.o.crack || 0)) { actor.o.crack = cr; sound.crack(); } }
   if (want === ' ' || round.i === round.text.length) endWord();
@@ -199,7 +211,7 @@ const bump = (c, e, ms) => { c = c.toLowerCase(); const r = round.res[c] || (rou
 function endWord() {
   round.words++;
   if (!round.wordSlip) {
-    me.combo++; round.clean++; sound.word(); actor.keen = me.combo >= 5; combo();
+    me.combo++; me.log.run = Math.max(me.log.run || 0, me.combo); round.clean++; sound.word(); actor.keen = me.combo >= 5; combo();
     if (me.stage) { if (me.combo % 25 === 0) { react('cheer'); sound.joy(me.stage); } else if (me.combo % 10 === 0) { react('perk'); sound.chirp(me.stage); } else if (round.kind === 'calm') stroke1(); }
   }
   round.wordSlip = false;
@@ -222,22 +234,25 @@ async function finish() {
   const chars = r.text.length - 1, res = { wpm: chars / 5 / (secs / 60), acc: 1 - r.slips.size / r.text.replace(/ /g, '').length, full: r.kind === 'placement' || L.allLetters(s), kind: r.kind, t: Date.now() };
   // the calm round is meant to be slow, so it never drags the speed average down
   if (r.kind !== 'calm') { s.rounds.push(res); s.rounds = s.rounds.slice(-200); }
-  if (r.kind === 'placement') L.place(s, r.res);
+  logRound(me, res, r.ms);
+  if (r.kind === 'placement') { L.place(s, r.res); note(me, 'placed', Math.round(res.wpm)); }
   const fresh = r.kind === 'placement' ? '' : L.tryUnlock(s);
+  if (fresh) note(me, 'letters', fresh);
   if (!me.stage) { me.practised = me.seen = Date.now(); save(); await hatch(); return naming(res); }
   const was = { needs: { ...me.needs }, plate: me.plate || 0 };
-  const fed = r.kind === 'calm' ? null : feed(me, res.acc), forgave = fed ? fed.forgave : care(me, 'love', 8 * (.5 + res.acc / 2)); save();
-  await after(res, fresh, forgave, r.kind === 'calm' ? 'love' : 'food', r, fed?.got, was);
+  const fed = r.kind === 'calm' ? null : feed(me, res.acc), forgave = fed ? fed.forgave : care(me, 'love', 16 * (.5 + res.acc / 2)); save();
+  await after(res, fresh, forgave, r.kind === 'calm' ? 'love' : 'food', r, fed, was);
 }
-async function after(res, fresh, forgave, kind, r, got, was) {
+async function after(res, fresh, forgave, kind, r, fed, was) {
+  const got = fed?.got;
   busy = true; results(res, fresh, r, was); actor.dusty = me.trust < 3 || forgave;
   if (kind === 'food') {
     const pl = me.plate || 0;
     // eating: stand so the head, wherever it sits on the body (a snail's far forward, a flower's on top), comes down over the bowl
-    if (got === 'ate') { room.plate = pl + 1; const bs = room.bowlX < 128 ? 1 : -1; room.add('fx.starS', room.bowlX, 88, { vy: -8, life: .5 }); await actor.now('walk', { to: room.bowlX + bs * (actor.neck + [0, 13, 13, 15, 20, 20][me.stage]), toY: 101, run: 1 }); actor.dir = -bs; room.onBite = () => sound.munch(); await actor.now('eat', { bites: 4 }); room.onBite = null; room.plate = pl; }
-    else if (got === 'plate') { room.plate = pl; room.add('fx.starS', room.bowlX, 88, { vy: -8, life: .5 }); say(`${name()} is full. The ${food()} goes on the plate (${pl} of ${PLATE}).`, 5000); await actor.now('hop', { times: 1 }); }
-    else if (got === 'full') say(`${name()} is stuffed and the plate is full. No ${food()} needed.`, 5000);
-    else say(`No ${food()} this time: a ${food()} needs ${BERRY_ACC * 100}% clean keys.`, 5000);
+    if (got === 'ate') { room.plate = pl + fed.ate; room.mouthful = fed.ate / 4; if (fed.kept) say(`${name()} is full. One ${food()} goes on the plate (${pl} of ${PLATE}).`, 5000); const bs = room.bowlX < 128 ? 1 : -1; room.add('fx.starS', room.bowlX, 88, { vy: -8, life: .5 }); await actor.now('walk', { to: room.bowlX + bs * (actor.neck + [0, 13, 13, 15, 20, 20][me.stage]), toY: 101, run: 1 }); actor.dir = -bs; room.onBite = () => sound.munch(); await actor.now('eat', { bites: 4 }); room.onBite = null; room.plate = pl; }
+    else if (got === 'plate') { room.plate = pl; room.add('fx.starS', room.bowlX, 88, { vy: -8, life: .5 }); say(`${name()} is full. ${fed.kept === 1 ? `One ${food()} goes` : `The ${foods(2)} go`} on the plate (${pl} of ${PLATE}).`, 5000); await actor.now('hop', { times: 1 }); }
+    else if (got === 'full') say(`${name()} is stuffed and the plate is full. No ${foods(2)} needed.`, 5000);
+    else say(`No ${foods(2)} this time: they need ${BERRY_ACC * 100}% clean keys.`, 5000);
     refresh();   // the bars on the results screen catch up
   }
   else if (kind === 'love') { await actor.now('petted', { for: 2.4 }); refresh(); }
@@ -274,11 +289,12 @@ async function game(fn) {
   const set = k => { onKey = k; }; panel.replaceChildren(el('<p class="note center" style="margin-inline:auto">Type the words you see in the clearing. A wrong key costs nothing but time. Escape ends the game.</p>'));
   const rival = new Actor({ ...randomDna(me.dna.species), species: me.dna.species }, me.stage, 84, 103); rival.fx = () => {};
   const recent = (me.skill.rounds || []).slice(-5), wpm = recent.length ? recent.reduce((a, r) => a + r.wpm, 0) / recent.length : 12;
-  const out = await fn({ room, actor, rival, wpm, letters: () => L.letters(me.skill), skill: me.skill, labels: $('#labels'), keys: set, stage: me.stage, sound, words: n => L.makeWords(me.skill, n, 'game'), record: (c, p, ok, ms) => L.record(me.skill, c, p, ok, ms) });
+  const began = now(), out = await fn({ room, actor, rival, wpm, letters: () => L.letters(me.skill), skill: me.skill, labels: $('#labels'), keys: set, stage: me.stage, sound, words: n => L.makeWords(me.skill, n, 'game'), record: (c, p, ok, ms) => L.record(me.skill, c, p, ok, ms) });
   onKey = null; room.tick = null; room.drawExtra = room.drawUnder = null; $('#labels').replaceChildren(); room.hideBowl = room.hideBed = false; room.ball.show = true;
   if (!out.score) { round = null; return home(); }
-  me.best = me.best || {}; const best = out.score > (me.best[out.id] || 0); if (best) me.best[out.id] = out.score;
-  const was = { needs: { ...me.needs }, plate: me.plate || 0 }, forgave = care(me, 'fun', 8 * out.success);   // in proportion to how well it went: all caught or returned = 8 save(); busy = true;
+  me.best = me.best || {}; const best = out.score > (me.best[out.id] || 0); if (best) me.best[out.id] = out.score; logGame(me, out.id, out.score, best, (now() - began) * 1000);
+  const was = { needs: { ...me.needs }, plate: me.plate || 0 }, forgave = care(me, 'fun', 16 * out.success);   // in proportion to how well it went: all caught or returned = 16
+  save(); busy = true;
   panel.replaceChildren(el(`<div class="nums"><div><b>${out.score}</b><span>${out.unit}</span></div><div><b>${Math.round(out.success * 100)}%</b><span>${{ toss: 'returned', fireflies: 'caught', tug: 'of the way', bubbles: 'popped', stones: 'stepped', tower: 'clean words' }[out.id] || ''}</span></div><div><b>${me.best[out.id]}</b><span>your best</span></div></div>`), careRow(was));
   const row = el('<div class="row"></div>'), a = el('<button type="button" class="main" disabled>Again<kbd>Enter</kbd></button>'), b = el('<button type="button" disabled>Back to the clearing<kbd>Esc</kbd></button>'); row.append(a, b); panel.append(row, el('<div id="grow"></div>'));
   a.onclick = () => { if (!busy) game(fn); }; b.onclick = () => { if (!busy) home(); };
@@ -291,7 +307,7 @@ async function hatch() {
   busy = true; panel.replaceChildren(); actor.x = 128; actor.y = 103; const c = room.ctx;
   for (const k of [2, 3]) { actor.start('egg', { busy: 1, crack: k }); sound.crack(); await wait(1300); }
   const top = drawShell(me.dna, 'top'), bottom = drawShell(me.dna, 'bottom'); let t = 0, stage = 'peek';
-  me.stage = 1; actor.setStage(1); me.practised = me.seen = Date.now(); save(); sound.grow(); room.burst(128, 92);
+  me.stage = 1; note(me, 'stage', 1); actor.setStage(1); me.practised = me.seen = Date.now(); save(); sound.grow(); room.burst(128, 92);
   actor.render = ctx => {                                   // the lid flies off; the hatchling looks out of the lower half
     const p = { body: 'sit', eye: t < .9 ? 'closed' : t < 1.6 ? 'wide' : t % 2 > 1.85 ? 'closed' : 'open', mouth: t < 1.6 ? 'small' : 'smile', face: t < 1.8 ? 0 : t < 2.6 ? -2 : t < 3.4 ? 2 : 0, headDy: t < .9 ? 4 : t < 1.1 ? 2 : 0 };
     actor.blit(ctx, actor.sprite(1, p), false, 128, 103 - 3);
@@ -314,6 +330,6 @@ async function evolve() {
     if (Math.random() < .3) room.add('fx.starS', 128 + (Math.random() - .5) * 60, 100 - Math.random() * 50, { vy: -20, life: .5 });
     actor.blit(ctx, actor.sprite(k > .95 ? to : s, p, white), false, 128, 104);
   };
-  await wait(T * 1000); delete actor.render; room.tick = null; me.stage = to; actor.setStage(to); save(); room.burst(128, 80, 20); sound.joy(to);
+  await wait(T * 1000); delete actor.render; room.tick = null; me.stage = to; note(me, 'stage', to); actor.setStage(to); save(); room.burst(128, 80, 20); sound.joy(to);
   await actor.now('pose', { for: .9, pose: { body: 'sit', eye: 'wide', mouth: 'open' } }); await actor.now('cheer'); say(`${name()} is ${/^[aeiou]/.test(STAGES[to]) ? 'an' : 'a'} ${STAGES[to]} now!`, 6000); busy = false;
 }

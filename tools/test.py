@@ -35,7 +35,7 @@ FLOWS = [
       await until(() => !typling.busy, 20000);
       if (bars !== 3) return 'bars on results: ' + bars;
       if (Math.abs(typling.actor.x - typling.room.bowlX) > 40) return `ate at x ${typling.actor.x}, the bowl is at ${typling.room.bowlX}`;
-      if (Math.round(typling.me.needs.food) !== 50) return 'food ' + typling.me.needs.food;
+      if (Math.round(typling.me.needs.food) !== 60) return 'food ' + typling.me.needs.food;
       return 'ok';"""),
     ('a sloppy lesson earns no berry', "{stage:5,needs:{food:40}}", r"""
       key('1'); await until(() => typling.round); const R = typling.round;
@@ -44,7 +44,7 @@ FLOWS = [
       return Math.round(typling.me.needs.food) === 40 ? 'ok' : 'food ' + typling.me.needs.food;"""),
     ('a full tummy puts the berry on the plate', "{stage:5,needs:{food:96},plate:2}", r"""
       key('1'); await until(() => typling.round); await auto(12); await until(() => !typling.busy && document.querySelector('.nums'), 20000);
-      return typling.me.plate === 3 ? 'ok' : 'plate ' + typling.me.plate;"""),
+      return typling.me.plate === 4 ? 'ok' : 'plate ' + typling.me.plate;"""),
     ('a calm round raises love', "{stage:5,needs:{love:40}}", r"""
       key('2'); await until(() => typling.round); await auto(30); await until(() => !typling.busy && document.querySelector('.nums'), 20000);
       return typling.me.needs.love > 40 ? 'ok' : 'love ' + typling.me.needs.love;"""),
@@ -54,7 +54,7 @@ FLOWS = [
       while (!document.querySelector('.nums') && performance.now() - t0 < 70000) { const s = [...document.querySelectorAll('#labels span')].find(x => !x.classList.contains('hud') && x.textContent.trim()); if (s) { for (const c of s.textContent.trim()) { key(c); await zz(40); } await zz(250); } else await zz(80); }
       await zz(500); const t = document.querySelector('.nums')?.innerText || '', pct = +(t.match(/(\d+)%/) || [])[1];
       if (!(pct >= 80)) return 'caught only ' + pct + '%: ' + t;
-      return Math.abs(typling.me.needs.fun - (40 + 8 * pct / 100)) < .6 ? 'ok' : `fun ${typling.me.needs.fun} for ${pct}%`;"""),
+      return Math.abs(typling.me.needs.fun - (40 + 16 * pct / 100)) < .6 ? 'ok' : `fun ${typling.me.needs.fun} for ${pct}%`;"""),
     ('ball toss ends after 3 drops, and fun follows the share returned', "{stage:5,needs:{fun:40}}", r"""
       key('3'); await zz(300); button('Ball toss').click(); await zz(1500); let done = 0, prev = '';
       const t0 = performance.now();
@@ -62,22 +62,22 @@ FLOWS = [
       await zz(500); const t = document.querySelector('.nums')?.innerText || '', m = t.match(/(\d+)\s*balls returned\s*(\d+)%/);
       if (!m) return 'result: ' + t;
       const pct = Math.round(100 * m[1] / (+m[1] + 3)); if (+m[2] !== pct) return `${m[1]} returned shows ${m[2]}%, expected ${pct}%`;
-      return Math.abs(typling.me.needs.fun - (40 + 8 * m[1] / (+m[1] + 3))) < .6 ? 'ok' : `fun ${typling.me.needs.fun}`;"""),
+      return Math.abs(typling.me.needs.fun - (40 + 16 * m[1] / (+m[1] + 3))) < .6 ? 'ok' : `fun ${typling.me.needs.fun}`;"""),
     ('tug of war: it ends, gives a success share, and fun in proportion', "{stage:4,needs:{fun:30}}", r"""
       const r = await playGame('Tug of war', 40, 0), pct = +(r.match(/(\d+)%/) || [])[1];
       if (!(pct >= 0 && pct <= 100)) return 'results: ' + r;
       if (!(/won/.test(r))) return 'unexpected: ' + r;
-      return Math.abs(typling.me.needs.fun - (30 + 8 * pct / 100)) < .7 ? 'ok' : `fun ${typling.me.needs.fun} for ${r}`;"""),
+      return Math.abs(typling.me.needs.fun - (30 + 16 * pct / 100)) < .7 ? 'ok' : `fun ${typling.me.needs.fun} for ${r}`;"""),
     ('bubbles: it ends, gives a success share, and fun in proportion', "{stage:4,needs:{fun:30}}", r"""
       const r = await playGame('Bubbles', 120, 0), pct = +(r.match(/(\d+)%/) || [])[1];
       if (!(pct >= 0 && pct <= 100)) return 'results: ' + r;
       if (!(pct >= 80)) return 'unexpected: ' + r;
-      return Math.abs(typling.me.needs.fun - (30 + 8 * pct / 100)) < .7 ? 'ok' : `fun ${typling.me.needs.fun} for ${r}`;"""),
+      return Math.abs(typling.me.needs.fun - (30 + 16 * pct / 100)) < .7 ? 'ok' : `fun ${typling.me.needs.fun} for ${r}`;"""),
     ('stepping stones: it ends, gives a success share, and fun in proportion', "{stage:4,needs:{fun:30}}", r"""
       const r = await playGame('Stepping stones', 40, 0), pct = +(r.match(/(\d+)%/) || [])[1];
       if (!(pct >= 0 && pct <= 100)) return 'results: ' + r;
       if (!(/across/.test(r))) return 'unexpected: ' + r;
-      return Math.abs(typling.me.needs.fun - (30 + 8 * pct / 100)) < .7 ? 'ok' : `fun ${typling.me.needs.fun} for ${r}`;"""),
+      return Math.abs(typling.me.needs.fun - (30 + 16 * pct / 100)) < .7 ? 'ok' : `fun ${typling.me.needs.fun} for ${r}`;"""),
     ('tower: blocks stack with no gaps even when words come fast; it ends, gives a success share, and fun in proportion', "{stage:4,needs:{fun:30}}", r"""
       let bad = '', watch = setInterval(() => { const b = typling.room.blocks || []; b.forEach((x, k) => { if (!bad && x.y !== 104 - k * 7) bad = `block ${k} of ${b.length} at y ${x.y}, not ${104 - k * 7}`; }); }, 30);
       let sd = 11; Math.random = () => (sd = sd * 16807 % 2147483647) / 2147483647;     // the same slips every run
@@ -85,7 +85,18 @@ FLOWS = [
       if (bad) return 'the stack has a gap or an overlap: ' + bad;
       if (!(pct >= 0 && pct <= 100)) return 'results: ' + r;
       if (!(pct < 100 && pct > 50)) return 'unexpected: ' + r;
-      return Math.abs(typling.me.needs.fun - (30 + 8 * pct / 100)) < .7 ? 'ok' : `fun ${typling.me.needs.fun} for ${r}`;"""),
+      return Math.abs(typling.me.needs.fun - (30 + 16 * pct / 100)) < .7 ? 'ok' : `fun ${typling.me.needs.fun} for ${r}`;"""),
+    ('a lesson and a game land in the log and on the progress screen, and survive a save', "{stage:3,wpm:20}", r"""
+      key('1'); await until(() => typling.round); await auto(12); await until(() => !typling.busy && document.querySelector('.nums'), 20000);
+      key('Escape'); await zz(200); await playGame('Bubbles', 120, 0); const saved = JSON.parse(localStorage.getItem('typling.v1')).players.at(-1).log;
+      const d = Object.values(saved.days).at(-1); if (d.g !== 1 || !(d.ms > 0) || saved.games.bubbles !== 1) return 'saved: ' + JSON.stringify(saved);
+      key('Escape'); await zz(200); key('4'); await zz(300);
+      if (!document.querySelector('.stats .chart')) return 'no charts'; if (getComputedStyle(document.querySelector('#window')).display !== 'none') return 'the scene is still there';
+      document.querySelector('.kmap button').click(); if (!/^q: /.test(document.querySelector('.kmap ~ p.note').textContent)) return 'key says: ' + document.querySelector('.kmap ~ p.note').textContent;
+      key('Escape'); await zz(300); return document.querySelector('.care') && getComputedStyle(document.querySelector('#window')).display !== 'none' ? 'ok' : 'Escape did not go back';"""),
+    ('growing up is written in the diary', "{stage:2,wpm:30}", r"""
+      key('1'); await until(() => typling.round); await auto(12); await until(() => typling.me.stage === 3 && !typling.busy, 40000);
+      return typling.me.log.notes.some(n => n.k === 'stage' && n.v === 3) ? 'ok' : JSON.stringify(typling.me.log.notes);"""),
     ('the player screen and the egg screen show no scene', "{stage:3}", r"""
       document.querySelector('header button:last-child').click(); await zz(300);
       if (getComputedStyle(document.querySelector('#window')).display !== 'none') return 'scene on the player screen';

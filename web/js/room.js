@@ -75,7 +75,7 @@ export class Room {
     if (n === 'puff') this.add('fx.puff1', a.x + d * (w + 4), a.y - 6, { vx: d * 8, vy: -2, life: .7, next: 'fx.puff2' });
     if (n === 'dust') for (let i = 0; i < 2; i++) this.add('fx.dust', a.x + rnd(-w, w), top + rnd(4, 16), { vx: rnd(-18, 18), vy: rnd(-16, -4), g: 30, life: .9 });
     if (n === 'crumb') this.add('fx.crumb', a.x + d * (w + 4), a.y - 6, { vx: rnd(-14, 14), vy: -16, g: 80, life: .5 });
-    if (n === 'bite') { this.plate = Math.max(0, this.plate - .25); this.onBite?.(); }   // four bites eat one berry
+    if (n === 'bite') { this.plate = Math.max(0, this.plate - (this.mouthful || .25)); this.onBite?.(); }   // four bites eat what the lesson earned
     if (n === 'growl') this.add('fx.puff2', a.x, a.y - 8, { life: .5 });
     if (n === 'kick') Object.assign(this.pebble, { on: true, x: a.x + d * (w + 5), y: a.y, vx: d * 62, vz: 34, z: 0 });
     this.onFx?.(n);
