@@ -158,12 +158,16 @@ export function draw(dna, stage, pose, buf = new Buffer()) {
 }
 
 // pose for the egg: { dx, dy, lean: -1|0|1, crack: 0..3 }
+// how far each row of the leaning egg sits from the same row of the upright one: the top tips over, the bottom rocks
+// back. The pattern and the cracks move with it, row by row.
+const middle = (g, r) => { const s = g.rows[r + g.oy]; return s ? (s.search(/[^.]/) + s.trimEnd().replace(/\.+$/, '').length - 1) / 2 - g.ox : 0; };
+export const eggSlant = (A, lean) => lean ? r => lean * Math.floor(middle(A['egg.1'], r) - middle(A['egg.0'], r)) : null;
 function drawEgg(A, dna, P, buf) {
-  const x = MID + P.dx, y = GROUND + P.dy, g = P.lean ? A['egg.1'] : A['egg.0'], flip = P.lean < 0;
+  const x = MID + P.dx, y = GROUND + P.dy, g = P.lean ? A['egg.1'] : A['egg.0'], flip = P.lean < 0, slant = eggSlant(A, P.lean);
   buf.put(g, x, y, { flip });
   const shell = (ch, u) => ({ w: 'b', c: 's', d: 's' })[u];
-  buf.put(A[`shell.${dna.mark}`], x + (P.lean || 0), y, { only: 'wcd', map: shell });
-  if (P.crack) buf.put(A[`crack.${P.crack}`], x, y, { only: 'wcdmMn' });
+  buf.put(A[`shell.${dna.mark}`], x, y, { only: 'wcd', map: shell, slant });
+  if (P.crack) buf.put(A[`crack.${P.crack}`], x, y, { only: 'wcdmMn', slant });
   return buf;
 }
 

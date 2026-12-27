@@ -42,16 +42,17 @@ export function parseArt(text) {
 
 export class Buffer {
   constructor(w = W, h = H) { this.w = w; this.h = h; this.px = new Array(w * h).fill('.'); }
-  // place grid g so its origin lands on x,y. opt: flip (horizontal), map (char -> char), over (only on these chars)
+  // place grid g so its origin lands on x,y. opt: flip (horizontal), map (char -> char), only (only on these chars),
+  // slant (rows above the origin, 0 or less -> pixels to move that row sideways)
   put(g, x, y, opt = {}) {
     if (!g) return;
-    const { flip, map, only } = opt;
+    const { flip, map, only, slant } = opt;
     for (let r = 0; r < g.h; r++) {
-      const row = g.rows[r];
+      const row = g.rows[r], sx = slant ? slant(r - g.oy) : 0;
       for (let c = 0; c < g.w; c++) {
         let ch = row[c];
         if (ch === '.' || ch === ' ') continue;
-        const px = flip ? x + g.ox - c : x - g.ox + c;
+        const px = (flip ? x + g.ox - c : x - g.ox + c) + sx;
         const py = y - g.oy + r;
         if (px < 0 || py < 0 || px >= this.w || py >= this.h) continue;
         const i = py * this.w + px;

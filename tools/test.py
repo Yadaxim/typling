@@ -125,6 +125,8 @@ FLOWS = [
       const want = typling.round.text[0], k = [...document.querySelectorAll('.keys [data-k]')].find(x => x.dataset.k === want.toLowerCase());
       if (!k || !k.classList.contains('next')) return 'key ' + want + ' not lit';
       if (!document.querySelector('svg.phantom path')) return 'no hands';
+      const probe = document.createElement('i'); probe.style.color = getComputedStyle(k).getPropertyValue('--f'); document.body.append(probe);
+      if (getComputedStyle(k).backgroundColor !== getComputedStyle(probe).color) return 'key ' + want + ' is ' + getComputedStyle(k).backgroundColor + ', its finger is ' + getComputedStyle(probe).color;
       return /finger|thumb/.test(document.querySelector('#finger').textContent) ? 'ok' : 'hint: ' + document.querySelector('#finger').textContent;"""),
     ('at night, left alone, it goes to sleep in its bed, on whichever side the bed is', "{stage:4,id:'sleepy-left'}", r"""
       typling.force('night'); const t0 = performance.now();

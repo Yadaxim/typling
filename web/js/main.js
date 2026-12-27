@@ -171,7 +171,7 @@ function startRound(kind) {
   for (const [i, c] of [...text].entries()) { const x = document.createElement('span'); x.textContent = c; if (!i) x.className = 'c'; if (!w) t.append(w = el('<span class="w"></span>')); w.append(x); if (c === ' ') { w = null; t.append(document.createElement('wbr')); } }
   panel.append(strip, t); const kb = keyboard((kind === 'placement' ? L.ALPHABET : L.letters(s)) + (s.extra ? ";',./" : '') + (s.extra > 1 ? '1234567890' : ''), L.weakest(s)); const board = el('<div class="board" id="hands" aria-hidden="true"></div>'); board.append(kb); panel.append(board, el('<p class="note center" id="finger" style="margin-inline:auto"></p>')); const r = el('<div class="row" style="justify-content:center"></div>'); r.append(quit); panel.append(r);
   round.spans = [...t.querySelectorAll('span:not(.w)')]; round.kb = kb; mark(); combo();
-  if (me.stage) { const sit = calm ? 128 : 112; room.ball.show = false; actor.now('walk', { to: sit, toY: 106, run: 1 }).then(ok => { if (ok && round && !round.over) settle(); }); if (calm) { room.tick = petHand; round.hand = { x: 150, y: 60, k: 0 }; room.drawExtra = drawHand; } }
+  if (me.stage) { const sit = calm ? 128 : 112; room.ball.show = false; actor.now('walk', { to: sit, toY: 106, run: 1 }).then(ok => { if (ok && round && !round.over) settle(); }); if (calm) { room.tick = moveBrush; round.brush = { x: 150, y: 60, k: 0 }; room.drawExtra = drawBrush; } }
   else actor.start('egg', {});
   onKey = typed;
 }
@@ -218,10 +218,10 @@ function endWord() {
   
 }
 
-// the calm round: a hand strokes its head, once per clean word
-function stroke1() { if (!round.hand) return; round.hand.k = 1.1; if (actor.act !== 'petted') react('petted', { for: 1.3 }); }
-function petHand(dt) { const h = round?.hand; if (!h) return; h.k = Math.max(0, h.k - dt); const top = actor.headTop(), tx = h.k > 0 ? actor.x + Math.sin(h.k * 9) * 7 : actor.x + 34, ty = h.k > 0 ? top + 1 : top - 8; h.x += (tx - h.x) * Math.min(1, dt * 9); h.y += (ty - h.y) * Math.min(1, dt * 9); }
-function drawHand() { const h = round?.hand; if (h && me?.stage) room.img(fxTile('hand.' + (h.k > 0 && Math.floor(h.k * 6) % 2 ? 1 : 0)), h.x, h.y); }
+// the calm round: a brush strokes its head, once per clean word
+function stroke1() { if (!round.brush) return; round.brush.k = 1.1; if (actor.act !== 'petted') react('petted', { for: 1.3 }); }
+function moveBrush(dt) { const h = round?.brush; if (!h) return; h.k = Math.max(0, h.k - dt); const top = actor.headTop(), tx = h.k > 0 ? actor.x + Math.sin(h.k * 9) * 7 : actor.x + 34, ty = h.k > 0 ? top + 1 : top - 8; h.x += (tx - h.x) * Math.min(1, dt * 9); h.y += (ty - h.y) * Math.min(1, dt * 9); }
+function drawBrush() { const h = round?.brush; if (h && me?.stage) room.img(fxTile('brush.' + (h.k > 0 && Math.floor(h.k * 6) % 2 ? 1 : 0)), h.x, h.y); }
 // clicking the creature is a hello, not care: only practice fills the meters
 function stroke(e) {
   if (!actor || !me?.stage || busy || round) return; const r = $('#scene').getBoundingClientRect(), x = (e.clientX - r.left) / r.width * RW, y = (e.clientY - r.top) / r.height * RH; stir(now());

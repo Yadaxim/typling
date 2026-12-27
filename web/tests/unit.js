@@ -205,6 +205,14 @@ test('the bed and the bowl sit on either side, the same for one creature every t
 });
 test('the seeded random numbers repeat for the same seed', () => { const a = seeded('x'), b = seeded('x'), c = seeded('y'); const A = [a(), a(), a()]; eq([b(), b(), b()], A); ok(c() !== A[0], 'other seed'); });
 
+test('the cracks lean with the egg when it shakes', async () => {
+  await loadArt('critter', '../art/'); const dna = { species: 'critter', mark: 'none', palette: 'ember' };
+  for (const crack of [1, 2, 3]) {
+    const at = lean => { const a = draw(dna, 0, { dx: 0, dy: 0, lean, crack }), b = draw(dna, 0, { dx: 0, dy: 0, lean }); const xs = a.px.flatMap((c, i) => c !== b.px[i] ? [i % a.w] : []); ok(xs.length, 'no crack drawn'); return xs.reduce((s, x) => s + x, 0) / xs.length; };
+    ok(at(1) - at(0) > .5, `crack ${crack} stays put leaning right`); ok(at(0) - at(-1) > .5, `crack ${crack} stays put leaning left`);
+  }
+});
+
 // ---------------------------------------------------------------- run
 const RESULTS = [];
 for (const [name, fn] of T) { try { await fn(); RESULTS.push({ name, ok: true }); } catch (e) { RESULTS.push({ name, ok: false, err: String(e.message || e) }); } }
